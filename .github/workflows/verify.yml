@@ -13,6 +13,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install sympy==1.14.0 passagemath-pari==10.8.14
+      - name: Verify README navigation and mathematical markup
+        run: python -B scripts/verify_readme.py
+      - name: Verify Sun–Li original and compressed Selmer graphs and Pell source identities
+        run: python -B papers/pole_parameters/sun_li_shared_cover_20261202/check.py
+      - name: Verify cubic Pell identities, terminal obstruction and reciprocal transfer
+        run: python -B papers/pole_parameters/sun_li_shared_cover_20261202/check_cubic_transfers.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify

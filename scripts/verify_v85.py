@@ -53,7 +53,9 @@ def main():
     assert "Kleene" in note
     table=(ROOT/"README.md").read_text()
     assert "Expanded TXT size (kB)" in table
-    assert table.split("## Fewest variables currently recorded for undecidability", 1)[0].count("| Ordinary rational abc |")==2
+    # Scope the legacy assertion to the literal-definition construction table.
+    literal_table=table.split("## Current constructions",1)[1].split("\n### ",1)[0]
+    assert literal_table.count("| Ordinary rational abc |")==2
     out={"schema":"bb-conditional-threshold/v85","status":"PASS",
          "conditional_index":"max(3,M)",
          "numeric_M_certified":False,"numeric_t_certified":False,

@@ -190,7 +190,7 @@ def verify(report_path=None):
         assert value in historical_guide, value
     assert 'docs/results_20261117_v75.md' in readme
     assert re.search(r'\[historical results JSON\]\((data/results_20261117_v75\.json)\)', readme)
-    for path in ['README.md', 'docs/results_20261117_v75.md'] + [p+'/README.md' for p in PACKAGES]:
+    for path in ['docs/results_20261117_v75.md'] + [p+'/README.md' for p in PACKAGES]:
         contents = (ROOT/path).read_text()
         assert '$' not in contents and r'\operatorname' not in contents, path
     report = {'schema': 'diophantine-exact-verification/v75', 'status': 'PASS',

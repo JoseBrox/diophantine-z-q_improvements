@@ -143,7 +143,7 @@ def verify(output=None):
     assert link
     latest = read(ROOT / link.group(1))
     assert next(r for r in latest['current_constructions'] if r['id'] == 'quartic193') == new
-    for name in ['README.md', PACKAGE + '/README.md', 'docs/results_20261117_v74.md']:
+    for name in [PACKAGE + '/README.md', 'docs/results_20261117_v74.md']:
         text = (ROOT / name).read_text()
         assert '$' not in text and r'\operatorname' not in text, name
     report = {

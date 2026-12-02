@@ -78,7 +78,7 @@ def main():
     assert (row["variables"], row["monomials"], row["degree"]) == (163, 2789, 4)
     assert row["retained_R_square"] and row["parameter_effective"] is False
     readme = (ROOT/"README.md").read_text()
-    assert "2^827" in readme and "BB(2^1012)" in readme
+    assert "2^{827}" in readme and r"\operatorname{BB}(2^{1012})" in readme
     tex = (ROOT/"papers/quartic/bb163_fixed_20261120_v86.tex").read_text()
     assert r"\BB(t_0)" in tex and "27150+16032" in tex
     report = {
