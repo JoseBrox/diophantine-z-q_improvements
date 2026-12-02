@@ -97,3 +97,7 @@ Sum these bounds for a product over branches, and use the usual doubled maximum 
 The resulting bounds are compared only within the stated source/effectivity regime. They do not measure undecidability-instance complexity where the original unknowns need not remain identifiable.
 
 The two-unit removal is proved in [the scaled residual continuation](torsion_20261202/README.md); the two-input certificate is proved in [the one-numerator continuation](shared_numerator_20261202/README.md). For the saturated unrestricted point-torsion quotient, finite canonical lifting leaves the same translation width, including the direct specified bound \(4k+9\).
+
+## Variable-difference continuation
+
+The new [signed-slope and sign-torsion codes](variable_difference_20261202/README.md) give the gate-sensitive bounds (3(k+L)+38L_++125L_\times+5k_0) and (3(k+L)+38L_++140L_\times+5k_0), hence worst-case bounds (8k+128L) and (8k+143L). The previous scaled-residual codes remain nondominated for addition-heavy circuits, with bounds (3(k+L)+26L_++128L_\times+5k_0) and (3(k+L)+26L_++143L_\times+5k_0). Because the representations differ, these alternatives are not interchangeable inside a circuit without a separate code-conversion certificate. The [selective-square decomposition](selective_squares_20261202/README.md) removes one physical comparison numerator from the unrestricted multiplication graph but adds one auxiliary square-label point; its gate-wise width is unchanged. The earlier uniform direct translation in (4k+9) coordinates for the specified route remains available.
