@@ -6,6 +6,20 @@ We work with the ring \((\mathbb Z;0,1,+,\cdot)\) in \(\mathbb Q\), with integer
 
 For a relation with \(r\) arguments of dimension \(d\), its width is the number \(rd+w\) of rational coordinates in a single equation, including the free coordinates and the \(w\) existential ones. We require the graph as a subset of the entire ambient affine space, not just of \(D^r\). The record is the maximum of the domain, equality (when needed), addition and multiplication widths. Constants 0 and 1 are named by fixed rational tuples; no quantified parameter is needed. A quartic record means equations of degree at most four, with the difficult operation graph represented by a quartic. It is not a single equation simultaneously listing the whole infinite ring. We do not add the widths of different relations. We record auxiliary counts and code dimensions as well. Relative-to-domain operation graphs are a different, potentially much cheaper, metric.
 
+## Current records — 2 December 2026
+
+| Regime | Quartic: width (code dimension) | Unrestricted: width (code dimension) |
+|:--|--:|--:|
+| General, retained arithmetic inputs | **148** (2) | **19** (2) |
+| Specified general parameters | **165** (2) | **21** (2) |
+| Ordinary rational abc | **105** (1) | **15** (1) |
+
+The quartic operation graphs have 131/146 quadratic rows and 142/159 auxiliary coordinates in the two general regimes. Their domain has width 8. The unrestricted direct models have 13/15 auxiliary coordinates in their operation graphs and domain width 3. The independently realized-pole alternative has widths 20/22. Under abc the identity model remains the recorded bound, using the transfer below. These are strict ambient upper bounds, under the retained arithmetic premises; they are not claims of global minimality.
+
+Proof manuscripts: [direct index](direct_index_20261202/README.md), [simultaneous mixed poles](direct_index_20261202/mixed_poles.md), [quadratic compiler](direct_index_20261202/quartic.md), [quotient interpretations](../interpretations/README.md). [Exact compiler and fixture checker](direct_index_20261202/verify_quartic.py); [twenty research strategies](strategies_20261202.md); [machine-readable ledger](records_20261202.json).
+
+For relative-to-domain operation graphs the best transferred bounds are 148/165/52 at degree four and 19/21/11 at unrestricted degree, since the identity-model arithmetic graphs then need just three coordinates.
+
 ## Initial audit: inherited identity models
 
 If \(F(x,\mathbf w)=0\) defines \(\mathbb Z\) with \(N\) total variables, take \(D=\mathbb Z\subset\mathbb Q\). The graph for either operation has two copies of the defining predicate (for the first two arguments) and \(z=x+y\) or \(z=xy\). Membership of \(z\) follows. For an unrestricted-degree finite-algebra source with \(N-2\) ordinary auxiliary coordinates and one determinant encoder, combine the two finite algebras and their guards and use **one** encoder; then append the operation equation by a sum of squares. This gives \(2N\) coordinates. With a quadratic-system source concatenate its quadratic rows and the operation row, then sum their squares: \(2N+1\), not degree eight.
