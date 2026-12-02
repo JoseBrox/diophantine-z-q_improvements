@@ -101,3 +101,15 @@ The two-unit removal is proved in [the scaled residual continuation](torsion_202
 ## Variable-difference continuation
 
 The new [signed-slope and sign-torsion codes](variable_difference_20261202/README.md) give the gate-sensitive bounds (3(k+L)+38L_++125L_\times+5k_0) and (3(k+L)+38L_++140L_\times+5k_0), hence worst-case bounds (8k+128L) and (8k+143L). The previous scaled-residual codes remain nondominated for addition-heavy circuits, with bounds (3(k+L)+26L_++128L_\times+5k_0) and (3(k+L)+26L_++143L_\times+5k_0). Because the representations differ, these alternatives are not interchangeable inside a circuit without a separate code-conversion certificate. The [selective-square decomposition](selective_squares_20261202/README.md) removes one physical comparison numerator from the unrestricted multiplication graph but adds one auxiliary square-label point; its gate-wise width is unchanged. The earlier uniform direct translation in (4k+9) coordinates for the specified route remains available.
+
+
+## Reciprocal square-root labels and amortized domain witnesses
+
+The [reciprocal square-root chart](reciprocal_square_label_20261202/README.md) has six total label coordinates, for either the injective two-component signed slope or the three-component root-sign quotient. The two simultaneous root signs are the only freedom at a fixed point, and each true gate extends either sign choice. Thus the **entire label chart can be shared** across all occurrences of each original input and gate output. This saves the repeated domain certificates in the independent-gate bound. The complete addition relation has width 41, including three such charts; multiplication has width 129/144. The gate-specific auxiliary counts are therefore 23 for addition and 111/126 for multiplication. With constants substituted as fixed chart values, isolated inputs already certified, and the final equality to the named zero checked in its chart, the two bounds are
+\[
+ N_T(k,L)\le6(k+L)+23L_++111L_\times\le6k+117L,
+\]
+\[
+ N_{T,\mathrm{specified}}(k,L)\le6(k+L)+23L_++126L_\times\le6k+132L.
+\]
+Subtraction is the permuted addition graph. The corresponding bounds are valid for every choice of original quotient representatives. All rows remain quadratic, including the final root-square equality when needed. The earlier different-code alternatives remain separately documented. The [smaller unrestricted finite algebras](reciprocal_square_label_20261202/unrestricted.md) preserve ordinary-width translation bounds but reduce the point-prefix rank factors; numerical final determinant degrees are not yet evaluated. The [auxiliary-square-label obstruction](selective_squares_20261202/auxiliary_label_obstructions.md) explains why the two-selective-numerator alternative does not currently lower the ordinary count.
