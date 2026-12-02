@@ -23,6 +23,14 @@ whose rational input projection is the integers, under the arithmetic premises s
 
 “None” in the height-hypothesis column means **no additional conjecture beyond the arithmetic premises explicitly retained in the proof**. A complete independent audit of all inherited elliptic, prime-pattern, pole-realization and height foundations has not been established.
 
+### Additional unrestricted-degree source — 2 December 2026
+
+| Construction | Total variables (including input) | Degree / effectiveness | Arithmetic qualifications |
+|:--|--:|:--|:--|
+| [Sun–Li shared-cover family, with nine-contact refinement](papers/pole_parameters/sun_li_shared_cover_20261202/README.md) | **20** | Finite-algebra prescription; numerical final degree bound not evaluated; sufficiently large fixed M ineffective | Source-specific retained carrier, five-contact height, fixed-length prime-pattern, pointwise 2-converse/finiteness and BB v2 inputs; no additional abc assumption |
+
+Sun and Li's [v1 paper](https://hexagonmath.org/pdf/2612.00115v1) counts nineteen existential witnesses, not the input. The [independent audit and refinement](papers/pole_parameters/sun_li_shared_cover_20261202/README.md) keeps the 20-variable count, reduces the Pell discrepancy's degree from 22 to 6, its comparison precision from 528 to 73, the scalar tag from 48 to 25, the input tag from 16 to 13, the prime positions from 21 to 9, and the reciprocal product from 82 to 49 factors. The exact [checker](papers/pole_parameters/sun_li_shared_cover_20261202/check.py) verifies all eight original and all eight new Selmer rank/target cases and the Pell identities. This is a separate, smaller qualified general existence bound, not a fully specified or independently unconditional construction; the older 22/24 and ordinary-abc 11 rows remain under their original qualifications. In particular the degree-six claim concerns the Pell source, not the final defining polynomial.
+
 ### Research progress
 
 The reductions **193→165, 229→180, 68→62 and 13→11** come from **notes of Gabe Conant with Astra 6.2**. They have been audited and integrated here, with further degree, coefficient and hypothesis improvements. The [source audit](docs/results_20261119_v78.md) distinguishes those contributions from the subsequent work. The [v81 continuation](docs/results_20261119_v81.md) further reduces the ordinary-abc quartic through **62→59→58→56 variables**, using a nonlinear contact rechart and the published pole theorem directly. The [v82 continuation](docs/results_20261120_v82.md) reduces the general quartics to **163 and 179 variables**, with complete ordered witness constructions.
