@@ -31,19 +31,9 @@ function compile(mode, nc=2, quotient=false, product=true) {
     const UV=f("hUV");eq(UV,km(u,V));
     return {S,T,den:UV,F:U,G:W};
   }
-  function pair(n){
-    const s=f(n+"s"),t=f(n+"t"),F=f(n+"F"),G=f(n+"G"),d=f(n+"d"),eta=f(n+"eta"),pi=ka(eta,s,t);
-    eq(d,km(pi,F));eq(d,km(eta,G));eq(km(D,ka(F,G)),ks(km(ks(s,t),eta),kq(t)));eq(1,ks(km(d,ks(s,t)),km(D,km(F,G))));
-    return {s,t,F,G,d,eta,xe:km(eta,pi)};
-  }
   function refs(h,u,W){
     for(const [j,z,den] of [[0,h.F,h.den],[1,kb(h.G),kb(h.den)]]){
       const J=f("Jref"+j);eq(km(J,ka(den,z)),z);W.push(J);
-    }
-  }
-  function recs(p,i,u,W){
-    for(const [j,z] of [[0,p.F],[1,kb(p.G)]]){
-      const J=f("Jrec"+i+"_"+j);eq(km(J,ka(u,z)),z);W.push(J);
     }
   }
   function native(n,q,theta,theta2){
@@ -140,29 +130,6 @@ function compile(mode, nc=2, quotient=false, product=true) {
       r(sub(sub(mul(add(1,q),theta),mul(q,add(1,eg2))),sq(sub(c,q))));
       native("pole"+j+"_",q,theta,theta2);
     }
-  }else if(false){
-    const X=[v("X1",true),v("X2",true),v("X3",true)],Y=[v("Y1"),v("Y2")];
-    r(sub(X[2],product?mul(X[0],X[1]):add(X[0],X[1])));for(let i=0;i<2;i++)r(sub(Y[i],add(sq(X[i]),1)));
-    const u=v("u"),c=v("c"),h=reference(u),pts=[pair("p0"),pair("p1")];
-    const T=v("T");r(sub(T,add(20,mul(2,ka(...pts.map(p=>ka(p.xe,a)))[0]))));
-    const YY=Y.map((y,i)=>{const b=v("Ysq"+i);r(sub(b,sq(y)));return b});
-    const L=v("L"),L2=v("L2"),T2=v("T2"),M=v("M");
-    r(sub(L,add(...YY.map(sq))));r(sub(L2,sq(L)));r(sub(T2,sq(T)));r(sub(M,add(param,mul(2,add(sq(L2),sq(T2))))));
-    const z=v("z"),rx=v("rx"),ry=v("ry"),sx=v("sx"),sy=v("sy"),F=v("contactF"),Hy=v("Hy");
-    const xx=sub(add(M,16),z), yy=add(M,16,z);
-    r(sub(mul(c,u),1));r(sub(rx,sq(xx)));r(sub(ry,sq(yy)));r(sub(sx,sq(rx)));r(sub(sy,sq(ry)));
-    const Q=(rr,ss)=>add(sq(ss),mul(-130,mul(rr,ss)),mul(5073,ss),mul(-55120,rr),50176);
-    r(sub(mul(u,F),Q(rx,sx)));r(sub(mul(Hy,sy),Q(ry,sy)));r(sub(sub(mul(F,Hy),sq(Hy)),mul(3,mul(u,F))));
-    const W=[];refs(h,u,W);
-    for(let i=0;i<2;i++){const p=pts[i];recs(p,i,u,W);
-      for(const [j,expr] of [[0,ks(km(Y[i],p.s),h.S)],[1,ks(km(Y[i],kb(p.t)),kb(h.T))]]){
-        const E=f("C"+i+"_"+j),A=f("A"+i+"_"+j),J=f("J"+i+"_"+j);
-        eq(E,expr);eq(A,kq(E));eq(km(J,ka(u,A)),A);W.push(J);
-      }
-    }
-    const N=v("N"),alpha=v("alpha"),theta=v("theta"),theta2=v("theta2");
-    r(sub(N,norm(ka(...W))));r(sub(alpha,add(u,sq(N))));r(sub(mul(add(1,alpha),theta),mul(c,alpha)));
-    native("pole_",c,theta,theta2);
   }else throw Error("mode");
   const width=names.length-1, support=new Set(), deg=k=>k.split(",").filter(x=>x&&x!=="0").length;
   for(const row of rows)for(const k of row.keys()){if(deg(k)>2)throw Error("not quadratic "+mode+" "+k);for(const j of k.split(",").filter(x=>x&&x!=="0"))support.add(Number(j))}
