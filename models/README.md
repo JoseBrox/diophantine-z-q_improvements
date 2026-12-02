@@ -12,9 +12,9 @@ For a relation with \(r\) arguments of dimension \(d\), its width is the number 
 |:--|--:|--:|
 | General, retained arithmetic inputs | **148** (2) | **19** (2) |
 | Specified general parameters | **165** (2) | **21** (2) |
-| Ordinary rational abc | **105** (1) | **15** (1) |
+| Ordinary rational abc | **103** (1) | **15** (1) |
 
-The quartic operation graphs have 131/146 quadratic rows and 142/159 auxiliary coordinates in the two general regimes. Their domain has width 8. The unrestricted direct models have 13/15 auxiliary coordinates in their operation graphs and domain width 3. The independently realized-pole alternative has widths 20/22. Under abc the identity model remains the recorded bound, using the transfer below. These are strict ambient upper bounds, under the retained arithmetic premises; they are not claims of global minimality.
+The quartic operation graphs have 131/146 quadratic rows and 142/159 auxiliary coordinates in the two general regimes. Their domain has width 8. The unrestricted direct models have 13/15 auxiliary coordinates in their operation graphs and domain width 3. The independently realized-pole alternative has widths 20/22. Under abc the [shared two-operand certificate](direct_index_20261202/abc_two_operand.md) improves the quartic identity model from 105 to 103 (90 quadratic rows, 100 auxiliary coordinates); the unrestricted width 15 uses the transfer below. These are strict ambient upper bounds, under the retained arithmetic premises; they are not claims of global minimality.
 
 Proof manuscripts: [direct index](direct_index_20261202/README.md), [simultaneous mixed poles](direct_index_20261202/mixed_poles.md), [quadratic compiler](direct_index_20261202/quartic.md), [quotient interpretations](../interpretations/README.md). [Exact compiler and fixture checker](direct_index_20261202/verify_quartic.py); [twenty research strategies](strategies_20261202.md); [machine-readable ledger](records_20261202.json).
 
@@ -36,7 +36,7 @@ Sources: [mixed-class finite determinants](../papers/pole_parameters/mixed_class
 
 ## Main repository audit
 
-The main project is [elliotglazer/diophantine-z-q](https://github.com/elliotglazer/diophantine-z-q). Its README's Version 22 release (28 November 2026) adopts the explicit 175-variable quartic, hence gives the 351-variable identity model above, and retains the use of Bhargava–Burungale v2, Theorem 2.3, for completeness. The older 195/229-variable quartics do not improve these identity-model transfers. The published project is credited for the underlying elliptic-index comparison and the direct construction; the improvements repository supplies the smaller circuits. The main README does not present a separate variable-width table for model/interpretation graphs. This audit covers current frontier documents and their relevant transfer mechanisms, not a fresh independent proof of every archived arithmetic dependency.
+The main project is [elliotglazer/diophantine-z-q](https://github.com/elliotglazer/diophantine-z-q). Its README's Version 22 release (28 November 2026) adopts the explicit 175-variable quartic, hence gives the 351-variable identity model above, and retains the use of Bhargava–Burungale v2, Theorem 2.3, for completeness. The older 195/229-variable quartics do not improve these identity-model transfers. The published project is credited for the underlying elliptic-index comparison and the direct construction; the improvements repository supplies the smaller circuits. The main README does not present a separate variable-width table for model/interpretation graphs. The source of [manuscript v22](https://github.com/elliotglazer/diophantine-z-q/blob/main/manuscripts/quartic_v22.tex), in particular its construction, scalar-anchor, comparison, completeness and quadratic-table sections, was also inspected for the current 175-coordinate construction. This audit covers current frontier documents and their relevant transfer mechanisms, not a fresh independent proof of every archived arithmetic dependency.
 
 ## Literature and attribution
 
