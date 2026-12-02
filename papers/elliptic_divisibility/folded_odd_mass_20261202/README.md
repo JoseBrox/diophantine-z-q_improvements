@@ -84,7 +84,7 @@ R_1=\frac{A^{-4}F_4(t_1)}{(t_1-3)^6},\quad
 G_1=\frac{F_4(t_1)}{(t_1-3)^4}.
 $$
 
-Guard all raw contact functions and denominators nonzero. Use the same five-contact bound for both t_i, with no omission of the infinite contact. Enlarge S by the fixed coefficient/difference primes, by the nonzero differences of the two lists and normalizers at A=25, and by the fixed source exceptions. These choices do not depend on the input or points.
+Guard all raw contact functions and denominators nonzero. Use the same five-contact bound for both t_i, at the five finite positions Tset. The infinite contact occurs only in the scalar configuration. Enlarge S by the fixed coefficient/difference primes, by the nonzero differences of the two lists and normalizers at A=25, and by the fixed source exceptions. These choices do not depend on the input or points.
 
 Use one rational cover coordinate z and three finite roots
 
@@ -205,7 +205,7 @@ Choose T=[j]P sufficiently deep at B and G to make C_ell satisfy tag one, and av
 
 ## 7. The enlarged Selmer graph and the actual prime pattern
 
-The twist level for the folded cover is d_E=5rR_0R_1L_g^3. In the Kummer coordinates ([x+3d_E],[x-d_E]) its class is ([5R_0R_1],[-5rR_1]); translating by the torsion point at x=-d_E is not intended (there is no such root). The torsion pair in those Kummer coordinates used to switch to the positive class is ([3],[-d_E]), i.e. the point with x=0. Multiplication by this pair gives ([15R_0R_1],[R_0L_g]), the class used in the normalized Lemma 6.1 test. Both classes are equivalent modulo rational 2-torsion.
+The twist level for the folded cover is d_E=5rR_0R_1L_g^3. In the Kummer coordinates ([x+3d_E],[x-d_E]) its class is ([5R_0R_1],[-5rR_1]); the torsion pair ([3],[-d_E]) at x=-3d_E switches to the positive class (Sun–Li (6.3)). Multiplication by this pair gives ([15R_0R_1],[R_0L_g]), the class used in the normalized Lemma 6.1 test. Both classes are equivalent modulo rational 2-torsion.
 
 Retain the denominator D_eta=2 D_0 product(a), with D_0 congruent to 83 mod 120 and profile-zero auxiliary primes a congruent to 1 mod 120. The exact nine-position prime pattern is
 
@@ -215,7 +215,7 @@ I_i=u-D_\eta\Lambda^2\theta_i w_0^2\ (0\le i\le4),\quad
 J_j=u-D_\eta\Lambda^2(\theta_j/A)w_0^2\ (1\le j\le4).
 $$
 
-Here u,w_0 and Lambda are chosen witnesses/clearing constants in the prime theorem, not additional ordinary coordinates. All nine values are distinct primes congruent to 1 mod 120, by the source prescription. As in the previous nine-contact refinement the exact squareclasses are
+Here u,w_0 and Lambda are chosen witnesses/clearing constants in the prime theorem, not additional ordinary coordinates. All nine values are distinct primes of zero profile, by the source norm congruences (in particular 1 modulo 120). As in the previous nine-contact refinement the exact squareclasses are
 
 $$
 [R_0]=[D_\eta\prod_i I_i],\qquad [R_1]=[\prod_j J_j].
