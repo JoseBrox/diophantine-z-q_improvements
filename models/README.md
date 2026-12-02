@@ -43,6 +43,6 @@ The main project is [elliotglazer/diophantine-z-q](https://github.com/elliotglaz
 * \(\mathbb Z\mathbb Q\) Diophantine Project contributors, *\(\mathbb Z\) is Diophantine in \(\mathbb Q\)* (2026), [main repository](https://github.com/elliotglazer/diophantine-z-q); [improvements repository](https://github.com/JoseBrox/diophantine-z-q_improvements).
 * M. Bhargava and A. Burungale, *A Diophantine definition of \(\mathbb Z\) in \(\mathbb Q\)*, [arXiv:2611.16130v2](https://arxiv.org/abs/2611.16130v2), especially §§2, 4–6 (pole realization, arithmetic on a model, and the passage to actual rational integers). The preprint is an inherited arithmetic source, not a newly independently established theorem in this note.
 * B. Poonen, *Undecidability in number theory*, [author's manuscript](https://math.mit.edu/~poonen/papers/aws2003.pdf), discussion of Diophantine models and interpretations.
-* Z.-W. Sun, [arXiv:2610.20691v2](https://arxiv.org/abs/2610.20691v2), Theorem 4.1, used only in the stronger prime-pattern form and compatibility established in the project's source notes.
+* Z.-W. Sun, *86 unknowns for Hilbert's tenth problem over the rationals*, [arXiv:2610.20691v2](https://arxiv.org/abs/2610.20691v2) (19 October 2026), Theorem 4.1, used only in the stronger prime-pattern form and compatibility established in the project's source notes.
 
 The exact status of each new direct-model construction is recorded separately. No global optimum is asserted.
