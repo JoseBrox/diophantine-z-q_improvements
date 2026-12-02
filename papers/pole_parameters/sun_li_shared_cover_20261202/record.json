@@ -17,11 +17,13 @@
   "final_coefficient_height_bound": null,
   "source_pell_degree": {
     "old": 22,
-    "new": 6
+    "intermediate": 6,
+    "new": 3
   },
   "comparison_tag": {
     "old": 528,
-    "new": 73
+    "intermediate": 73,
+    "new": 37
   },
   "scalar_tag": {
     "old": 48,
@@ -60,5 +62,17 @@
       175,
       52
     ]
+  },
+  "followup": {
+    "proof": "cubic_and_transfers.md",
+    "exact_checker": "check_cubic_transfers.py",
+    "ordinary_abc_transfer": {
+      "variables": 11,
+      "degree_upper_bound": 304001,
+      "change": "shifted direct reciprocal gate"
+    },
+    "terminal_zero_specialization": "obstructed on a prepared input, not established on actual cover inputs",
+    "pell_comparison_deletion": "fixed-word cofinal scheme obstructed",
+    "general_shared_cover": "local implication only; quantitative preparation and global rational realization remain open"
   }
 }
