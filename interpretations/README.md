@@ -18,11 +18,11 @@ The [adopted optimization protocol](../models/optimization_protocol.md) uses str
 
 | Route | Best recorded quartic interpretation | Unrestricted degree |
 |---|---:|---:|
-| General, retained arithmetic inputs | **139** | **19** |
-| Specified general parameters | **154** | **21** |
-| Ordinary rational abc | **100** (identity model) | **15** |
+| General, retained arithmetic inputs | **137** | **19** |
+| Specified general parameters | **152** | **21** |
+| Ordinary rational abc | **99** (identity model) | **15** |
 
-The [four-to-one signed norm-root quotient](../models/compression_20261202/README.md#5-genuine-four-to-one-quotient) improves on the older two-to-one quartic quotient. Its full profiles are (3; 8, 11, 35, 139; 4) and (3; 8, 11, 35, 154; 4). The unrestricted two-to-one square-root code below has profiles (2; 3, 5, 7, 19; UD) and (2; 3, 5, 7, 21; UD), where UD means a finite determinant prescription with unevaluated numerical degree. The genuine one-coordinate abc quotient has profile (1; 11, 12, 15, 15; UD). For the abc quartic the 100 bound is presently the identity interpretation.
+The [four-to-one signed norm-root quotient](../models/compression_20261202/README.md#5-genuine-four-to-one-quotient) improves on the older two-to-one quartic quotient. Its full profiles are (3; 8, 11, 35, 137; 4) and (3; 8, 11, 35, 152; 4). The unrestricted two-to-one square-root code below has profiles (2; 3, 5, 7, 19; UD) and (2; 3, 5, 7, 21; UD), where UD means a finite determinant prescription with unevaluated numerical degree. The genuine one-coordinate abc quotient has profile (1; 11, 12, 15, 15; UD). For the abc quartic the 99 bound is presently the identity interpretation. The [saturated point-torsion quotient](../models/torsion_20261202/README.md) has quartic profiles (3; 8, 24, 53, 143; 4) and (3; 8, 24, 53, 158; 4), with a corrected alternate comparison that allows either torsion representative. Its unrestricted abscissa quotient has profiles (2; 3, 5, 7, 19; UD) and (2; 3, 5, 7, 21; UD). The latter uses finite canonical lifting, not an unsaturated choice of representative. Neither construction is a strict advantage over the best injective model.
 
 The [translation constructions](../models/translation_20261202.md) preserve all original representatives. In particular the specified unrestricted square-root code has a uniform direct translation in at most \(4k+9\) coordinates for any input equation on \(k\) integer unknowns, independent of circuit length; its per-input degree and coefficient costs can be enormous. The same primary widths are currently attainable by injective models: no strict quotient advantage has been established. All numbers remain upper bounds under their source arithmetic hypotheses; no global minimum is known or claimed.
 
