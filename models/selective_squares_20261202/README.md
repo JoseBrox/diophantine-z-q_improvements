@@ -91,3 +91,8 @@ This is 19/21, exactly the previous unrestricted primary widths, with one fewer 
 A strict width saving would require eliminating the auxiliary square-label point, or sharing another ordinary coordinate. Polarization alone does not do that. The present method is a genuine elimination of an independent comparison numerator in the general three-code multiplication construction, with explicit saturated completeness, not a claim that two distinct labels can be compared using the same numerator at the same prime.
 
 The [exact checker](verify.mjs) was executed for all 42 marker-menu entries and 68,921 polarization fixtures. It does not test the retained prime-pattern or analytic-rank premises.
+
+
+## Subsequent elimination audit
+
+The [auxiliary-label obstructions](auxiliary_label_obstructions.md) exclude simple exact two-affine-index predicates, finite-stage recovery from the three label points plus at most one scalar, and a finite menu of fixed words in the comparison witnesses with the existing arbitrary-avoidance canonical preparation. These are scoped negative results; reference-dependent finite algebra or a different nonlinear coupling of families is not ruled out. The auxiliary point is still required by this construction.
