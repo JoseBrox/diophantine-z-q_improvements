@@ -39,3 +39,14 @@ The additional [abc compiler](direct_index_20261202/verify_abc_two_operand.py) w
 ## References
 
 The detailed source-version links are in the individual [direct-index](direct_index_20261202/README.md), [mixed-pole](direct_index_20261202/mixed_poles.md), [quartic](direct_index_20261202/quartic.md) and [interpretation](../interpretations/README.md) manuscripts. For standard 2-descent, see J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Springer GTM 106 (2009), Chapter X, §1 (Kummer/descent maps), and the explicit full-two-torsion Kummer coordinates in Bhargava–Burungale v2 §2. The principal new arithmetic input is the project’s pinned v131/v111/v62/v88 chain, with the Tian–Yuan–Zhang/Smith criterion for the mixed-pole refinement as audited in that source. No independent new external arithmetic theorem is claimed.
+
+
+## Continuation after adopting the refined protocol (2 December)
+
+- The primitive reference chart, scaled pole and one-component label compression have been proved and exactly compiled; quartic ring widths are now 139/154/100. The previous 148/165/103 and new 142/157 two-component alternatives remain in the full ledger.
+- Addition now uses only the elliptic group law, with no comparison numerators (35 quartic variables; 7 in the two-component unrestricted presentations). This also improves the gate-based secondary metric.
+- The specified unrestricted model has a solution-preserving direct translation with at most \(4k+9\) coordinates for any polynomial on \(k\) integer inputs. The general \(4k+7\) bound is per-input existence, not an effective uniform coefficient algorithm.
+- The four-to-one norm-root quotient reaches the same quartic widths as the best models. The proposed cheaper torsion quotient by dropping the second norm equation still lacks saturated canonical completeness; simply identifying canonical multiplication numerators also fails on general labels. The scoped fixed-group-word obstruction is proved in the compression manuscript.
+- The next steps are a nonlinear multiplication numerator elimination, a genuinely cheaper saturated quotient, and further circuit-level detector compression. Cross-track transfer audits are recorded in the [persistent queue](../docs/model_transfer_queue.md).
+
+See the [new proofs](compression_20261202/README.md), [translation note](translation_20261202.md), [adopted protocol](optimization_protocol.md), and [machine-readable profiles](records_20261202.json). The inherited arithmetic premises are not independently discharged.
