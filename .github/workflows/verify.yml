@@ -86,7 +86,9 @@ jobs:
       - name: Verify full auxiliary points in the general twenty-five-variable construction
         run: python -B scripts/verify_v72.py --report /tmp/v72-verification.json
       - name: Verify folded odd-mass Selmer boundaries and local gate arithmetic
-        run: python -B papers/elliptic_divisibility/folded_odd_mass_20261202/check.py
+        run: |
+          python -B papers/elliptic_divisibility/folded_odd_mass_20261202/check.py
+          python -B papers/elliptic_divisibility/folded_odd_mass_20261202/check_without_normalizer.py
       - name: Verify full auxiliary elliptic points and the eleven-variable degree bound
         run: python -B scripts/verify_v71.py --report /tmp/v71-verification.json
       - name: Verify actual-trace arithmetic and quadratic obstructions

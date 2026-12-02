@@ -282,3 +282,7 @@ Fix the constants s,epsilon,k_s,D,M as above (the last two sufficiently large), 
 The 16-coordinate restriction q=1 preserves soundness but no all-integer realization of that restriction is proved. In particular the raw odd valuations would no longer be normalized to one, and the simultaneous terminal squareclass/real preparation would be lost. The main open arithmetic issue is still proving a sufficient uniform weighted mass lower bound or replacing this growth amplifier entirely. No conditional hypothesis has been removed from the non-mass record. The previous 18-variable OM proof and the 20-variable non-mass Sun–Li route are preserved.
 
 Reproduction: python check.py. This verifies 128 exact compressed Selmer matrices, the eight surviving parity patterns, and the gate inequalities on a finite valuation grid. It does not prove WM, the retained height/prime supplier or the rational realization implications. The full mathematical argument above specifies where each of those inputs is used.
+
+## Continuation
+
+The [normalizer-free continuation](without_normalizer.md) proves a different 16-variable source under the same WM and Sun–Li premises, by redesigning the normalization and detector; it does not assert completeness of the old q=1 specialization. The full-depth two-weight theorem and the unresolved odd-mass gap are recorded there.
