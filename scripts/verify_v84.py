@@ -124,7 +124,7 @@ def main():
     historical=(ROOT/"docs/busy_beaver_and_expanded_sizes_20261120_v84.md").read_text()
     for name in ("quartic163-N1.txt","quartic179.txt","quartic56-B3.txt"):
         assert f'{receipt["artifacts"][name]["bytes"]/1000:.3f}' in historical,name
-    assert "BB(t)" in historical
+    assert r"\mathrm{BB}(t)" in historical
     print("BB profile, literal-byte formula, three coarse fixture bounds and dated report: PASS")
     result={"schema":"diophantine-expanded-txt-verification/v84","status":"PASS",
             "quartic163_N1_bytes":60907,"quartic179_bytes":66905,

@@ -13,6 +13,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install sympy==1.14.0 passagemath-pari==10.8.14
+      - name: Verify README navigation and mathematical markup
+        run: python -B scripts/verify_readme.py
       - name: Verify Sun–Li original and compressed Selmer graphs and Pell source identities
         run: python -B papers/pole_parameters/sun_li_shared_cover_20261202/check.py
       - name: Verify cubic Pell identities, terminal obstruction and reciprocal transfer

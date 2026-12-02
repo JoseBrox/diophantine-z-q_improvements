@@ -78,9 +78,9 @@ See the [undecidability track](undecidability/README.md) for all source qualific
 
 ## Current complexity records for Diophantine models
 
-A model codes each integer by one tuple of rationals. The [refined optimization protocol](models/optimization_protocol.md) orders candidates lexicographically by (1) ambient ring complexity $C_{\rm ring}=\max(N_D,N_=,N_+,N_\times)$, (2) solution-preserving uniform translation bounds $N_T(k,L)$, (3) maximum total degree, and (4) coefficient and presentation complexity. All free code coordinates and all existential witnesses count. Every operation must reject invalid representatives. Ordinary equality is implicit for injective codes; genuine quotient interpretations require an ambient equality certificate. These are construction upper bounds, not proven minima. Separate degree and arithmetic/effectivity regimes are retained.
+A model codes each integer by one tuple of rationals. The [refined optimization protocol](models/optimization_protocol.md) orders candidates lexicographically by (1) ambient ring complexity $C_{\rm ring}=\max(N_D,N_{=},N_+,N_\times)$, (2) solution-preserving uniform translation bounds $N_T(k,L)$, (3) maximum total degree, and (4) coefficient and presentation complexity. All free code coordinates and all existential witnesses count. Every operation must reject invalid representatives. Ordinary equality is implicit for injective codes; genuine quotient interpretations require an ambient equality certificate. These are construction upper bounds, not proven minima. Separate degree and arithmetic/effectivity regimes are retained.
 
-The full profile is $(d;N_D,N_=,N_+,N_\times;\deg)$. A dash indicates implicit tuple equality, and UD indicates an exact unrestricted-degree finite-algebra prescription whose numerical degree bound has not been evaluated. The following tables use strict ambient graphs.
+The full profile is $(d;N_D,N_{=},N_+,N_\times;\deg)$. A dash indicates implicit tuple equality, and UD indicates an exact unrestricted-degree finite-algebra prescription whose numerical degree bound has not been evaluated. The following tables use strict ambient graphs.
 
 | Regime | Quartic profile | $C_{\rm ring}$ | Unrestricted profile | $C_{\rm ring}$ |
 |---|---|---:|---|---:|
