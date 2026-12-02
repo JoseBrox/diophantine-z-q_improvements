@@ -50,3 +50,9 @@ The detailed source-version links are in the individual [direct-index](direct_in
 - The next steps are a nonlinear multiplication numerator elimination, a genuinely cheaper saturated quotient, and further circuit-level detector compression. Cross-track transfer audits are recorded in the [persistent queue](../docs/model_transfer_queue.md).
 
 See the [new proofs](compression_20261202/README.md), [translation note](translation_20261202.md), [adopted protocol](optimization_protocol.md), and [machine-readable profiles](records_20261202.json). The inherited arithmetic premises are not independently discharged.
+
+## Further continuation (2 December)
+
+- The [shared numerator model](shared_numerator_20261202/README.md) removes one independent comparison numerator in the ordinary-abc identity route (99 variables, 88 quadratic rows). The general simultaneous three-code multiplication numerator remains open: the selective comparison at disjoint primes does not impose the three-label product residual at a common prime.
+- The [scaled residual and point-torsion continuation](torsion_20261202/README.md) gives 137/152 general quartic widths. Saturated point-torsion completeness is solved in both degree regimes (143/158 quartic, 19/21 unrestricted); no strict quotient-width advantage is established.
+- The [actual-circuit transfer audit](../docs/model_transfer_audit_20261202.md) verifies that the analogous unit and pole deletions are not immediate in the literal tables. Its positive transfers are degree 304001 for the eleven-variable literal abc family, and 47/49 for the unrestricted decision-instance compiler with the retained mixed-class analytic-rank criterion.
