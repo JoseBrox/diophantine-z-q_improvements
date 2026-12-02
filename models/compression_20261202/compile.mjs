@@ -168,7 +168,7 @@ function compile(mode, nc=2, quotient=false, product=true, oldCode=false) {
 function run(){
   const out=[];
   for(const q of [false,true])for(const mode of ["domain","equality","add"])out.push(compile(mode,2,q));
-  for(const n of [2,3]){for(const q of [false,true])out.push(compile("general",n,q,true,false));out.push(compile("general",n,false,true,true))}
+  for(const n of [2,3]){for(const q of [false,true])out.push(compile("general",n,q,true,false));out.push(compile("general",n,false,true,true));out.push(compile("general",n,false,false,true))}
   for(const product of [false,true])out.push(compile("abc",2,false,product));
   return out;
 }
