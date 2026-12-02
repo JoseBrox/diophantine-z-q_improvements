@@ -2,23 +2,33 @@
 
 We work with the ring \((\mathbb Z;0,1,+,\cdot)\) in \(\mathbb Q\), with integer coefficients (rational coefficients can always be cleared). A **model** is an injective coding \(\iota:\mathbb Z\to\mathbb Q^d\), whose image \(D\) and transported operation graphs are Diophantine. In an **interpretation** the code may instead be many-to-one; the equivalence relation must also be Diophantine. See [interpretations](../interpretations/README.md).
 
-## Counting protocol
+## Refined optimization protocol (adopted 2 December 2026)
 
-For a relation with \(r\) arguments of dimension \(d\), its width is the number \(rd+w\) of rational coordinates in a single equation, including the free coordinates and the \(w\) existential ones. We require the graph as a subset of the entire ambient affine space, not just of \(D^r\). The record is the maximum of the domain, equality (when needed), addition and multiplication widths. Constants 0 and 1 are named by fixed rational tuples; no quantified parameter is needed. A quartic record means equations of degree at most four, with the difficult operation graph represented by a quartic. It is not a single equation simultaneously listing the whole infinite ring. We do not add the widths of different relations. We record auxiliary counts and code dimensions as well. Relative-to-domain operation graphs are a different, potentially much cheaper, metric.
+We optimize lexicographically: first \(C_{\rm ring}=\max(N_D,N_=,N_+,N_\times)\) for strict ambient relation graphs; second a solution-preserving uniform translation bound \(N_T(k,L)\); third maximum total degree; fourth coefficient height, monomial support, expanded size and presentation complexity. An injective model omits the equality predicate (ordinary tuple equality). All free coordinates and existential witnesses count. An interpretation must be saturated and reject invalid codes. Separate the actual integer definition and existential-only undecidability metric. See the [complete adopted protocol](optimization_protocol.md) and [translation proofs](translation_20261202.md), including the exact meaning of uniformity, coefficients and effectivity.
 
 ## Current records — 2 December 2026
 
-| Regime | Quartic: width (code dimension) | Unrestricted: width (code dimension) |
-|:--|--:|--:|
-| General, retained arithmetic inputs | **148** (2) | **19** (2) |
-| Specified general parameters | **165** (2) | **21** (2) |
-| Ordinary rational abc | **103** (1) | **15** (1) |
+Profiles are \((d;N_D,N_=,N_+,N_\times;\deg)\); UD is the exact finite determinant prescription with unevaluated numerical degree bound.
 
-The quartic operation graphs have 131/146 quadratic rows and 142/159 auxiliary coordinates in the two general regimes. Their domain has width 8. The unrestricted direct models have 13/15 auxiliary coordinates in their operation graphs and domain width 3. The independently realized-pole alternative has widths 20/22. Under abc the [shared two-operand certificate](direct_index_20261202/abc_two_operand.md) improves the quartic identity model from 105 to 103 (90 quadratic rows, 100 auxiliary coordinates); the unrestricted width 15 uses the transfer below. These are strict ambient upper bounds, under the retained arithmetic premises; they are not claims of global minimality.
+| Regime | Quartic profile | \(C_{\rm ring}\) | Unrestricted profile | \(C_{\rm ring}\) |
+|:--|:--|--:|:--|--:|
+| General, retained arithmetic inputs | (3; 8, –, 35, 139; 4) | **139** | (2; 3, –, 7, 19; UD) | **19** |
+| Specified general parameters | (3; 8, –, 35, 154; 4) | **154** | (2; 3, –, 7, 21; UD) | **21** |
+| Ordinary rational abc | (1; 52, –, 100, 100; 4) | **100** | (1; 11, –, 15, 15; UD) | **15** |
 
-Proof manuscripts: [direct index](direct_index_20261202/README.md), [simultaneous mixed poles](direct_index_20261202/mixed_poles.md), [quadratic compiler](direct_index_20261202/quartic.md), [quotient interpretations](../interpretations/README.md). [Exact compiler and fixture checker](direct_index_20261202/verify_quartic.py); [twenty research strategies](strategies_20261202.md); [machine-readable ledger](records_20261202.json).
+The [compressed quartic construction](compression_20261202/README.md) gives 120/133 quadratic rows for multiplication in the two general regimes (130/145 auxiliary coordinates), 49 rows for addition (26 auxiliaries), and six for the domain (five auxiliaries). The abc graphs use 85 quadratic rows and 97 auxiliary coordinates. The same 139/154 counts are attained by four-to-one quotients, with ambient equality width 11. The compressed two-coordinate alternative has multiplication width 142/157 and remains available where a smaller code dimension is useful. Unrestricted multiplication widths are unchanged, but addition needs only 7 variables (one finite selector). Independent-pole alternatives have multiplication widths 20/22.
 
-For relative-to-domain operation graphs the best transferred bounds are 148/165/52 at degree four and 19/21/11 at unrestricted degree, since the identity-model arithmetic graphs then need just three coordinates.
+| Regime | Quartic uniform \(N_T\) bound | Unrestricted uniform \(N_T\) bound |
+|:--|:--|:--|
+| General | \(8k+133L\) | \(2(k+L)+12L_\times+1\) |
+| Specified | \(8k+148L\) | \(\min(2(k+L)+14L_\times+1,4k+9)\) |
+| Ordinary abc | \(99\lfloor k/2\rfloor+52(k\bmod2)+L\) | \(13\lfloor k/2\rfloor+10(k\bmod2)+1\) |
+
+These are stated construction bounds, not minima. The general unrestricted \(4k+7\) per-input existence statement has a new ineffective coefficient for each polynomial, hence is not asserted as a uniform effective compiler. For all gate-based bounds the fixed sufficiently large coefficient can be hardwired; if it is ineffective, its numerical specification is not claimed. For the gate-sensitive counts replace \(L_\times\) by \(L\) to obtain the worst-case \(k,L\) bound. All specified constructions retain their effective arithmetic inputs. The determinant recipe is exact, with a branchwise degree formula in the translation note; the enormous numeric degrees and coefficients have not been evaluated.
+
+The [machine-readable ledger](records_20261202.json) records full profiles, coefficients, alternatives, degree and proof provenance. The [exact compiler](compression_20261202/compile.mjs) and [executed verification receipt](compression_20261202/verification.json) record the quadratic and expanded coefficient counts. For relative-to-domain operation graphs the best transferred bounds are 139/154/52 at degree four and 19/21/11 at unrestricted degree, since the identity-model arithmetic graphs then need just three coordinates.
+
+Earlier proofs: [direct index](direct_index_20261202/README.md), [mixed poles](direct_index_20261202/mixed_poles.md), [previous quartic compiler](direct_index_20261202/quartic.md), [two-operand abc certificate](direct_index_20261202/abc_two_operand.md), [quotient interpretations](../interpretations/README.md), and [twenty research strategies](strategies_20261202.md). See the [cross-track transfer queue](../docs/model_transfer_queue.md) before applying a model change to the literal integer definition or undecidability records. None of the current model improvements alone proves a new literal-integer definition.
 
 ## Initial audit: inherited identity models
 
