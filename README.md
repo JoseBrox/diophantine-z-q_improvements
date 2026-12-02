@@ -65,6 +65,40 @@ The unrestricted-degree bounds describe complete finite determinant specificatio
 
 The [results JSON](data/results_20261123_v88.json) records all five new finite-algebra specifications and parameter qualifications; the [v82 records](data/results_20261120_v82.json) preserve the unchanged quartic specifications. The new fixture TXT upper bounds use the same exact character-count argument as v84, replayed in the v88 gate. Weaker fixed-exponent versions of abc and alternative coefficient presentations are retained in the [detailed proof guide](docs/results_20261119_v78.md#weaker-hypotheses-and-generalizations).
 
+## Fewest variables currently recorded for Diophantine models
+
+A model codes each integer by one tuple of rationals. We count the maximum total number of rational coordinates (free code coordinates **and** existential witnesses) in a single defining polynomial for the domain, equality, addition or multiplication. Operation graphs are required to reject tuples outside the domain. These are upper bounds, not lower bounds or claims of optimality.
+
+| Arithmetic assumptions / coefficient regime | Quartic | Unrestricted degree |
+|---|---:|---:|
+| General, retained arithmetic inputs | **148** | **19** |
+| Specified general parameters | **165** | **21** |
+| Ordinary rational abc | **105** | **15** |
+
+The new direct-index constructions use the signed ordinate of an odd multiple of the fixed elliptic generator. They omit the scalar and Lucas blocks needed to compare an index to an external rational input. See [model audit and conventions](models/README.md), [quartic construction](models/direct_index_20261202/quartic.md), and [unrestricted construction and mixed poles](models/direct_index_20261202/mixed_poles.md). The abc bounds are identity-model transfers from the integer-definition and simultaneous-certificate results. All arithmetic-input qualifications in the source manuscripts are retained. The [twenty-strategy research ledger](models/strategies_20261202.md) separates proved constructions from open routes.
+
+## Fewest variables currently recorded for Diophantine interpretations
+
+An interpretation permits several rational codes for the same integer. In addition to domain and arithmetic graphs it specifies a Diophantine equivalence relation. The same strict ambient variable convention applies.
+
+| Arithmetic assumptions / coefficient regime | Quartic | Unrestricted degree |
+|---|---:|---:|
+| General, retained arithmetic inputs | **148** | **19** |
+| Specified general parameters | **165** | **21** |
+| Ordinary rational abc | **105** | **15** |
+
+Every model is an interpretation with equality of codes. The general bounds in the table are also attained by genuinely noninjective interpretations: a norm-root sign in the quartic construction and a finite signed-coset cover at unrestricted degree. See the [interpretation manuscript](interpretations/README.md). The abc quartic entry is the identity interpretation; the unrestricted entry also has a genuine quotient presentation.
+
+### How these three problems differ
+
+* A **Diophantine representation of the integers** recognizes the actual rational numbers that are integers, in their usual location inside the rationals.
+* A **Diophantine model** may place the integers somewhere else: each integer has a unique rational code, with Diophantine tests for valid codes, addition and multiplication. The code need not be the integer itself.
+* A **Diophantine interpretation** relaxes uniqueness: several codes may stand for the same integer, provided their equivalence is Diophantine and the operations are well-defined on equivalence classes.
+
+A representation gives the identity model, and a model gives an interpretation. All three are sufficient for transferring the undecidability of Hilbert's tenth problem over the integers. But recognizing arithmetic on codes does not automatically recognize the integer represented by a given rational number. A Diophantine bridge from external rational values to their codes is an additional construction, and its cost matters here. Our model improvements do not yet improve the integer-definition records.
+
+If arithmetic relations are instead counted only **relative to an already certified domain**, the identity model has addition and multiplication given by three-coordinate equations. That alternative convention gives upper bounds of 148/165/52 (quartic) and 19/21/11 (unrestricted), taking the better of the identity and direct-index bounds in each regime. The tables above use strict ambient graphs throughout, not this alternative convention or the existential-only instance convention for undecidability.
+
 ## Fewest variables currently recorded for undecidability
 
 **Corrected research targets (24 November 2026):** quartic **163 / 178 / 54**, unrestricted degree **25 / 27 / 11**, in general / specified / ordinary-abc order. See [target clarification](undecidability/research_targets_20261124.md). These are goals, not established bounds. The earlier 263 target was a mistaken prospective target.
