@@ -34,10 +34,10 @@ function compile(parent,product=true){
  ...[0,1].flatMap(i=>[mul(2,mul(ds0,v("n_err_"+i+"_0"))),mul(4,mul(ds1,v("n_err_"+i+"_1"))) ]));
  // trace = 20 + Tr(x(A1)+x(A2)+2a); Tr(2a)=12.
  eq(tr,traceExpr,"positive_trace");
- const y1=v("Y1sq"),y2=v("Y2sq"),L=v("heightL"),L2=v("heightL2"),T2=v("trace2"),M=v("heightM"),M2=v("heightM2"),M4=v("heightM4"),a=v("center"),z=v("slope");
- eq(y1,sq(Y1),"Y1_square");eq(y2,sq(Y2),"Y2_square");eq(L,add(sq(y1),sq(y2)),"height_L");
+ const L=v("heightL"),L2=v("heightL2"),T2=v("trace2"),M=v("heightM"),M2=v("heightM2"),a=v("center"),z=v("slope");
+ eq(L,add(sq(sub(Y1,1)),sq(sub(Y2,1))),"height_L");
  eq(L2,sq(L),"height_L2");eq(T2,sq(tr),"height_T2");eq(M,add(vars.get("parameter"),mul(2,add(sq(L2),sq(T2)))),"height_M");
- eq(M2,sq(M),"height_M2");eq(M4,sq(M2),"height_M4");eq(a,add(sq(M4),784),"center");
+ eq(M2,sq(M),"height_M2");eq(a,add(sq(M2),784),"center");
  const P=(xs)=>{let p=[1n];for(const k of xs){const q=Array(p.length+1).fill(0n);for(let i=0;i<p.length;i++){q[i]-=p[i]*BigInt(k*k);q[i+1]+=p[i]}p=q}return p};
  const P0=P([2,16,21,25]),P1=P([5,14,23,24]);if(P0.slice(1).some((x,i)=>x!==P1[i+1]))throw Error("derivative mismatch");
  const shift=P1[0]-P0[0];if(!shift)throw Error("identical polynomials");
