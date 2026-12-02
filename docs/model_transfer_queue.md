@@ -32,3 +32,13 @@ Current literal-integer records remain 161/175/52 quartic and 22/24/11 unrestric
 ## Second transfer audit (2 December)
 
 See the [actual-circuit audit](model_transfer_audit_20261202.md) and its pinned occurrence census. The [scaled residual and saturated torsion quotient](../models/torsion_20261202/README.md) remove two model unit-power coordinates and solve the representative-completeness problem in both degree regimes. The [shared numerator](../models/shared_numerator_20261202/README.md) eliminates one physical comparison numerator under ordinary abc. The general simultaneous three-code multiplication numerator remains open. The [unequal-contact literal transfer](../papers/conditional_few_variables/six_test_sum_20261125/asymmetric_degree.md) lowers the eleven-variable degree ceiling to 304001. The [mixed-pole instance transfer](../undecidability/direct_index_mixed_poles_20261202/README.md) improves the existential-only counts, with its extra retained criterion stated separately.
+
+## Third literal-definition transfer audit (2 December): Sun–Li v1
+
+The [new source audit and nine-contact refinement](../papers/pole_parameters/sun_li_shared_cover_20261202/README.md) records 20 total variables including the input, with the source-specific retained arithmetic premises. Its shared coefficient-five cover, quadratic Pell base and single ordinary comparison list are relevant to the other tracks. The exact graph has nine actual contact primes and 49 factors (previously 21 and 82). The published 22/24/11 literal-definition constructions are retained as separate alternatives under their original qualifications; the new 20 is an ineffective existence family, not a specified or independently unconditional replacement. No recent quotient or compressed model has yet removed one of the seven elliptic abscissa bases in this source.
+
+| ID | Origin | Target | Status |
+|---|---|---|---|
+| L-20261202-SL1 | [Nine-contact shared cover and quadratic Pell base](../papers/pole_parameters/sun_li_shared_cover_20261202/README.md) | Models/interpretations: audit whether simultaneous direct-index multiplication can use the single coefficient-five cover, without requiring the external-input comparison or extra independent squareclasses. Undecidability: compare a direct-source multi-input transfer rather than multiplying a unary certificate count. | New proved conditional literal-source simplification; no automatic operation-width or undecidability improvement. A new ordered global realization and full circuit census are required. |
+
+Continue reading this queue at the start of research in each track; no unattended or cross-chat notification mechanism is implied.
