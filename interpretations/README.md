@@ -14,15 +14,17 @@ The usual model definition and the quotient definition are discussed in B. Poone
 
 ## Record convention and bounds
 
-We use the [strict ambient width convention](../models/README.md): the total rational coordinates of each relation, including all free code components, with the maximum taken across domain, equivalence and arithmetic graphs. Constants are named by fixed code tuples or their equivalence classes. Every model counts as an interpretation with coordinate equality; we also give genuine noninjective presentations separately.
+The [adopted optimization protocol](../models/optimization_protocol.md) uses strict ambient ring complexity, then solution-preserving uniform translation bounds, then degree and coefficient/presentation complexity. See the [full ledger](../models/records_20261202.json). Every model counts as an interpretation with coordinate equality; we also keep genuinely noninjective profiles separately.
 
-| Route | Best recorded interpretation quartic | Unrestricted degree |
+| Route | Best recorded quartic interpretation | Unrestricted degree |
 |---|---:|---:|
-| General, retained arithmetic inputs | **148** | **19** |
-| Specified general parameters | **165** | **21** |
-| Ordinary rational abc | **103** | **15** |
+| General, retained arithmetic inputs | **139** | **19** |
+| Specified general parameters | **154** | **21** |
+| Ordinary rational abc | **100** (identity model) | **15** |
 
-The first two quartic bounds are also attained by genuinely two-to-one interpretations, as proved in [the quartic manuscript §7](../models/direct_index_20261202/quartic.md). The unrestricted 19/21 bounds are also attained by genuinely two-to-one interpretations (below). The [abc quartic 103](../models/direct_index_20261202/abc_two_operand.md) is the identity interpretation; the unrestricted 15 can also be attained by a genuine two-to-one interpretation (below). All numbers are upper bounds under their source arithmetic hypotheses; no global minimum is known or claimed.
+The [four-to-one signed norm-root quotient](../models/compression_20261202/README.md#5-genuine-four-to-one-quotient) improves on the older two-to-one quartic quotient. Its full profiles are (3; 8, 11, 35, 139; 4) and (3; 8, 11, 35, 154; 4). The unrestricted two-to-one square-root code below has profiles (2; 3, 5, 7, 19; UD) and (2; 3, 5, 7, 21; UD), where UD means a finite determinant prescription with unevaluated numerical degree. The genuine one-coordinate abc quotient has profile (1; 11, 12, 15, 15; UD). For the abc quartic the 100 bound is presently the identity interpretation.
+
+The [translation constructions](../models/translation_20261202.md) preserve all original representatives. In particular the specified unrestricted square-root code has a uniform direct translation in at most \(4k+9\) coordinates for any input equation on \(k\) integer unknowns, independent of circuit length; its per-input degree and coefficient costs can be enormous. The same primary widths are currently attainable by injective models: no strict quotient advantage has been established. All numbers remain upper bounds under their source arithmetic hypotheses; no global minimum is known or claimed.
 
 ## Manuscript: two-to-one square-root code at unrestricted degree
 
