@@ -73,9 +73,9 @@ A model codes each integer by one tuple of rationals. We count the maximum total
 |---|---:|---:|
 | General, retained arithmetic inputs | **148** | **19** |
 | Specified general parameters | **165** | **21** |
-| Ordinary rational abc | **105** | **15** |
+| Ordinary rational abc | **103** | **15** |
 
-The new direct-index constructions use the signed ordinate of an odd multiple of the fixed elliptic generator. They omit the scalar and Lucas blocks needed to compare an index to an external rational input. See [model audit and conventions](models/README.md), [quartic construction](models/direct_index_20261202/quartic.md), and [unrestricted construction and mixed poles](models/direct_index_20261202/mixed_poles.md). The abc bounds are identity-model transfers from the integer-definition and simultaneous-certificate results. All arithmetic-input qualifications in the source manuscripts are retained. The [twenty-strategy research ledger](models/strategies_20261202.md) separates proved constructions from open routes.
+The new direct-index constructions use the signed ordinate of an odd multiple of the fixed elliptic generator. They omit the scalar and Lucas blocks needed to compare an index to an external rational input. See [model audit and conventions](models/README.md), [quartic construction](models/direct_index_20261202/quartic.md), and [unrestricted construction and mixed poles](models/direct_index_20261202/mixed_poles.md). The abc bounds use the new [103-coordinate shared two-operand quartic](models/direct_index_20261202/abc_two_operand.md) and the existing simultaneous-integer-certificate theorem at unrestricted degree. All arithmetic-input qualifications in the source manuscripts are retained. The [twenty-strategy research ledger](models/strategies_20261202.md) separates proved constructions from open routes.
 
 ## Fewest variables currently recorded for Diophantine interpretations
 
@@ -85,7 +85,7 @@ An interpretation permits several rational codes for the same integer. In additi
 |---|---:|---:|
 | General, retained arithmetic inputs | **148** | **19** |
 | Specified general parameters | **165** | **21** |
-| Ordinary rational abc | **105** | **15** |
+| Ordinary rational abc | **103** | **15** |
 
 Every model is an interpretation with equality of codes. The general bounds in the table are also attained by genuinely noninjective interpretations: a norm-root sign in the quartic construction and a finite signed-coset cover at unrestricted degree. See the [interpretation manuscript](interpretations/README.md). The abc quartic entry is the identity interpretation; the unrestricted entry also has a genuine quotient presentation.
 
