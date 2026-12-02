@@ -20,9 +20,9 @@ We use the [strict ambient width convention](../models/README.md): the total rat
 |---|---:|---:|
 | General, retained arithmetic inputs | **148** | **19** |
 | Specified general parameters | **165** | **21** |
-| Ordinary rational abc | **105** | **15** |
+| Ordinary rational abc | **103** | **15** |
 
-The first two quartic bounds are also attained by genuinely two-to-one interpretations, as proved in [the quartic manuscript §7](../models/direct_index_20261202/quartic.md). The unrestricted 19/21 bounds are also attained by genuinely two-to-one interpretations (below). The abc quartic 105 is the identity interpretation; the unrestricted 15 can also be attained by a genuine two-to-one interpretation (below). All numbers are upper bounds under their source arithmetic hypotheses; no global minimum is known or claimed.
+The first two quartic bounds are also attained by genuinely two-to-one interpretations, as proved in [the quartic manuscript §7](../models/direct_index_20261202/quartic.md). The unrestricted 19/21 bounds are also attained by genuinely two-to-one interpretations (below). The [abc quartic 103](../models/direct_index_20261202/abc_two_operand.md) is the identity interpretation; the unrestricted 15 can also be attained by a genuine two-to-one interpretation (below). All numbers are upper bounds under their source arithmetic hypotheses; no global minimum is known or claimed.
 
 ## Manuscript: two-to-one square-root code at unrestricted degree
 
