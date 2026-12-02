@@ -1,19 +1,138 @@
 {
   "date": "2026-12-02",
-  "metric": "maximum total rational coordinates of one domain, equality, addition or multiplication equation; strict ambient relations",
-  "degree_four": "degree at most four, with quadratic system encoded by sum of squares",
+  "metric": "Lexicographic: strict ambient C_ring; solution-preserving uniform translation bound; degree; coefficient/presentation complexity. See optimization_protocol.md",
+  "degree_four": "degree at most four; verified SOS compiler or independently proved quartic presentation",
   "status": "upper bounds under retained arithmetic inputs; not minimality claims",
   "models_and_interpretations": [
     {
       "regime": "general",
       "quartic": {
-        "width": 148,
-        "dimension": 2,
-        "auxiliary": 142,
-        "rows": 131,
+        "width": 139,
+        "dimension": 3,
+        "auxiliary": 130,
+        "rows": 120,
         "domain_width": 8,
         "quotient_dimension": 3,
-        "quotient_auxiliary": 139
+        "quotient_auxiliary": 130,
+        "construction": "compressed_primitive_reference_scaled_poles_signed_component_model",
+        "model_profile": {
+          "d": 3,
+          "N_D": 8,
+          "N_eq": null,
+          "N_add": 35,
+          "N_mul": 139,
+          "C_ring": 139,
+          "degree": 4
+        },
+        "genuine_quotient_profile": {
+          "d": 3,
+          "N_D": 8,
+          "N_eq": 11,
+          "N_add": 35,
+          "N_mul": 139,
+          "C_ring": 139,
+          "degree": 4
+        },
+        "translation": {
+          "bound": "8k+133L",
+          "gate_sensitive": "3(k+L)+26L_add+130L_mul+5k0",
+          "uniform": true,
+          "effectivity": "one fixed sufficient coefficient, ineffective numerical specification",
+          "translated_degree": 4
+        },
+        "coefficient_statistics": {
+          "domain": {
+            "mode": "domain",
+            "nc": 2,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 8,
+            "free": 3,
+            "rows": 6,
+            "degree": 4,
+            "parameterDegree": 0,
+            "coordinateMonomialProfiles": 49,
+            "parameterSeparatedTerms": 49,
+            "coefficientHeightFactor": "348",
+            "fixtureParameter": "2",
+            "fixtureHeight": "348",
+            "fixtureSupport": 49
+          },
+          "quotient_equality": {
+            "mode": "equality",
+            "nc": 2,
+            "quotient": true,
+            "product": true,
+            "oldCode": false,
+            "width": 11,
+            "free": 6,
+            "rows": 9,
+            "degree": 4,
+            "parameterDegree": 0,
+            "coordinateMonomialProfiles": 56,
+            "parameterSeparatedTerms": 56,
+            "coefficientHeightFactor": "348",
+            "fixtureParameter": "2",
+            "fixtureHeight": "348",
+            "fixtureSupport": 56
+          },
+          "addition": {
+            "mode": "add",
+            "nc": 2,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 35,
+            "free": 9,
+            "rows": 49,
+            "degree": 4,
+            "parameterDegree": 0,
+            "coordinateMonomialProfiles": 431,
+            "parameterSeparatedTerms": 431,
+            "coefficientHeightFactor": "348",
+            "fixtureParameter": "2",
+            "fixtureHeight": "348",
+            "fixtureSupport": 431
+          },
+          "multiplication": {
+            "mode": "general",
+            "nc": 2,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 139,
+            "free": 9,
+            "rows": 120,
+            "degree": 4,
+            "parameterDegree": 4,
+            "coordinateMonomialProfiles": 10511,
+            "parameterSeparatedTerms": 10573,
+            "coefficientHeightFactor": "819043894623802236264828597342351",
+            "fixtureParameter": "2",
+            "fixtureHeight": "819043894623802236264947632738447",
+            "fixtureSupport": 10511
+          },
+          "quotient_multiplication": {
+            "mode": "general",
+            "nc": 2,
+            "quotient": true,
+            "product": true,
+            "oldCode": false,
+            "width": 139,
+            "free": 9,
+            "rows": 120,
+            "degree": 4,
+            "parameterDegree": 4,
+            "coordinateMonomialProfiles": 10511,
+            "parameterSeparatedTerms": 10573,
+            "coefficientHeightFactor": "819043894623802236264828597342351",
+            "fixtureParameter": "2",
+            "fixtureHeight": "819043894623802236264947632738447",
+            "fixtureSupport": 10511
+          }
+        },
+        "proof": "compression_20261202/README.md"
       },
       "unrestricted": {
         "width": 19,
@@ -21,19 +140,164 @@
         "auxiliary": 13,
         "domain_width": 3,
         "quotient_dimension": 2,
-        "independent_poles_width": 20
+        "independent_poles_width": 20,
+        "model_profile": {
+          "d": 2,
+          "N_D": 3,
+          "N_eq": null,
+          "N_add": 7,
+          "N_mul": 19,
+          "C_ring": 19,
+          "degree": "unrestricted; finite computable encoder bound, numerical degree not evaluated"
+        },
+        "genuine_quotient_profile": {
+          "d": 2,
+          "N_D": 3,
+          "N_eq": 5,
+          "N_add": 7,
+          "N_mul": 19,
+          "C_ring": 19,
+          "degree": "unrestricted; finite computable encoder bound"
+        },
+        "translation": {
+          "bound": "2(k+L)+12L_mul+1",
+          "quotient_bound": "2(k+L)+12L_mul+1",
+          "uniform": true,
+          "effectivity": "fixed coefficients, ineffective numerical specification",
+          "per_input_existence_bound": "4k+7",
+          "degree_and_coefficient_cost": "finite determinant recipe and branchwise degree formula in translation_20261202.md; numerical degree, expanded height and support not evaluated"
+        }
       }
     },
     {
       "regime": "specified_general_parameters",
       "quartic": {
-        "width": 165,
-        "dimension": 2,
-        "auxiliary": 159,
-        "rows": 146,
+        "width": 154,
+        "dimension": 3,
+        "auxiliary": 145,
+        "rows": 133,
         "domain_width": 8,
         "quotient_dimension": 3,
-        "quotient_auxiliary": 156
+        "quotient_auxiliary": 145,
+        "construction": "compressed_primitive_reference_scaled_poles_signed_component_model",
+        "model_profile": {
+          "d": 3,
+          "N_D": 8,
+          "N_eq": null,
+          "N_add": 35,
+          "N_mul": 154,
+          "C_ring": 154,
+          "degree": 4
+        },
+        "genuine_quotient_profile": {
+          "d": 3,
+          "N_D": 8,
+          "N_eq": 11,
+          "N_add": 35,
+          "N_mul": 154,
+          "C_ring": 154,
+          "degree": 4
+        },
+        "translation": {
+          "bound": "8k+148L",
+          "gate_sensitive": "3(k+L)+26L_add+145L_mul+5k0",
+          "uniform": true,
+          "effectivity": "specified under retained effective inputs",
+          "translated_degree": 4
+        },
+        "coefficient_statistics": {
+          "domain": {
+            "mode": "domain",
+            "nc": 2,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 8,
+            "free": 3,
+            "rows": 6,
+            "degree": 4,
+            "parameterDegree": 0,
+            "coordinateMonomialProfiles": 49,
+            "parameterSeparatedTerms": 49,
+            "coefficientHeightFactor": "348",
+            "fixtureParameter": "2",
+            "fixtureHeight": "348",
+            "fixtureSupport": 49
+          },
+          "quotient_equality": {
+            "mode": "equality",
+            "nc": 2,
+            "quotient": true,
+            "product": true,
+            "oldCode": false,
+            "width": 11,
+            "free": 6,
+            "rows": 9,
+            "degree": 4,
+            "parameterDegree": 0,
+            "coordinateMonomialProfiles": 56,
+            "parameterSeparatedTerms": 56,
+            "coefficientHeightFactor": "348",
+            "fixtureParameter": "2",
+            "fixtureHeight": "348",
+            "fixtureSupport": 56
+          },
+          "addition": {
+            "mode": "add",
+            "nc": 2,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 35,
+            "free": 9,
+            "rows": 49,
+            "degree": 4,
+            "parameterDegree": 0,
+            "coordinateMonomialProfiles": 431,
+            "parameterSeparatedTerms": 431,
+            "coefficientHeightFactor": "348",
+            "fixtureParameter": "2",
+            "fixtureHeight": "348",
+            "fixtureSupport": 431
+          },
+          "multiplication": {
+            "mode": "general",
+            "nc": 3,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 154,
+            "free": 9,
+            "rows": 133,
+            "degree": 4,
+            "parameterDegree": 4,
+            "coordinateMonomialProfiles": 10712,
+            "parameterSeparatedTerms": 10809,
+            "coefficientHeightFactor": "1228565841935703354399502577293058",
+            "fixtureParameter": "2",
+            "fixtureHeight": "1228565841935703354399900283295490",
+            "fixtureSupport": 10712
+          },
+          "quotient_multiplication": {
+            "mode": "general",
+            "nc": 3,
+            "quotient": true,
+            "product": true,
+            "oldCode": false,
+            "width": 154,
+            "free": 9,
+            "rows": 133,
+            "degree": 4,
+            "parameterDegree": 4,
+            "coordinateMonomialProfiles": 10712,
+            "parameterSeparatedTerms": 10809,
+            "coefficientHeightFactor": "1228565841935703354399502577293058",
+            "fixtureParameter": "2",
+            "fixtureHeight": "1228565841935703354399900283295490",
+            "fixtureSupport": 10712
+          }
+        },
+        "proof": "compression_20261202/README.md"
       },
       "unrestricted": {
         "width": 21,
@@ -41,19 +305,103 @@
         "auxiliary": 15,
         "domain_width": 3,
         "quotient_dimension": 2,
-        "independent_poles_width": 22
+        "independent_poles_width": 22,
+        "model_profile": {
+          "d": 2,
+          "N_D": 3,
+          "N_eq": null,
+          "N_add": 7,
+          "N_mul": 21,
+          "C_ring": 21,
+          "degree": "unrestricted; finite computable encoder bound, numerical degree not evaluated"
+        },
+        "genuine_quotient_profile": {
+          "d": 2,
+          "N_D": 3,
+          "N_eq": 5,
+          "N_add": 7,
+          "N_mul": 21,
+          "C_ring": 21,
+          "degree": "unrestricted; finite computable encoder bound"
+        },
+        "translation": {
+          "bound": "min(2(k+L)+14L_mul+1, 4k+9)",
+          "quotient_bound": "min(2(k+L)+14L_mul+1, 4k+9)",
+          "uniform": true,
+          "effectivity": "computably specified under retained effective inputs",
+          "per_input_existence_bound": null,
+          "degree_and_coefficient_cost": "finite determinant recipe and branchwise degree formula in translation_20261202.md; numerical degree, expanded height and support not evaluated"
+        }
       }
     },
     {
       "regime": "ordinary_rational_abc",
       "quartic": {
-        "width": 103,
+        "width": 100,
         "dimension": 1,
-        "auxiliary": 100,
+        "auxiliary": 97,
         "domain_width": 52,
         "quotient_dimension": null,
-        "construction": "shared_two_operand_identity_model",
-        "rows": 90
+        "construction": "compressed_shared_two_operand_identity_model",
+        "rows": 85,
+        "quotient_auxiliary": null,
+        "model_profile": {
+          "d": 1,
+          "N_D": 52,
+          "N_eq": null,
+          "N_add": 100,
+          "N_mul": 100,
+          "C_ring": 100,
+          "degree": 4
+        },
+        "genuine_quotient_profile": null,
+        "translation": {
+          "bound": "99 floor(k/2)+52(k mod 2)+L",
+          "gate_sensitive": "99 floor(k/2)+52(k mod 2)+L",
+          "uniform": true,
+          "effectivity": "one fixed sufficient coefficient, ineffective numerical specification",
+          "translated_degree": 4
+        },
+        "coefficient_statistics": {
+          "addition": {
+            "mode": "abc",
+            "nc": 2,
+            "quotient": false,
+            "product": false,
+            "oldCode": false,
+            "width": 100,
+            "free": 3,
+            "rows": 85,
+            "degree": 4,
+            "parameterDegree": 2,
+            "coordinateMonomialProfiles": 5575,
+            "parameterSeparatedTerms": 5579,
+            "coefficientHeightFactor": "5531402752",
+            "fixtureParameter": "1",
+            "fixtureHeight": "5531402752",
+            "fixtureSupport": 5575
+          },
+          "multiplication": {
+            "mode": "abc",
+            "nc": 2,
+            "quotient": false,
+            "product": true,
+            "oldCode": false,
+            "width": 100,
+            "free": 3,
+            "rows": 85,
+            "degree": 4,
+            "parameterDegree": 2,
+            "coordinateMonomialProfiles": 5574,
+            "parameterSeparatedTerms": 5578,
+            "coefficientHeightFactor": "5531402752",
+            "fixtureParameter": "1",
+            "fixtureHeight": "5531402752",
+            "fixtureSupport": 5574
+          },
+          "domain_source": "../computation/denominator_radical52_20261125/README.md"
+        },
+        "proof": "compression_20261202/README.md"
       },
       "unrestricted": {
         "width": 15,
@@ -61,14 +409,40 @@
         "auxiliary": 12,
         "domain_width": 11,
         "quotient_dimension": 1,
-        "construction": "simultaneous_integer_certificate_v110"
+        "construction": "simultaneous_integer_certificate_v110",
+        "model_profile": {
+          "d": 1,
+          "N_D": 11,
+          "N_eq": null,
+          "N_add": 15,
+          "N_mul": 15,
+          "C_ring": 15,
+          "degree": "unrestricted; finite computable encoder bound, numerical degree not evaluated"
+        },
+        "genuine_quotient_profile": {
+          "d": 1,
+          "N_D": 11,
+          "N_eq": 12,
+          "N_add": 15,
+          "N_mul": 15,
+          "C_ring": 15,
+          "degree": "unrestricted; finite computable encoder bound"
+        },
+        "translation": {
+          "bound": "13 floor(k/2)+10(k mod 2)+1",
+          "quotient_bound": "13 floor(k/2)+10(k mod 2)+1",
+          "uniform": true,
+          "effectivity": "fixed coefficients, ineffective numerical specification",
+          "per_input_existence_bound": null,
+          "degree_and_coefficient_cost": "finite determinant recipe and branchwise degree formula in translation_20261202.md; numerical degree, expanded height and support not evaluated"
+        }
       }
     }
   ],
   "relative_domain_bounds": {
     "quartic": [
-      148,
-      165,
+      139,
+      154,
       52
     ],
     "unrestricted": [
@@ -94,7 +468,274 @@
     "direct_index_20261202/mixed_poles.md",
     "direct_index_20261202/quartic.md",
     "../interpretations/README.md",
-    "direct_index_20261202/abc_two_operand.md"
+    "direct_index_20261202/abc_two_operand.md",
+    "compression_20261202/README.md",
+    "translation_20261202.md",
+    "optimization_protocol.md"
   ],
-  "verification": "Exact local fixture and symbolic quadratic-row checks; no independent reproof of inherited arithmetic premises."
+  "verification": "Executed exact sparse BigInt quadratic-row compilation, support, degree and coefficient expansion for new quartic candidates; verification receipt in compression_20261202/verification.json. Proofs retain the explicitly identified arithmetic inputs; not independently reverified. Unrestricted prescriptions exact but not expanded.",
+  "protocol": "optimization_protocol.md",
+  "transfer_queue": "../docs/model_transfer_queue.md",
+  "recipes": {
+    "quartic": "compression_20261202/compile.mjs",
+    "quartic_verification": "compression_20261202/verification.json",
+    "determinant": "../undecidability/papers/joint_finite_algebra_encoder.tex",
+    "translation": "translation_20261202.md"
+  },
+  "historical_candidates": [
+    {
+      "regime": "general",
+      "profile": {
+        "d": 2,
+        "N_D": 8,
+        "N_eq": null,
+        "N_add": 148,
+        "N_mul": 148,
+        "C_ring": 148,
+        "degree": 4
+      },
+      "quotient_profile": {
+        "d": 3,
+        "N_D": 8,
+        "N_eq": 11,
+        "N_add": 148,
+        "N_mul": 148,
+        "C_ring": 148,
+        "degree": 4
+      },
+      "translation": "8k+144L (model), 8k+142L (quotient)",
+      "proof": "direct_index_20261202/quartic.md"
+    },
+    {
+      "regime": "specified_general_parameters",
+      "profile": {
+        "d": 2,
+        "N_D": 8,
+        "N_eq": null,
+        "N_add": 165,
+        "N_mul": 165,
+        "C_ring": 165,
+        "degree": 4
+      },
+      "quotient_profile": {
+        "d": 3,
+        "N_D": 8,
+        "N_eq": 11,
+        "N_add": 165,
+        "N_mul": 165,
+        "C_ring": 165,
+        "degree": 4
+      },
+      "translation": "8k+161L (model), 8k+159L (quotient)",
+      "proof": "direct_index_20261202/quartic.md"
+    },
+    {
+      "regime": "general",
+      "profile": {
+        "d": 2,
+        "N_D": 8,
+        "N_eq": null,
+        "N_add": 142,
+        "N_mul": 142,
+        "C_ring": 142,
+        "degree": 4
+      },
+      "translation": "8k+138L",
+      "stats": {
+        "mode": "general",
+        "nc": 2,
+        "quotient": false,
+        "product": true,
+        "oldCode": true,
+        "width": 142,
+        "free": 6,
+        "rows": 123,
+        "degree": 4,
+        "parameterDegree": 4,
+        "coordinateMonomialProfiles": 10574,
+        "parameterSeparatedTerms": 10636,
+        "coefficientHeightFactor": "819043894623802236264828597342351",
+        "fixtureParameter": "2",
+        "fixtureHeight": "819043894623802236264947632738447",
+        "fixtureSupport": 10574
+      },
+      "proof": "compression_20261202/README.md"
+    },
+    {
+      "regime": "specified_general_parameters",
+      "profile": {
+        "d": 2,
+        "N_D": 8,
+        "N_eq": null,
+        "N_add": 157,
+        "N_mul": 157,
+        "C_ring": 157,
+        "degree": 4
+      },
+      "translation": "8k+153L",
+      "stats": {
+        "mode": "general",
+        "nc": 3,
+        "quotient": false,
+        "product": true,
+        "oldCode": true,
+        "width": 157,
+        "free": 6,
+        "rows": 136,
+        "degree": 4,
+        "parameterDegree": 4,
+        "coordinateMonomialProfiles": 10775,
+        "parameterSeparatedTerms": 10872,
+        "coefficientHeightFactor": "1228565841935703354399502577293058",
+        "fixtureParameter": "2",
+        "fixtureHeight": "1228565841935703354399900283295490",
+        "fixtureSupport": 10775
+      },
+      "proof": "compression_20261202/README.md"
+    },
+    {
+      "regime": "ordinary_rational_abc",
+      "profile": {
+        "d": 1,
+        "N_D": 52,
+        "N_eq": null,
+        "N_add": 103,
+        "N_mul": 103,
+        "C_ring": 103,
+        "degree": 4
+      },
+      "translation": "102 floor(k/2)+52(k mod 2)+L",
+      "proof": "direct_index_20261202/abc_two_operand.md"
+    },
+    {
+      "regime": "general",
+      "profile": {
+        "d": 1,
+        "N_D": 161,
+        "N_eq": null,
+        "N_add": 323,
+        "N_mul": 323,
+        "C_ring": 323,
+        "degree": 4
+      },
+      "translation": "161k+L",
+      "proof": "README.md#initial-audit-inherited-identity-models"
+    },
+    {
+      "regime": "general",
+      "profile": {
+        "d": 1,
+        "N_D": 22,
+        "N_eq": null,
+        "N_add": 44,
+        "N_mul": 44,
+        "C_ring": 44,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "translation": "21k+1",
+      "proof": "README.md#initial-audit-inherited-identity-models"
+    },
+    {
+      "regime": "specified_general_parameters",
+      "profile": {
+        "d": 1,
+        "N_D": 175,
+        "N_eq": null,
+        "N_add": 351,
+        "N_mul": 351,
+        "C_ring": 351,
+        "degree": 4
+      },
+      "translation": "175k+L",
+      "proof": "README.md#initial-audit-inherited-identity-models"
+    },
+    {
+      "regime": "specified_general_parameters",
+      "profile": {
+        "d": 1,
+        "N_D": 24,
+        "N_eq": null,
+        "N_add": 48,
+        "N_mul": 48,
+        "C_ring": 48,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "translation": "23k+1",
+      "proof": "README.md#initial-audit-inherited-identity-models"
+    },
+    {
+      "regime": "ordinary_rational_abc",
+      "profile": {
+        "d": 1,
+        "N_D": 52,
+        "N_eq": null,
+        "N_add": 105,
+        "N_mul": 105,
+        "C_ring": 105,
+        "degree": 4
+      },
+      "translation": "52k+L",
+      "proof": "README.md#initial-audit-inherited-identity-models"
+    },
+    {
+      "regime": "ordinary_rational_abc",
+      "profile": {
+        "d": 1,
+        "N_D": 11,
+        "N_eq": null,
+        "N_add": 22,
+        "N_mul": 22,
+        "C_ring": 22,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "translation": "10k+1",
+      "proof": "README.md#initial-audit-inherited-identity-models"
+    },
+    {
+      "regime": "general",
+      "profile": {
+        "d": 2,
+        "N_D": 3,
+        "N_eq": null,
+        "N_add": 7,
+        "N_mul": 20,
+        "C_ring": 20,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "quotient_profile": {
+        "d": 2,
+        "N_D": 3,
+        "N_eq": 5,
+        "N_add": 7,
+        "N_mul": 20,
+        "C_ring": 20,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "translation": "2(k+L)+13L_mul+1",
+      "proof": "direct_index_20261202/README.md"
+    },
+    {
+      "regime": "specified_general_parameters",
+      "profile": {
+        "d": 2,
+        "N_D": 3,
+        "N_eq": null,
+        "N_add": 7,
+        "N_mul": 22,
+        "C_ring": 22,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "quotient_profile": {
+        "d": 2,
+        "N_D": 3,
+        "N_eq": 5,
+        "N_add": 7,
+        "N_mul": 22,
+        "C_ring": 22,
+        "degree": "unrestricted; finite encoder bound"
+      },
+      "translation": "2(k+L)+15L_mul+1",
+      "proof": "direct_index_20261202/README.md"
+    }
+  ]
 }
