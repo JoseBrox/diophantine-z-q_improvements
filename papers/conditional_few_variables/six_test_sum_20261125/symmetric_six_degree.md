@@ -103,3 +103,6 @@ In particular the first terminal factor has weight at most 2544, the other two a
 The exact coefficient prescription is the rank-four point tables, field arithmetic, monic terminal root and bounded-prefix determinant of the preceding manuscript. Clear fixed rational denominators and divide by integer content. No ordinary coordinate is added. The new finite bound is not the measured degree of an expanded polynomial. The sufficient numerical \(B\) and expanded coefficient-height bound are not evaluated.
 
 The [exact replay](verify_slope_degree.mjs) was executed: it checks 480 nondegenerate secant fixtures, 12 dyadic slope/trace fixtures, 12 field norm/trace clearing fixtures, both degree ledgers, all thirteen collision sums and the strict rational margin. The mathematical arguments, not these finite checks, establish the stated transfer under its inherited premises.
+
+
+**Subsequent ordinary-abc degree improvement.** The [paired-slope construction](paired_slope_degree.md) gives 192769, and its [guard-outside-norm continuation](paired_slope_reciprocal_degree.md) gives 179969 in the same eleven coordinates, with the same retained arithmetic premises and ineffective coefficient convention. The present 215041 construction is preserved as an alternative.
