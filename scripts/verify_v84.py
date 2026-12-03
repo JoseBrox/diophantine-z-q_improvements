@@ -120,13 +120,12 @@ def main():
         assert digit_limit+monomial_max+2<2**term_power,(key,exponent)
         assert s+term_power-9==exponent
         assert receipt["unexpanded_fixture_upper_bounds_kB"][key]["strict_power_of_two"]==exponent
-    readme=(ROOT/"README.md").read_text()
-    current_table=readme.split("## Current constructions",1)[1].split("## Coefficients",1)[0]
-    assert "Expanded TXT size (kB)" in current_table
+    # These are dated v84 sizes, not necessarily today's smallest constructions.
+    historical=(ROOT/"docs/busy_beaver_and_expanded_sizes_20261120_v84.md").read_text()
     for name in ("quartic163-N1.txt","quartic179.txt","quartic56-B3.txt"):
-        assert f'{receipt["artifacts"][name]["bytes"]/1000:.3f}' in current_table,name
-    assert "BB(t)" in readme
-    print("BB profile, literal-byte formula, three coarse fixture bounds and README: PASS")
+        assert f'{receipt["artifacts"][name]["bytes"]/1000:.3f}' in historical,name
+    assert r"\mathrm{BB}(t)" in historical
+    print("BB profile, literal-byte formula, three coarse fixture bounds and dated report: PASS")
     result={"schema":"diophantine-expanded-txt-verification/v84","status":"PASS",
             "quartic163_N1_bytes":60907,"quartic179_bytes":66905,
             "quartic56_B3_bytes":11564,"quartic163_BB_symbolic_bytes":60931,

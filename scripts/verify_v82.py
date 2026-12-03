@@ -142,9 +142,12 @@ def main():
     rows=[line for line in readme.split("## Fewest variables currently recorded for undecidability", 1)[0].splitlines() if '| Ordinary rational abc |' in line]
     assert len(rows)==2
     assert any('| **11** |' in row and '4, exact' not in row for row in rows)
-    assert any('| **56** | **4, exact** |' in row for row in rows)
-    assert '| **163** | **4, exact** |' in readme and '| **179** | **4, exact** |' in readme
-    assert '$' not in readme and r'\(' not in readme and r'\[' not in readme
+    historical = {row['id']: row for row in read(ROOT/'data/results_20261120_v82.json')['current_constructions']}
+    for key, count in [('ordinary_abc_quartic56', 56), ('quartic163', 163), ('quartic179', 179)]:
+        assert historical[key]['variables'] == count and historical[key]['degree'] == 4
+    assert any(int(m.group(1)) <= 56 for row in rows
+               if (m := re.search(r'\| \*\*(\d+)\*\* \| \*\*4, exact\*\* \|', row)))
+    assert r'\(' not in readme and r'\[' not in readme  # GitHub dollar-delimited math is supported.
 
     builds=read(ROOT/'data/audits/tex_build_20261120_v82.json')
     assert {r['paper'] for r in builds['papers']}==PAPERS

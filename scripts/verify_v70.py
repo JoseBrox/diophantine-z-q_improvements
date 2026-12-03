@@ -225,7 +225,7 @@ def main(output):
     readme = (ROOT/'README.md').read_text()
     section = re.search(r'(?ms)^## Contributors and citation\n.*?(?=^## |\Z)', readme)
     assert section and hashlib.sha256(section.group().encode()).hexdigest() == CONTRIBUTORS_HASH
-    for name in ('README.md', 'negative_results/README.md'):
+    for name in ('negative_results/README.md',):
         text = (ROOT/name).read_text()
         assert '$' not in text and r'\operatorname' not in text, name
     assert 'docs/results_20261117_v70.md' in readme

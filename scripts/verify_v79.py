@@ -86,7 +86,8 @@ def main():
     latest_quartic = next(row for row in latest['current_constructions']
                           if row['id'].startswith('ordinary_abc_quartic'))
     assert latest_quartic['degree'] == 4 and latest_quartic['variables'] <= 59
-    assert any(f"| **{latest_quartic['variables']}** | **4, exact** |" in line for line in abc_rows)
+    assert any(int(m.group(1)) <= latest_quartic['variables']
+               for line in abc_rows if (m := re.search(r'\| \*\*(\d+)\*\* \| \*\*4, exact\*\* \|', line)))
     historical_few = next(row for row in current['current_constructions']
                           if row['id'] == 'ordinary_abc11')
     assert historical_few['variables'] == 11
@@ -95,9 +96,9 @@ def main():
                       if row['id'] == 'ordinary_abc11')
     assert latest_few['variables'] == 11
     assert latest_few['degree_upper_bound'] <= historical_few['degree_upper_bound']
-    assert any(f"| **11** | **≤ {latest_few['degree_upper_bound']:,}** |" in line
-               for line in abc_rows)
-    assert '$' not in readme and r'\(' not in readme and r'\[' not in readme
+    assert any(int(m.group(1).replace(',', '')) <= latest_few['degree_upper_bound']
+               for line in abc_rows if (m := re.search(r'\| \*\*11\*\* \| \*\*≤ ([\d,]+)\*\* \|', line)))
+    assert r'\(' not in readme and r'\[' not in readme  # GitHub dollar-delimited math is supported.
 
     builds = read(ROOT / 'data/audits/tex_build_20261119_v79.json')
     assert {row['paper'] for row in builds['papers']} == PAPERS

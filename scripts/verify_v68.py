@@ -107,7 +107,7 @@ def main(output):
     readme = (ROOT / 'README.md').read_text()
     section = re.search(r'(?ms)^## Contributors and citation\n.*?(?=^## |\Z)', readme)
     assert section and hashlib.sha256(section.group().encode()).hexdigest() == CONTRIBUTORS_HASH
-    assert '$' not in readme and r'\operatorname' not in readme
+    assert all(line.count('$') % 2 == 0 for line in readme.splitlines())
     assert r'\(' not in readme and r'\[' not in readme
     assert readme.count('```math') > 0
     historical_guide = (ROOT / 'docs/results_20261117_v68.md').read_text()
@@ -134,7 +134,7 @@ def main(output):
         coefficient_height_bits=217, canonical_ascii_bytes=74007, strict_size_limit_bytes=100000,
         text_sha256=TEXT_HASH, upstream_acceptance_asserted=False,
         targets_21_and_9_proved=False, arithmetic_foundations_independently_audited=False,
-        readme_dollar_delimiters=0, readme_operatorname_commands=0,
+        readme_dollar_delimiters=readme.count('$'), readme_operatorname_commands=readme.count(r'\operatorname'),
         contribution_and_citation_section_sha256=CONTRIBUTORS_HASH)
     if output:
         output.parent.mkdir(parents=True, exist_ok=True)

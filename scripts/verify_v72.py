@@ -85,7 +85,7 @@ def main(report_path):
     readme = (ROOT/'README.md').read_text()
     section = re.search(r'(?ms)^## Contributors and citation\n.*?(?=^## |\Z)', readme)
     assert section and hashlib.sha256(section.group().encode()).hexdigest() == CONTRIBUTORS_HASH
-    for name in ('README.md', 'negative_results/README.md', PACKAGE+'/README.md'):
+    for name in ('negative_results/README.md', PACKAGE+'/README.md'):
         text = (ROOT/name).read_text()
         assert '$' not in text and r'\operatorname' not in text, name
     historical_guide = (ROOT/'docs/results_20261117_v72.md').read_text()

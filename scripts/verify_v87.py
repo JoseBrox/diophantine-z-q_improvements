@@ -67,7 +67,7 @@ def main():
     assert r"F_{\BB(t_1)}" in manuscript
     readme=(ROOT/"README.md").read_text()
     assert "bb163_compact_record_20261120_v87.tex" in readme
-    assert "2^826" in readme and "BB(2^1010)" in readme
+    assert "2^{826}" in readme and r"\operatorname{BB}(2^{1010})" in readme
     out={
       "schema":"diophantine-bb-compact-verification/v87","status":"PASS",
       "Lambda_bit_length":lam.bit_length(),"psi_bit_length":psi.bit_length(),

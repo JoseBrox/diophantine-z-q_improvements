@@ -124,9 +124,10 @@ def main():
                     if re.fullmatch(r'ordinary_abc\d+',r['id']))
     assert latest_quartic['degree']==4 and latest_quartic['variables']<=56
     assert latest_few['variables']<=11
-    assert any(f"| **{latest_quartic['variables']}** | **4, exact** |" in line for line in rows)
+    assert any(int(m.group(1)) <= latest_quartic['variables']
+               for line in rows if (m := re.search(r'\| \*\*(\d+)\*\* \| \*\*4, exact\*\* \|', line)))
     assert any(f"| **{latest_few['variables']}** |" in line and '4, exact' not in line for line in rows)
-    assert '$' not in readme and r'\(' not in readme and r'\[' not in readme
+    assert r'\(' not in readme and r'\[' not in readme  # GitHub dollar-delimited math is supported.
 
     check_manual(PACKAGE/'abc/manual_review56.json')
     check_manual(FIELD/'manual_review.json')
