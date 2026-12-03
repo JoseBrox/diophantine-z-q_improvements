@@ -51,3 +51,7 @@ The net unrestricted numerator-coordinate saving and a strict quotient advantage
 ## Fifth continuation: clipped all-depth charge (3 December)
 
 - The [clipped all-depth charge](../papers/elliptic_divisibility/clipped_all_depth_20261203/README.md) gives a cofinally complete amplifier without OM/WM at the mixed-domain level. One rational coefficient and three integer-membership conditions detect all denominator depths, including even depths and foreign cancellation primes. The exact denominator-only deficit inequality has no mass conjecture; the coefficient's necessary large numerator height excludes direct reuse of the earlier total-height anchor. Replacing the amplifier in the 18/20 source gives 17/19 base coordinates **before** the additional cost of the three integer tests. A competitive rational implementation remains open. No existing literal or model record changes. The folded research branch is not merged or promoted on this basis.
+
+## Record inventory audit (3 December)
+
+The [audit](record_inventory_audit_20261203.md) and [frontier inventory](../data/record_frontier_20261203.json) distinguish the unmerged 50-variable ordinary-abc quartic, 48-variable degree-eight alternative, improved 161/175 presentations, Sun–Li's 20-total-variable theorem and reported 16/17-variable WM snapshots from the integrated records. A cheaper unary certificate does not establish a cheaper strict ambient arithmetic graph. The three-test all-depth target remains uncompiled. No mathematical claim or research branch was merged by this documentation update.

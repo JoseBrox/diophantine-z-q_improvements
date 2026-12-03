@@ -54,4 +54,44 @@ for rec in records["models_and_interpretations"]:
         q = block["genuine_quotient_profile"] or p
         assert profile(q) in interpretations and "**" + str(q["C_ring"]) + "**" in interpretations
 
-print("PASS: README section order, navigation, relative link paths, math delimiters, contributors and model/interpretation profiles")
+# Record inventory includes pinned research snapshots, not only merged packages.
+inventory = json.loads((root / "data/record_frontier_20261203.json").read_text())
+literal = section(expected[2], expected[3])
+actual_rows = [
+    line for line in literal.splitlines()
+    if line.startswith("| ") and not line.startswith("| Construction ")
+]
+wanted = inventory["literal_rows"] + inventory["additional_hypothesis_rows"]
+assert actual_rows == [row["row"] for row in wanted], "Literal record table differs from inventory"
+for row in wanted:
+    assert f"| **{row['total_variables']}** |" in row["row"]
+    if row["degree"]["kind"] == "exact":
+        assert f"| **{row['degree']['value']}, exact** |" in row["row"]
+    assert row["status"] in {
+        "integrated", "integrated_alternative", "integrated_conditional",
+        "external_theorem_and_research_snapshot", "research_snapshot",
+        "reported_conditional_research_snapshot",
+    }
+    if "source_commit" in row:
+        assert row["source_commit"] in row["proof"] and row["source_commit"] in row["row"]
+    else:
+        assert (root / row["proof"]).is_file()
+by_id = {row["id"]: row for row in wanted}
+assert by_id["sun_li_shared_cover"]["total_variables"] == 1 + by_id["sun_li_shared_cover"]["source_existential_unknowns"]
+assert by_id["folded_wm16"]["status"] == "reported_conditional_research_snapshot"
+assert by_id["abc_degree8_48"]["degree"] == {"kind": "exact", "value": 8}
+assert by_id["abc_quartic50"]["degree"] == {"kind": "exact", "value": 4}
+assert by_id["abc_unrestricted11"]["degree"]["value"] == 179969
+assert "before" in literal and "joint integer-membership tests" in literal
+
+frontier = json.loads((root / inventory["undecidability_ledger"]).read_text())
+ud_section = section(expected[3], expected[4])
+ud_rows = [line for line in ud_section.splitlines() if re.search(r"\| \*\*\d+\*\* \|", line)]
+ud_counts = [int(re.search(r"\| \*\*(\d+)\*\* \|", line).group(1)) for line in ud_rows]
+mixed = frontier["unrestricted_with_Sun_source_and_mixed_class"]
+bb = frontier["unrestricted_independent_BB_Sun"]
+assert ud_counts == mixed[:2] + bb[:2] + [mixed[2]] + frontier["quartic_counts"]
+for key in ("unrestricted_with_published_mixed_domain_source_and_mixed_class", "unrestricted_independent_BB_published_source"):
+    assert "/".join(map(str, frontier[key][:2])) in ud_section
+
+print("PASS: README structure, navigation, math delimiters, literal inventory, undecidability ledger and model/interpretation profiles")

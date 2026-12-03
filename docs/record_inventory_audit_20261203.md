@@ -1,0 +1,23 @@
+# Record inventory audit — 3 December 2026
+
+Scope: root README and the repository's integrated and active research-snapshot frontiers. This is a source/record audit, not a new proof of any retained arithmetic input.
+
+The pre-audit main head was fa6ab78f10cbed8ca23650edbace9a6212c7eb21. The root README previously listed only the integrated 22/24/11 and 161/175/52 literal families. This omitted the following proof packages on unmerged branches:
+
+| Record | Pinned source | Disposition |
+|:--|:--|:--|
+| Sun–Li 20 total | [Theorem 1.1, v1](https://hexagonmath.org/pdf/2612.00115v1); [nine-contact refinement](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/pole_parameters/sun_li_shared_cover_20261202/cubic_and_transfers.md) | Original theorem has 19 existential unknowns; the input makes 20. The refinement is a reported same-count snapshot, not an independent foundation proof. |
+| 16/17 total under WM | [folded source and continuation](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/elliptic_divisibility/folded_odd_mass_20261202/without_normalizer.md) | Additional WM and Sun–Li inputs explicitly retained. Reported conditional snapshot bounds, full independent proof audit outstanding; no non-WM improvement. |
+| Ordinary-abc quartic 50 | [linear reciprocal chart and complete specification](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4c0436948d502f0290e9f2ed1018366a61a9d905/computation/linear_reciprocal50_20261127/README.md) | Reported complete quartic under exactly the 52-route premises. 40 quadrics, 1022 monomial profiles. Retain the 52 alternative for smaller support. |
+| Ordinary-abc degree-eight 48 | [homogeneous gate](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md) | Degree eight, not four; 36 quadratic and two quartic residuals. A degree/width tradeoff, not a replacement for the 50-variable quartic or 11-variable unrestricted family. |
+| General quartics 161/175 | [homogeneous mixed-factor chart and census](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/census.json) | Same counts, smaller reported presentations; 2813/3162 monomials at N=21; 64683/72390 bytes, respectively. Only the 175 N=21 member is asserted defining under retained inputs. |
+
+The other active 27 November branches were inspected: moving difference and joint reciprocal do not establish lower complete counts than these; affine-fourth-factor has a larger 175 expansion (72396 bytes). Earlier checkpoints and the 229-variable contribution are historical alternatives. No research branch was merged by this documentation change.
+
+The integrated eleven-variable degree bound is 179969, verified against the paired-slope reciprocal manuscript's degree ledger; the 304001 snapshot is superseded. The latest model and genuine interpretation profiles agree with models/records_20261202.json: 129/144/99 quartic and 19/21/15 unrestricted. The 50-variable unary snapshot yields a separate domain bound 50 for the identity model, not an automatic reduction of strict arithmetic widths or shared translation circuits. The undecidability ledger gives 508/540/286 quartic and 47/49/36 unrestricted with the retained mixed-class criterion; independent-BB and alternative coding-source bounds are also retained.
+
+The all-depth charge is not a low-count defining theorem: its 17/19 base counts omit the three integer-membership predicates. The 16-variable WM statement and this mixed-domain amplifier are distinct. Neither solves the missing cheap non-WM certificate.
+
+The folded finite-check steps passed in branch CI run 46930711976, including the 128 boundary cases and both local valuation grids. The full run failed later at the historical verify_v70 README check. Main run 47145516438 passed the README and all-depth checks and failed later at a stale manifest entry for docs/arithmetic_inputs.md. These observations are finite verification/status evidence, not proof of the branch's global rational realization, the external theorem, or WM. The root inventory records these statuses explicitly. No global mathematical lower bound or exhaustive external literature ranking is claimed.
+
+The new record inventory is data/record_frontier_20261203.json. The README checker now compares the complete literal table against that inventory and checks the undecidability, model and interpretation tables against their current ledgers. Updating the inventory and the visible table together is required for subsequent record changes.
