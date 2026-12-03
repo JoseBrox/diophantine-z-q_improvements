@@ -15,6 +15,8 @@ jobs:
       - run: python -m pip install sympy==1.14.0 passagemath-pari==10.8.14
       - name: Verify README navigation and current record profiles
         run: python -B scripts/verify_readme.py
+      - name: Verify clipped all-depth charge and global CRT fixtures
+        run: python -B papers/elliptic_divisibility/clipped_all_depth_20261203/check.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify
