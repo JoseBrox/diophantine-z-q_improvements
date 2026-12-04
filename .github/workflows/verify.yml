@@ -17,6 +17,8 @@ jobs:
         run: python -B scripts/verify_readme.py
       - name: Verify clipped all-depth charge and global CRT fixtures
         run: python -B papers/elliptic_divisibility/clipped_all_depth_20261203/check.py
+      - name: Verify mixed-carrier all-depth charge and norm CRT obstruction
+        run: python -B papers/elliptic_divisibility/mixed_carrier_all_depth_20261204/check.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify
