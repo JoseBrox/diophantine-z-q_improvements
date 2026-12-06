@@ -23,19 +23,22 @@ def get_terms(row):
         assert len(vs) <= 2, (row, t, vs)
         yield (coef, k, vs)
 def factorized_contacts(rows):
-    # In each list G(h)=A(h)B(h)L(h). Store v=B(h)L(h)/d.
+    # The first five positions are the modular contacts. The sixth keeps the
+    # cover degree even; the leading coefficient 32**6 is a square.
     for j in range(2):
         row_prefix = f'joint.list{j}.'
-        for suffix in ('cube', 'square_witness', 'cover'):
+        for suffix in ('abscissa', 'square', 'cube', 'square_witness', 'cover'):
             del rows[row_prefix + suffix]
-        h, h2, d, v = (s.Symbol(f'contact{j}_{name}') for name in
-                        ('abscissa', 'square', 'root', 'partial'))
+        t = s.Symbol(('x2', 'x68')[j])
+        t2, d, v = [s.Symbol(f'contact{j}_{name}') for name in ('square', 'root', 'partial')]
         z = s.Symbol('cover')
+
         def pair(a, b):
-            return h2 - (a*a+b*b)*h + (a*b)**2
-        A, B, L = pair(77,23), pair(21,75), h - 51**2
-        for name, expression in (('partial', d*v - L*B),
-                                 ('factorized_cover', (z-j)*d - A*v)):
+            return 1024*t2 - 32*(a+b)*t + a*b
+
+        A, B, L = pair(-77, 23), pair(21, -75), pair(51, 77)
+        for name, expression in (('square',t2-t*t),('partial', d*v - L*B),
+                                ('factorized_cover', (z-j)*d - A*v)):
             terms = Counter()
             for coefficient, exponent, variables in get_terms(s.expand(expression)):
                 assert not exponent

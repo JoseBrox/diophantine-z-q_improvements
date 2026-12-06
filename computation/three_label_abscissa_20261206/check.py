@@ -54,11 +54,11 @@ def physical_rows():
     T, f2, B02 = original_field(99),original_field(50,2),original_field(19,2)
     D = 11-6*rho
     R = old(86)
-    gamma = name("gamma")
+    inv = name("rinv")
     K = 7*193*P**2
-    k = 2**20*3**3*7*P
+    k = 2**26*3**4*7**2*P**3
     g = 1+2*(old(37)-old(1))
-    equation("gamma",32*(gamma-1)*(R-K)-193*3*sp.Rational(45441143,13824)*R*g)
+    equation("Rinv",inv*R-P**2)
 
     slopes, opposite, fg, abscissas = {}, {}, {}, {}
     for idx, role in enumerate(("n","t","z")):
@@ -76,22 +76,22 @@ def physical_rows():
     equation("pZ",xz-abscissas["z"])
     Z, relative = field("Zratio"),field("Zerror")
     equation("zquot", Z*xz-xh)
-    equation("eqquot",xt*relative-R*k*xz)
+    equation("eqquot",xt*relative-(inv/P**2)*k*xz)
 
     n,t,z = (slopes[r] for r in ("n","t","z"))
     inp, L, gs, pell = (field(r) for r in ("inputerror","Lt","gS","H"))
-    equation("inputerror",inp-(gamma*n-4*S))
+    equation("inputerror",(1-K*inv/P**2)*(inp-n+4*S)-193*3*sp.Rational(45441143,32*13824)*n*g)
     equation("Lt",t*L-(t+2*S)*z-2*S*t)
     equation("gS",n*gs-4*S**2)
     equation("H",pell-(L**2+4*S**2-z**2-4*gs*L))
     es = [field("E"+str(i)) for i in range(3)]
-    for base, left, right in (("hzero",inp,es[0]),("hone",es[1],pell)):
+    for base, left, right in (("hzero",C*inp,C*es[0]),("hone",C*es[1],C*pell)):
         plus,minus = field(base+"P"),field(base+"M")
         equation(base+"sum",plus+minus-2*left**2)
         equation(base+"diff",plus-minus-2*C*right**2)
     aa,bb = zip(*(fg[r] for r in ("n","t","z")))
     e2 = field("ee2")
-    equation("ee2",e2-es[2]**2-C*aa[2])
+    equation("ee2",e2-(C*es[2])**2-C*aa[2])
     e = [field("W"+str(i)) for i in range(4)]
     equation("W0",e[0]-1-C*field("hzeroP")*field("hzeroM")-C**2*bar(bb[0])**2-C**4*f2**2)
     equation("W1",e[1]-1-C*field("honeP")*field("honeM")-C**2*aa[1]**2)
@@ -106,12 +106,17 @@ def physical_rows():
     assert sp.expand(c*(x**2+c*y**2)*(x**2-c*y**2))==c*x**4-c**3*y**4
     assert sp.expand(c*(x**2+c*y)**2-2*c**2*(x**2+c*y)*y)==c*x**4-c**3*y**2
 
-    r2, J = name("R2"),field("ScW")
+    J=field("ScW")
     d, w, b = name("ScDen"),name("ScRatio"),name("ScB")
-    equation("R2",r2-R**2)
-    equation("ScW",J-(R*r2+R*f2+Z**2+relative**2))
-    equation("ScDen",d-J*bar(J)-r2*(J+bar(J)))
-    equation("ScRatio",(w-1)*d+r2*(J+bar(J)))
+    equation("ScW",J-(P**2*(R+Z**2+relative**2)+inv*f2))
+    equation("ScDen",d-J*bar(J)-P**2*(J+bar(J)))
+    equation("ScRatio",(w-1)*d+P**2*(J+bar(J)))
+    # Undoing the constant field-coordinate scaling gives the original pole.
+    a0,a1=sp.symbols("scalar_J_primary scalar_J_secondary")
+    base_norm,base_trace=a0*a1,a0+a1
+    new_norm,new_trace=P**4*base_norm,P**2*base_trace
+    assert sp.cancel(new_norm/(new_norm+P**2*new_trace)
+                     -base_norm/(base_norm+base_trace))==0
     equation("ScB",9*P**2*R*b-7*w**2)
     e,p,u,v,q,p2,q2 = [name("native"+n) for n in ("e","p","u","v","q","p2","q2")]
     equation("nativep2",p2-p**2)
@@ -120,7 +125,7 @@ def physical_rows():
     equation("native2",u*v-e*(1-b))
     equation("native3",u**2-v**2-b*q2)
     abscissa_sum=sp.expand(abscissas["n"]+xt+xz)
-    equation("aggregate",2*C*(old(2)-old(68))+32+abscissa_sum.coeff(rho,0))
+    equation("aggregate",2*(old(2)-old(68))+32+abscissa_sum.coeff(rho,0))
     return rows
 
 
@@ -141,23 +146,26 @@ def factorized_cover_rows():
     rows = {}
     for j in (0,1):
         prefix = f"contact{j}_"
-        h, square, d, v = (name(prefix+n) for n in ("abscissa","square","root","partial"))
+        t=old((2,68)[j])
+        h=32*t
+        square, d, v = (name(prefix+n) for n in ("square","root","partial"))
         z = name("cover")-j
-        roots = [q*q for q in (77,23,21,75,51)]
-        A,B = [square-(a+b)*h+a*b for a,b in (roots[:2],roots[2:4])]
-        L = h-roots[4]
+        roots = [-77,23,21,-75,51,77]
+        A,B,L = [1024*square-(a+b)*h+a*b for a,b in (roots[:2],roots[2:4],roots[4:])]
+        rows[f"joint.list{j}.square"]=square-t*t
         first = d*v-L*B
         second = z*d-A*v
         rows[f"joint.list{j}.partial"] = first
         rows[f"joint.list{j}.factorized_cover"] = second
-        # Identities of polynomials, including d=0 and all five distinct roots.
-        implied = sp.expand((d*second+A*first).subs(square,h*h))
+        # Identities of polynomials, including d=0 and all six distinct roots.
+        implied = sp.expand((d*second+A*first).subs(square,t*t))
         assert sp.expand(implied-z*d*d+prod(h-a for a in roots))==0
         assert sp.cancel(first.subs(v,L*B/d))==0
-        assert sp.cancel((d*second).subs(v,L*B/d).subs(square,h*h)-implied)==0
-        assert len(set(roots))==5
+        assert sp.cancel((d*second).subs(v,L*B/d).subs(square,t*t)-implied)==0
+        assert len(set(roots))==6
         for a in roots:
-            boundary = {h:a, square:a*a, d:0, v:0}
+            value=sp.Rational(a,32)
+            boundary = {t:value, square:value*value, d:0, v:0}
             assert (first.subs(boundary)==0) == (a in roots[2:])
             assert second.subs(boundary)==0
     return rows
@@ -173,7 +181,7 @@ def verify(system, parent):
     pn={int(i):"x"+str(j) for i,j in parent["parent_coordinates"].items()}
     pn.update({int(i):n for i,n in parent["new_coordinates"].items()})
     allowed_prefixes=("inputSquare.","testSquare.40.","sharedT.reference.","scalar.depressed.","unit.c_","joint.")
-    removed={f"joint.list{j}.{suffix}" for j in (0,1) for suffix in ("cube","square_witness","cover")}
+    removed={f"joint.list{j}.{suffix}" for j in (0,1) for suffix in ("abscissa","square","cube","square_witness","cover")}
     imported={r["name"]:r["terms"] for r in parent["residuals"]
               if r["name"].startswith(allowed_prefixes) and r["name"] not in removed}
     raw={i:name(n) for i,n in names.items()}
@@ -290,7 +298,7 @@ def shifted_pell_fixtures():
         assert {0,(-2*mu)%4,(-3*mu)%4,(-mu)%4}==set(range(4))
     for exponent in range(0,40,2):
         mu=2*exponent+1
-        terms=(0,-2*mu,-3*mu,2*exponent-mu)
+        terms=(0,-2*mu,-mu,6*exponent-3*mu)
         assert len({v%4 for v in terms})==4
         for trace_order in range(-3,mu+3):
             if trace_order==mu:
@@ -299,9 +307,9 @@ def shifted_pell_fixtures():
             assert (pole_order>=0)==(trace_order<=0)
         assert -2*exponent-mu+2*mu==1
     # A combined scalar radical 5*7 and the stronger fixture anchor. Work in
-    # the finite Pell rings so that even the exponent 193^31 is inexpensive.
+    # the finite Pell rings so that even the fixture anchor is inexpensive.
     rad=5*7
-    anchor=3*(2*20+1)//4+1
+    anchor=(2*20+1)//4+1
     exponent=193**anchor*rad
     for n in (1+193*rad,1-193*rad):
         for p,depth in ((193,anchor),(5,1),(7,1)):

@@ -84,12 +84,13 @@ Th = ext(99)
 f2 = ext(50, 2)
 b0sq = ext(19, 2)
 r = old(86)
-gamma = scalar('gamma')
+I = scalar('rinv')
 x = old(1)
 PARAM = s.Symbol('param')
-mult = 7 * 193 * PARAM ** 2
+input_scale = 7 * 193
 g = 1 + 2 * (old(37) - x)
-eq('gamma', (gamma - 1) * 32 * (r - mult) - 193 * 3 * s.Rational(45441143, 13824) * r * g)
+# I is the scaled reciprocal C^2/R.
+eq('Rinv', I * r - PARAM ** 2)
 # Three instances of the complete transported finite-difference chart.
 pa = []
 # The historical t register names now denote the difference index t-z.
@@ -107,13 +108,14 @@ xH = S ** 2 + D * f
 Z = kval('Zratio')
 ez = kval('Zerror')
 eq('zquot', pZ * Z - xH)
-finite_scale = PARAM * 2 ** 20 * 3 ** 3 * 7
-eq('eqquot', pT * ez - r * finite_scale * pZ)
+scaled_multiplier = PARAM * 2 ** 26 * 3 ** 4 * 7 ** 2
+eq('eqquot', pT * ez - I * scaled_multiplier * pZ)
 # Cleared local comparisons and homogeneous Pell discrepancy.
 es = []
 for i, (a, b, *_) in enumerate(pa):
     es.append(pin('E' + str(i), S * b.bar() - Th.bar() * a))
-num = pin('inputerror', pa[0][0] * gamma - 4 * S)
+num = kval('inputerror')
+eq('inputerror', (num-pa[0][0]+4*S)*(1-input_scale*I) - 193 * 3 * s.Rational(45441143, 13824*32) * pa[0][0] * g)
 L = kval('Lt')
 eq('Lt', pa[1][0] * L - (pa[1][0] + 2 * S) * pa[2][0] - 2 * S * pa[1][0])
 gs = kval('gS')
@@ -131,9 +133,9 @@ def hyper(n, A, B):
     eq(n + 'diff', plus - minus - 2 * B ** 2 * C)
     return plus * minus
 # Pair the first and third terms with opposite signs.
-paired0 = hyper('hzero', num, es[0])
-paired1 = hyper('hone', es[1], H)
-e2 = pin('ee2', es[2] ** 2 + A3 * C)
+paired0 = hyper('hzero', num*C, es[0]*C)
+paired1 = hyper('hone', es[1]*C, H*C)
+e2 = pin('ee2', (es[2]*C) ** 2 + A3 * C)
 W = []
 W.append(pin('W0', 1 + paired0 * C + B1.bar() ** 2 * C ** 2 + f2 ** 2 * C ** 4))
 W.append(pin('W1', 1 + paired1 * C + A2 ** 2 * C ** 2))
@@ -142,12 +144,11 @@ W.append(pin('W3', 1 + A1 ** 2 * C + b0sq.bar() * C ** 2 + B2.bar() ** 2 * C ** 
 W01 = pin('W01', W[0] * W[1])
 W23 = pin('W23', W[2] * W[3])
 eq('Wfinal', ext(150) * C ** 2 - W01 * W23)
-# Scalar J = R^3 W, with W positive in both real embeddings.
-rsq = pin('R2', r * r)
-wc = pin('ScW', rsq * r + f2 * r + Z ** 2 + ez ** 2)
-den = pin('ScDen', wc.norm() + rsq * wc.tr())
+# The stored scalar is C^2 R W, positive in both real embeddings.
+wc = pin('ScW', PARAM ** 2 * (r + Z ** 2 + ez ** 2) + f2 * I)
+den = pin('ScDen', wc.norm() + PARAM ** 2 * wc.tr())
 ratio = scalar('ScRatio')
-eq('ScRatio', ratio * den - den + rsq * wc.tr())
+eq('ScRatio', ratio * den - den + PARAM ** 2 * wc.tr())
 br = scalar('ScB')
 eq('ScB', 9 * PARAM ** 2 * r * br - 7 * ratio ** 2)
 e, p, u, v, q = [scalar('native' + t) for t in 'epuvq']
@@ -156,5 +157,5 @@ q2 = pin('nativeq2', q * q)
 eq('native1', e * e + br * p2 - 1)
 eq('native2', u * v - e * (1 - br))
 eq('native3', u * u - v * v - br * q2)
-# The shared receiver stores the two physical slopes divided by C.
-eq('aggregate', 2 * C * (old(2) - old(68)) + 32 + (pa[0][4] * pa[0][5]).a + pT.a + pZ.a)
+# These two coordinates are the unscaled physical ordinary slopes.
+eq('aggregate', 2 * (old(2) - old(68)) + 32 + (pa[0][4] * pa[0][5]).a + pT.a + pZ.a)
