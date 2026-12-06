@@ -89,9 +89,10 @@ x = old(1)
 PARAM = s.Symbol('param')
 mult = 7 * 193 * PARAM ** 2
 g = 1 + 2 * (old(37) - x)
-eq('gamma', (gamma - 1) * 32 * (r - mult) - 3 * s.Rational(45441143, 13824) * r * g)
+eq('gamma', (gamma - 1) * 32 * (r - mult) - 193 * 3 * s.Rational(45441143, 13824) * r * g)
 # Three instances of the complete transported finite-difference chart.
 pa = []
+# The historical t register names now denote the difference index t-z.
 for k in ['n', 't', 'z']:
     a, b, F, G, h, d = [kval(k + i) for i in ['s', 't', 'F', 'G', 'h', 'd']]
     pi = h + a + b
@@ -106,14 +107,15 @@ xH = S ** 2 + D * f
 Z = kval('Zratio')
 ez = kval('Zerror')
 eq('zquot', pZ * Z - xH)
-eq('eqquot', pT * (1 + ez) - pZ)
+finite_scale = PARAM * 2 ** 20 * 3 ** 3 * 7
+eq('eqquot', pT * ez - r * finite_scale * pZ)
 # Cleared local comparisons and homogeneous Pell discrepancy.
 es = []
 for i, (a, b, *_) in enumerate(pa):
     es.append(pin('E' + str(i), S * b.bar() - Th.bar() * a))
 num = pin('inputerror', pa[0][0] * gamma - 4 * S)
 L = kval('Lt')
-eq('Lt', pa[1][0] * L - (pa[1][0] + 2 * S) * pa[2][0])
+eq('Lt', pa[1][0] * L - (pa[1][0] + 2 * S) * pa[2][0] - 2 * S * pa[1][0])
 gs = kval('gS')
 eq('gS', pa[0][0] * gs - 4 * S ** 2)
 H = pin('H', L ** 2 - pa[2][0] ** 2 + 4 * S ** 2 - 4 * gs * L)
@@ -142,15 +144,12 @@ W23 = pin('W23', W[2] * W[3])
 eq('Wfinal', ext(150) * C ** 2 - W01 * W23)
 # Scalar J = R^3 W, with W positive in both real embeddings.
 rsq = pin('R2', r * r)
-scaled = kval('ScZ')
-eq('ScZ', r * scaled - Z)
-v2 = sq('ScV2', ez * (193 ** 2 * PARAM ** 2 * 2 ** 20 * 3 ** 3 * 7))
-wc = pin('ScW', rsq * r + f2 * r + scaled ** 2 + v2 ** 2)
+wc = pin('ScW', rsq * r + f2 * r + Z ** 2 + ez ** 2)
 den = pin('ScDen', wc.norm() + rsq * wc.tr())
 ratio = scalar('ScRatio')
 eq('ScRatio', ratio * den - den + rsq * wc.tr())
 br = scalar('ScB')
-eq('ScB', 9 * r * br - 7 * ratio ** 2)
+eq('ScB', 9 * PARAM ** 2 * r * br - 7 * ratio ** 2)
 e, p, u, v, q = [scalar('native' + t) for t in 'epuvq']
 p2 = pin('nativep2', p * p)
 q2 = pin('nativeq2', q * q)

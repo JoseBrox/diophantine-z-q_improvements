@@ -1,4 +1,4 @@
-"""Build the integral quadratic rows and the N=21 coefficient fixture."""
+"""Build the integral quadratic rows and the even N=20 coefficient fixture."""
 from collections import Counter
 from functools import reduce
 from pathlib import Path
@@ -112,7 +112,7 @@ def build():
         terms.sort(key=lambda t: (t['parameterPower'], t['monomial']))
         assert all((len(t['monomial']) <= 2 for t in terms))
         out.append({'name': name, 'terms': terms})
-    return {'variables': len(used), 'input': 1, 'parameter': 'C=193^N', 'coordinates': ordered, 'residuals': out}
+    return {'variables': len(used), 'input': 1, 'parameter': 'C=193^N, N even', 'coordinates': ordered, 'residuals': out}
 
 def main(refresh=False):
     import importlib.util
@@ -120,10 +120,10 @@ def main(refresh=False):
     writer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(writer)
     system = build()
-    poly = writer.coefficients(system['residuals'], 193 ** 21)
+    poly = writer.coefficients(system['residuals'], 193 ** 20)
     out = writer.literal(poly)
     assert max(map(len, poly)) == 4 and set().union(*(set(mon) for mon in poly)) == set(range(1, system['variables'] + 1))
-    report = {'total_variables': system['variables'], 'exponent': 21, 'residuals': len(system['residuals']), 'monomials': len(poly), 'coefficient_bits': max((abs(v).bit_length() for v in poly.values())), 'bytes': len(out), 'sha256_expanded': hashlib.sha256(out.encode('ascii')).hexdigest()}
+    report = {'total_variables': system['variables'], 'exponent': 20, 'residuals': len(system['residuals']), 'monomials': len(poly), 'coefficient_bits': max((abs(v).bit_length() for v in poly.values())), 'bytes': len(out), 'sha256_expanded': hashlib.sha256(out.encode('ascii')).hexdigest()}
     for filename, body in [('system.json', json.dumps(system, separators=(',', ':')) + '\n'), ('census.json', json.dumps(report, indent=2) + '\n'), ('expanded-fixture.txt', out)]:
         if refresh:
             (HERE / filename).write_text(body, encoding='ascii')

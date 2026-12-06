@@ -1,5 +1,6 @@
 """Verify the stored quartic against independently reconstructed physical equations."""
 from collections import Counter
+from functools import cache
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from math import prod
@@ -55,9 +56,9 @@ def physical_rows():
     R = old(86)
     gamma = name("gamma")
     K = 7*193*P**2
-    k = 2**20*3**3*7*193**2*P**2
+    k = 2**20*3**3*7*P
     g = 1+2*(old(37)-old(1))
-    equation("gamma",32*(gamma-1)*(R-K)-3*sp.Rational(45441143,13824)*R*g)
+    equation("gamma",32*(gamma-1)*(R-K)-193*3*sp.Rational(45441143,13824)*R*g)
 
     slopes, opposite, fg, abscissas = {}, {}, {}, {}
     for idx, role in enumerate(("n","t","z")):
@@ -73,14 +74,14 @@ def physical_rows():
     xh = S**2+D*f
     equation("pT",xt-abscissas["t"])
     equation("pZ",xz-abscissas["z"])
-    Z, eps = field("Zratio"),field("Zerror")
+    Z, relative = field("Zratio"),field("Zerror")
     equation("zquot", Z*xz-xh)
-    equation("eqquot",xt*(1+eps)-xz)
+    equation("eqquot",xt*relative-R*k*xz)
 
     n,t,z = (slopes[r] for r in ("n","t","z"))
     inp, L, gs, pell = (field(r) for r in ("inputerror","Lt","gS","H"))
     equation("inputerror",inp-(gamma*n-4*S))
-    equation("Lt",t*L-(t+2*S)*z)
+    equation("Lt",t*L-(t+2*S)*z-2*S*t)
     equation("gS",n*gs-4*S**2)
     equation("H",pell-(L**2+4*S**2-z**2-4*gs*L))
     es = [field("E"+str(i)) for i in range(3)]
@@ -105,15 +106,13 @@ def physical_rows():
     assert sp.expand(c*(x**2+c*y**2)*(x**2-c*y**2))==c*x**4-c**3*y**4
     assert sp.expand(c*(x**2+c*y)**2-2*c**2*(x**2+c*y)*y)==c*x**4-c**3*y**2
 
-    r2, scaled, v2, J = name("R2"),field("ScZ"),field("ScV2"),field("ScW")
+    r2, J = name("R2"),field("ScW")
     d, w, b = name("ScDen"),name("ScRatio"),name("ScB")
     equation("R2",r2-R**2)
-    equation("ScZ",scaled*R-Z)
-    equation("ScV2",v2-(k*eps)**2)
-    equation("ScW",J-(R*r2+R*f2+scaled**2+v2**2))
+    equation("ScW",J-(R*r2+R*f2+Z**2+relative**2))
     equation("ScDen",d-J*bar(J)-r2*(J+bar(J)))
     equation("ScRatio",(w-1)*d+r2*(J+bar(J)))
-    equation("ScB",9*R*b-7*w**2)
+    equation("ScB",9*P**2*R*b-7*w**2)
     e,p,u,v,q,p2,q2 = [name("native"+n) for n in ("e","p","u","v","q","p2","q2")]
     equation("nativep2",p2-p**2)
     equation("nativeq2",q2-q**2)
@@ -278,9 +277,115 @@ def geometric_fixtures(parent):
     return len(candidates),3
 
 
+def shifted_pell_fixtures():
+    # The t-labelled physical pair now represents r=t-z. Check the numerator
+    # identity independently of the field equations and the choice of gauges.
+    S,n,r,z = sp.symbols("S slope_n slope_r slope_z", nonzero=True)
+    nn,rr,zz = 4*S/n,2*S/r,2*S/z
+    L = z*(1+rr)+2*S
+    H = L**2-z**2+4*S**2-4*(4*S**2/n)*L
+    delta=(rr+zz+1)**2-2*nn*zz*(rr+zz+1)+zz**2-1
+    assert sp.cancel(H-z**2*delta)==0
+    for mu in range(-19,20,2):
+        assert {0,(-2*mu)%4,(-3*mu)%4,(-mu)%4}==set(range(4))
+    for exponent in range(0,40,2):
+        mu=2*exponent+1
+        terms=(0,-2*mu,-3*mu,2*exponent-mu)
+        assert len({v%4 for v in terms})==4
+        for trace_order in range(-3,mu+3):
+            if trace_order==mu:
+                continue  # Cancellation only increases the denominator order.
+            pole_order=-2*exponent-mu-2*min(0,trace_order-mu)
+            assert (pole_order>=0)==(trace_order<=0)
+        assert -2*exponent-mu+2*mu==1
+    # A combined scalar radical 5*7 and the stronger fixture anchor. Work in
+    # the finite Pell rings so that even the exponent 193^31 is inexpensive.
+    rad=5*7
+    anchor=3*(2*20+1)//4+1
+    exponent=193**anchor*rad
+    for n in (1+193*rad,1-193*rad):
+        for p,depth in ((193,anchor),(5,1),(7,1)):
+            modulus=p**(depth+3)
+
+            def multiply(a,b):
+                x,z=a
+                y,w=b
+                return ((x*y+(n*n-1)*z*w)%modulus,(x*w+z*y)%modulus)
+
+            e=exponent
+            coeff=(1,0)
+            base=(n,1)
+            while e:
+                if e%2:
+                    coeff=multiply(coeff,base)
+                base=multiply(base,base)
+                e//=2
+            y,z=coeff
+            r=((n-1)*z+y-1)%modulus
+            assert z%p**depth==0 and z%p**(depth+1)
+            assert r%p**(depth+1)==0 and r%p**(depth+2)
+            assert (y*y-(n*n-1)*z*z)%modulus==1
+
+    # n=8 is divisible by four and n-1 has exact 7-adic order one.
+    # Verify actual abscissa orders and leading classes over both 7-adic slots
+    # for two Pell powers. The first slot has bad reduction in the given model.
+    p,modulus=7,7**12
+    labels=[]
+    y,z=1,0
+    for j in range(1,57):
+        y,z=8*y+63*z,y+8*z
+        if j in (28,56):
+            r=7*z+y-1
+            assert (r+z+1)**2-16*z*(r+z+1)+z*z==1
+            assert (r//7)%7==0 and z%7==0 and z%49!=0
+            labels.append((z,r))
+    trace_terms={j:[] for j in range(len(labels))}
+    for root_mod_p in (3,4):
+        root=root_mod_p
+        for _ in range(4):
+            root=(root-(root*root-2)*pow(2*root,-1,modulus))%modulus
+        assert (root*root-2)%modulus==0
+        x,y=1+root,2*root
+        a=-(3-root)**2
+        inverse=pow(2*y,-1,modulus)
+        initial=(0,1,2*y,3*x**4+6*a*x*x-a*a,
+                 4*y*(x**6+5*a*x**4-5*a*a*x*x-a**3))
+
+        @cache
+        def psi(m):
+            if m<=4:
+                return initial[m]%modulus
+            k=m//2
+            if m%2:
+                return (psi(k+2)*psi(k)**3-psi(k-1)*psi(k+1)**3)%modulus
+            return (psi(k)*inverse*(psi(k+2)*psi(k-1)**2-psi(k-2)*psi(k+1)**2))%modulus
+
+        def abscissa(m):
+            denominator_root=psi(m)
+            numerator=(x*denominator_root**2-psi(m-1)*psi(m+1))%modulus
+            assert numerator%p and denominator_root%p==0 and denominator_root
+            depth=0
+            while denominator_root%p==0:
+                denominator_root//=p
+                depth+=1
+            leading=numerator*pow(denominator_root,-2,p)%p
+            assert leading in {1,2,4}
+            return -2*depth,leading
+
+        for j,(z,r) in enumerate(labels):
+            vz,az=abscissa(z)
+            vr,ar=abscissa(r)
+            assert vz-vr==2 and az==ar
+            trace_terms[j].append((vr,ar))
+    for terms in trace_terms.values():
+        low=min(v for v,_ in terms)
+        assert low<0 and sum(unit for v,unit in terms if v==low)%p
+    return len(labels)*2
+
+
 def expansion(system, report):
     rows=system["residuals"]
-    ex=193**21
+    ex=193**20
     poly=Counter()
     for row in rows:
         residual=Counter()
@@ -299,7 +404,7 @@ def expansion(system, report):
     assert joint.parse_literal(text)==poly
     assert max(map(len,poly))==4 and poly[1,1,1,1]==1
     assert set(i for m in poly for i in m)==set(range(1,system["variables"]+1))
-    assert report==dict(total_variables=system["variables"],exponent=21,residuals=len(rows),
+    assert report==dict(total_variables=system["variables"],exponent=20,residuals=len(rows),
                         monomials=len(poly),coefficient_bits=max(abs(c).bit_length() for c in poly.values()),
                         bytes=len(text),sha256_expanded=sha256(text.encode("ascii")).hexdigest())
 
@@ -310,6 +415,8 @@ if __name__=="__main__":
     report=json.loads((HERE/"census.json").read_text())
     a,b,d=verify(system,parent)
     refs,pairs=geometric_fixtures(parent)
+    local=shifted_pell_fixtures()
     expansion(system,report)
     print(f"Verified {a} inherited, {b} independently reconstructed and {d} lift rows; "
-          f"{refs} exact reference and {pairs} secant/tangent/torsion fixtures; all {report['monomials']} fixture coefficients in {report['total_variables']} variables.")
+          f"{refs} exact reference, {pairs} secant/tangent/torsion and {local} shifted seven-adic fixtures; "
+          f"all {report['monomials']} fixture coefficients in {report['total_variables']} variables.")
