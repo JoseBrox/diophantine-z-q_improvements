@@ -142,16 +142,19 @@ w01 = pin('mmVG0VG1', w0*w1)
 eq('Wfinal', ext(150)*C**2 - w01*w2)
 # The stored scalar is C^2 R W, positive in both real embeddings.
 wc = pin('ScW', PARAM ** 2 * (r + Z ** 2 + ez ** 2) + f2 * I)
-den = pin('ScDen', wc.norm() + PARAM ** 2 * wc.tr())
-ratio = scalar('ScRatio')
-eq('ScRatio', ratio * den - den + PARAM ** 2 * wc.tr())
-br = scalar('ScB')
-eq('ScB', 9 * PARAM ** 2 * r * br - 7 * ratio ** 2)
-e, p, u, v, q = [scalar('native' + t) for t in 'epuvq']
-p2 = pin('nativep2', p * p)
-q2 = pin('nativeq2', q * q)
-eq('native1', e * e + br * p2 - 1)
-eq('native2', u * v - e * (1 - br))
-eq('native3', u * u - v * v - br * q2)
+scalar_norm = pin('ScNorm', wc.norm())
+scalar_s = scalar('ScS')
+eq('ScS', (scalar_s-r)*scalar_norm-r*PARAM**2*wc.tr())
+
+def native_rows(prefix, R, receiver, coefficient_numerator, coefficient_denominator):
+    p, z, p_root, q_root, x, u, v = (scalar(prefix+'_'+n) for n in
+                                      ('P','Z','p','q','X','U','V'))
+    eq(prefix+'_p', coefficient_denominator*R*p-coefficient_numerator*p_root**2)
+    eq(prefix+'_q', coefficient_denominator*R*z-coefficient_numerator*q_root**2)
+    eq(prefix+'_x', x-1+p*z)
+    eq(prefix+'_uv', coefficient_denominator*(u*v-receiver**2)+coefficient_numerator*R)
+    eq(prefix+'_ratio', (x+p-z)*u-(x-p+z)*v)
+
+native_rows('scalarPole', r, scalar_s, 7, 9*PARAM**2)
 # These two coordinates are the unscaled physical ordinary slopes.
 eq('aggregate', 2 * (old(2) - old(68)) + 32 + (pa[0][4] * pa[0][5]).a + pT.a + pZ.a)

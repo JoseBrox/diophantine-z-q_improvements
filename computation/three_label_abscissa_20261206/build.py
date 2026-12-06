@@ -46,6 +46,25 @@ def factorized_contacts(rows):
             rows[row_prefix + name] = terms
 
 
+def ordinary_pole(rows):
+    for key in ('trace_denominator','trace_ratio','pole','pole_p2','pole_q2',
+                'native_first','native_middle','native_last'):
+        del rows['joint.'+key]
+    a,b,c,inv = s.symbols('x150 x151 x155 x156')
+    norm,receiver = s.symbols('ordinaryNorm ordinaryS')
+    p,z,p_root,q_root,x,u,v = s.symbols('ordinaryPole_P ordinaryPole_Z ordinaryPole_p ordinaryPole_q ordinaryPole_X ordinaryPole_U ordinaryPole_V')
+    equations = {'norm': norm-a**2+2*b**2,
+                 's': (receiver-1)*norm-2*inv*a,
+                 'p': 9*c*p-7*p_root**2, 'q': 9*c*z-7*q_root**2,
+                 'x': x-1+p*z, 'uv': 9*(u*v-receiver**2)+7*c,
+                 'ratio': (x+p-z)*u-(x-p+z)*v}
+    for label, expression in equations.items():
+        terms = Counter()
+        for coefficient, exponent, variables in get_terms(s.expand(expression)):
+            assert not exponent
+            terms[0,variables] += int(coefficient)
+        rows['ordinaryPole.'+label] = terms
+
 def build():
     weights = json.loads(Path(__file__).with_name('weights.json').read_text())
     orig = json.loads((ROOT / 'computation/joint_contact_pole_20261206/system.json').read_text())
@@ -67,6 +86,7 @@ def build():
             vals[p, ids] = coeff
         rows[name] = vals
     factorized_contacts(rows)
+    ordinary_pole(rows)
     unit = {0: (), 1: ('x155',), -1: ('x156',), -2: ('x157',)}
     polys = {}
     for n in range(-4, 3):

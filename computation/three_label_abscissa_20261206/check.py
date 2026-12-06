@@ -116,26 +116,69 @@ def physical_rows():
         assert sum(map(len,classes))==len(set.union(*classes))==8
 
     J=field("ScW")
-    d, w, b = name("ScDen"),name("ScRatio"),name("ScB")
+    norm, receiver = name("ScNorm"),name("ScS")
     equation("ScW",J-(P**2*(R+Z**2+relative**2)+inv*f2))
-    equation("ScDen",d-J*bar(J)-P**2*(J+bar(J)))
-    equation("ScRatio",(w-1)*d+P**2*(J+bar(J)))
-    # Undoing the constant field-coordinate scaling gives the original pole.
-    a0,a1=sp.symbols("scalar_J_primary scalar_J_secondary")
-    base_norm,base_trace=a0*a1,a0+a1
-    new_norm,new_trace=P**4*base_norm,P**2*base_trace
-    assert sp.cancel(new_norm/(new_norm+P**2*new_trace)
-                     -base_norm/(base_norm+base_trace))==0
-    equation("ScB",9*P**2*R*b-7*w**2)
-    e,p,u,v,q,p2,q2 = [name("native"+n) for n in ("e","p","u","v","q","p2","q2")]
-    equation("nativep2",p2-p**2)
-    equation("nativeq2",q2-q**2)
-    equation("native1",e**2+b*p2-1)
-    equation("native2",u*v-e*(1-b))
-    equation("native3",u**2-v**2-b*q2)
+    equation("ScNorm",norm-J*bar(J))
+    equation("ScS",receiver*norm-R*(norm+P**2*(J+bar(J))))
+    for label, expression in pole_equations("scalarPole",R,receiver,7,9*P**2).items():
+        equation("scalarPole_"+label,expression)
     abscissa_sum=sp.expand(abscissas["n"]+xt+xz)
     equation("aggregate",2*(old(2)-old(68))+32+abscissa_sum.coeff(rho,0))
     return rows
+
+
+def pole_equations(prefix,R,receiver,numerator,denominator):
+    p,z,p_root,q_root,x,u,v = [
+        name(prefix+"_"+label) for label in ("P","Z","p","q","X","U","V")]
+    return {
+        "p":denominator*R*p-numerator*p_root**2,
+        "q":denominator*R*z-numerator*q_root**2,
+        "x":x-1+p*z,
+        "uv":denominator*(u*v-receiver**2)+numerator*R,
+        "ratio":x*(u-v)+(p-z)*(u+v),
+    }
+
+
+def ordinary_pole_rows():
+    a,b=old(150),old(151)
+    norm,receiver=name("ordinaryNorm"),name("ordinaryS")
+    c,u=old(155),old(156)
+    rows={"norm":norm-a*a+2*b*b,"s":receiver*norm-norm-2*u*a}
+    rows.update(pole_equations("ordinaryPole",c,receiver,7,9))
+    return {"ordinaryPole."+k:v for k,v in rows.items()}
+
+
+def native_projection_fixtures():
+    # Factor the selector row and verify all four replacements as identities.
+    p,z,root_p,root_q,e,u,v,b,s=sp.symbols("P Z p q e u v b s")
+    X=1-p*z
+    assert sp.expand(X+p-z-(1+p)*(1-z))==sp.expand(X-p+z-(1-p)*(1+z))==0
+    p=(1-e)/(1+e)
+    z=(u-v)/(u+v)
+    assert sp.cancel((p-b*(root_p/(1+e))**2)*(1+e)**2-(1-e*e-b*root_p**2))==0
+    assert sp.cancel((z-b*(root_q/(u+v))**2)*(u+v)**2-(u*u-v*v-b*root_q**2))==0
+    assert sp.cancel((1+p)*(1-z)*s*u-(1-p)*(1+z)*s*v/e)==0
+    assert sp.cancel((s*u)*(s*v/e)-s**2*(1-b)-s**2/e*(u*v-e*(1-b)))==0
+    # The local test also covers zero p', q' and s; the sign of the odd
+    # valuation of dR plays no role in the parity contradiction.
+    for delta in range(-15,16,2):
+        for vR in range(-4,5):
+            for vp in range(-4,5):
+                assert (delta-2*vR+2*vp)%2==1
+        for vs in list(range(-15,16))+[float("inf")]:
+            if 2*vs>=delta:
+                assert min(2*vs,delta)==delta and 2*vs!=delta
+    Q=sp.Rational
+    for b,s0,d,R,e,rp,u,v,rq in (
+        (Q(1,4),2,1,1,Q(3,5),Q(8,5),Q(3,4),Q(3,5),Q(9,10)),
+        (Q(3,4),2,Q(7,9),Q(27,7),Q(1,2),1,Q(1,2),Q(1,4),Q(1,2)),
+        (Q(3,4),2,Q(7,9),Q(27,7),1,0,Q(1,2),Q(1,2),0)):
+        assert e**2+b*rp**2==1 and u*v==e*(1-b) and u*u-v*v==b*rq**2
+        p,z=sp.cancel((1-e)/sp.sympify(1+e)),sp.cancel((u-v)/(u+v))
+        values=(p,z,R*rp/(s0*sp.sympify(1+e)),R*rq/(s0*(u+v)),1-p*z,s0*u,s0*v/e)
+        sub={name("T_"+k):w for k,w in zip(("P","Z","p","q","X","U","V"),values)}
+        assert d*R==b*s0**2 and all(sp.cancel(f.subs(sub))==0
+               for f in pole_equations("T",R,s0,d,1).values())
 
 
 def row_expression(terms, variables):
@@ -191,10 +234,13 @@ def verify(system, parent):
     pn.update({int(i):n for i,n in parent["new_coordinates"].items()})
     allowed_prefixes=("inputSquare.","testSquare.40.","sharedT.reference.","scalar.depressed.","unit.c_","joint.")
     removed={f"joint.list{j}.{suffix}" for j in (0,1) for suffix in ("abscissa","square","cube","square_witness","cover")}
+    removed.update("joint."+n for n in ("trace_denominator","trace_ratio","pole","pole_p2",
+                                        "pole_q2","native_first","native_middle","native_last"))
     imported={r["name"]:r["terms"] for r in parent["residuals"]
               if r["name"].startswith(allowed_prefixes) and r["name"] not in removed}
     raw={i:name(n) for i,n in names.items()}
     new_covers=factorized_cover_rows()
+    new_covers.update(ordinary_pole_rows())
     for label,expression in new_covers.items():
         proportional(row_expression(lookup[label],raw),expression,label)
     for label,terms in imported.items():
@@ -433,6 +479,7 @@ if __name__=="__main__":
     a,b,d=verify(system,parent)
     refs,pairs=geometric_fixtures(parent)
     local=shifted_pell_fixtures()
+    native_projection_fixtures()
     expansion(system,report)
     print(f"Verified {a} inherited, {b} independently reconstructed and {d} lift rows; "
           f"{refs} exact reference, {pairs} secant/tangent/torsion and {local} shifted seven-adic fixtures; "

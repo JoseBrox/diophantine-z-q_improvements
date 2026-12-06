@@ -1,6 +1,6 @@
 # Three-label quartic on the original elliptic carrier
 
-The [coefficient table](system.json) has 132 total rational variables, including its input, and 111 quadratic rows over integers in the constant parameter $C=193^N$. Squaring and adding the rows gives a quartic. For every sufficiently large fixed even $N$ its rational-zero projection is the integers, using the same modular and prime-supply inputs as the [two-slope predecessor](../joint_contact_pole_20261206/README.md). The threshold is ineffective. The [expanded polynomial](expanded-fixture.txt) at $N=20$ is a coefficient fixture. It has 2,109 monomials and 695 coefficient bits. Its arithmetic projection is asserted only in the sufficiently-large regime.
+The [coefficient table](system.json) has 130 total rational variables, including its input, and 109 quadratic rows over integers in the constant parameter $C=193^N$. Squaring and adding the rows gives a quartic. For every sufficiently large fixed even $N$ its rational-zero projection is the integers, using the same modular and prime-supply inputs as the [two-slope predecessor](../joint_contact_pole_20261206/README.md). The threshold is ineffective. The [expanded polynomial](expanded-fixture.txt) at $N=20$ is a coefficient fixture. It has 2,120 monomials and 695 coefficient bits and occupies 54,150 bytes. Its arithmetic projection is asserted only in the sufficiently-large regime.
 
 ## Physical coordinates and the scalar comparison
 
@@ -27,17 +27,20 @@ $$
  Z=x(H)/x(Q_z),\qquad T=k\, x(Q_z)/x(Q_m),\qquad
  W_s=1+R^{-2}f^2+R^{-1}Z^2+R^{-3}T^2 .
 $$
-The stored field coordinates $Z,IT$ are pinned by $x(Q_z)Z=x(H)$ and $x(Q_m)(IT)=Ik x(Q_z)$. Since $x(H)=S^2+Df\ne0$, these equations force both abscissae nonzero. The scalar normalization uses the same $I$ as the input comparison. The scalar chart stores
+The stored field coordinates $Z,IT$ are pinned by $x(Q_z)Z=x(H)$ and $x(Q_m)(IT)=Ik x(Q_z)$. Since $x(H)=S^2+Df\ne0$, these equations force both abscissae nonzero. The scalar normalization uses the same reciprocal $I$ as the input comparison. For smaller coefficients the stored coordinates are $I_s=C^2/R$ and
 $$
- J=RW_s=R+If^2+Z^2+(IT)^2,\qquad
- d_s=\operatorname{Nm}(J)+\operatorname{Tr}(J),\qquad
- u_s d_s=d_s-\operatorname{Tr}(J),\qquad 9C^2Rb_s=7u_s^2 .
+ J_s=C^2 R W_s=C^2(R+Z^2+(IT)^2)+I_s f^2.
 $$
-For smaller integer coefficients the file stores $I_s=C^2 I$ and $J_s=C^2 J$. In these coordinates $R I_s=C^2$, $1-K_*I=1-1351I_s$, and the quotient row has right side $I_s(k/C^2)x(Q_z)$. The remaining scalar rows use $J_s=C^2(R+Z^2+(IT)^2)+I_s f^2$, $d'_s=\operatorname{Nm}(J_s)+C^2\operatorname{Tr}(J_s)$ and $u_s d'_s=d'_s-C^2\operatorname{Tr}(J_s)$. The fixed parameter $C$ is nonzero, so these scalings preserve every rational solution.
-
-Both real conjugates of $J$ are positive. Thus $d_s>0$ and
-$$b_s=\frac{7}{9 C^2 R(1+R^{-1}\Theta)^2},\qquad \Theta=\operatorname{Tr}(1/W_s),$$
-lies strictly between zero and one. The three native equations and the two stored squares are those of the [one-pole receiver](../joint_contact_pole_20261206/README.md).
+The physical rows give $R I_s=C^2$, $1-K_*I=1-1351I_s$, and the quotient row has right side $I_s(k/C^2)x(Q_z)$. Define $D_s=\operatorname{Nm}(J_s)$ and impose
+$$
+       (s_s-R)D_s=R C^2\operatorname{Tr}(J_s).
+$$
+Both real conjugates of $J_s$ are positive. Thus $D_s>0$ and $s_s=R+\Theta>0$, where $\Theta=\operatorname{Tr}(1/W_s)$. On the scalar block the associated pole value is
+$$
+ b_s=\frac{7R}{9 C^2 s_s^2}
+     =\frac{7}{9 C^2 R(1+R^{-1}\Theta)^2}\in(0,1).
+$$
+The [seven-coordinate pole equations](../../papers/pole_parameters/projective_native_20261206/README.md) take $(R,7/(9C^2),s_s)$ as inputs. They force $2v_p(s_s)<v_p(7R/(9C^2))$ whenever the right side is odd. The same note lifts each prepared Bhargava–Burungale pole to this quadratic chart using witnesses in its dense open subset. The constant rescalings by $C$ are invertible over the rationals.
 
 For $p\mid M$ and at 193 let $\mu=v_p(R)>0$ be odd. Every finite nonzero elliptic abscissa has even valuation, by the integral curve equation at a good unramified prime. The multiplier $k$ has even valuation at all these places, including 193 because $N$ is even. Hence the three nonconstant terms in $W_s$ have distinct nonzero valuation classes modulo four. For either odd sign of $v_p(R)$ this comparison makes $v(W_s)\le0$ and every unit reduces to one. In particular each reciprocal slot is integral.
 
@@ -97,7 +100,7 @@ The following entries use $N=N_{\rm in}$ for the cleared input comparison.
 
 At a consumed prime put $v(c)=-\mu<0$ with $\mu$ odd. The $U,V,F$ terms have the three distinct nonzero valuation classes $-\mu,-3\mu,-2\mu\bmod4$, since the reciprocal abscissa $F$ has even valuation. The $G$ term has class four modulo eight, since $v(G)$ is even. None can tie with the constant, and consequently each factor has nonpositive valuation; unit factors reduce to one. The same residue argument works for positive odd $v(c)$. If either of the two constituents of $B_n+cA_z$ vanishes, its valuation is read as $+\infty$. The nonzero constituents have opposite parity of valuation for either odd sign of $v(c)$, so the valuation of that sum is their minimum.
 
-The [joint receiver](../joint_contact_pole_20261206/README.md) forces one slot where the product of the three factors has valuation $>-\mu/2$. All factors have valuation at most zero, so each term of each factor has valuation $>-\mu/2$. In particular $v(U)>\mu/8$ and $v(V)>5\mu/8$. The first two factors and the third $V$ give $v(E_i),v(H_*),v(N)>\mu$, hence at least two. Every $F$ and $G$ has strictly positive valuation. In the third $U$, the parity minimum forces $v(B_n)>0$ and $v(A_z)>\mu>0$. This covers all reciprocal tests. At the successful slot the slopes $s_i,\bar v_i$ have negative valuation and only then are the corresponding divisions used.
+Let $W$ denote the product of the three factors and write $a+b\sqrt2=W/c^2$. The ordinary rows pin $D_o=a^2-2b^2$ and $(s_o-1)D_o=2a/c$. Wherever $D_o\ne0$ one has $s_o=1+c\operatorname{Tr}(1/W)$. The seven-coordinate equations take $(c,7/9,s_o)$ as inputs. At a consumed prime their parity implication gives $2v_p(s_o)<-\mu$, so $v_p(\operatorname{Tr}(1/W))<\mu/2$. This forces one slot where $W$ has valuation $>-\mu/2$, exactly the comparison used in the [joint receiver](../joint_contact_pole_20261206/README.md). All factors have valuation at most zero, so each term of each factor has valuation $>-\mu/2$. In particular $v(U)>\mu/8$ and $v(V)>5\mu/8$. The first two factors and the third $V$ give $v(E_i),v(H_*),v(N)>\mu$, hence at least two. Every $F$ and $G$ has strictly positive valuation. In the third $U$, the parity minimum forces $v(B_n)>0$ and $v(A_z)>\mu>0$. This covers all reciprocal tests. At the successful slot the slopes $s_i,\bar v_i$ have negative valuation and only then are the corresponding divisions used.
 
 At a consumed prime the product cannot vanish in either slot. The rational norm-and-trace equations therefore recover the physical receiver whenever it is used. A putative boundary with product zero can occur only when both slopes have empty exterior radicals or are fixed contact values. Both heights are then bounded, contradicting the scalar anchor and aggregate height bound for sufficiently large even $N$.
 
