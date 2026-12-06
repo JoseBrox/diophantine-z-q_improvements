@@ -1,0 +1,315 @@
+"""Verify the stored quartic against independently reconstructed physical equations."""
+from collections import Counter
+from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
+from math import prod
+from pathlib import Path
+import json
+
+import sympy as sp
+
+
+HERE = Path(__file__).resolve().parent
+JOINT = HERE.parent / "joint_contact_pole_20261206"
+C, P = sp.symbols("ordinary_contact_weight scalar_parameter")
+rho = sp.sqrt(2)
+weights = json.loads((HERE/"weights.json").read_text())
+
+
+def name(n):
+    return sp.Symbol(n)
+
+
+def field(n):
+    return name(n+"a")+rho*name(n+"b")
+
+
+def old(i):
+    return name("x"+str(i))
+
+
+def original_field(i, imag=1):
+    return old(i)+rho*imag*old(i+1)
+
+
+def bar(x):
+    return x.xreplace({rho:-rho})
+
+
+def physical_rows():
+    rows = {}
+
+    def equation(label, expression):
+        expanded = sp.expand(expression)
+        real = expanded.coeff(rho, 0)
+        imag = expanded.coeff(rho, 1)
+        if imag:
+            rows[label+".a"] = real
+            rows[label+".b"] = imag
+        else:
+            rows[label] = real
+
+    f, S = original_field(15), original_field(17)
+    T, f2, B02 = original_field(99),original_field(50,2),original_field(19,2)
+    D = 11-6*rho
+    R = old(86)
+    gamma = name("gamma")
+    K = 7*193*P**2
+    k = 2**20*3**3*7*193**2*P**2
+    g = 1+2*(old(37)-old(1))
+    equation("gamma",32*(gamma-1)*(R-K)-3*sp.Rational(45441143,13824)*R*g)
+
+    slopes, opposite, fg, abscissas = {}, {}, {}, {}
+    for idx, role in enumerate(("n","t","z")):
+        s,t,F,G,h,l = [field(role+suffix) for suffix in ("s","t","F","G","h","d")]
+        slopes[role],opposite[role],fg[role] = s,t,(F,G)
+        abscissas[role] = h*(s+t+h)
+        equation(role+"d1",l-F*(h+s+t))
+        equation(role+"d2",l-G*h)
+        equation(role+"sum",(F+G)*D-h*(s-t)+t**2)
+        equation(role+"unit",1+D*F*G-(s-t)*l)
+        equation(f"E{idx}",field(f"E{idx}")-(S*bar(t)-bar(T)*s))
+    xt,xz = field("pT"),field("pZ")
+    xh = S**2+D*f
+    equation("pT",xt-abscissas["t"])
+    equation("pZ",xz-abscissas["z"])
+    Z, eps = field("Zratio"),field("Zerror")
+    equation("zquot", Z*xz-xh)
+    equation("eqquot",xt*(1+eps)-xz)
+
+    n,t,z = (slopes[r] for r in ("n","t","z"))
+    inp, L, gs, pell = (field(r) for r in ("inputerror","Lt","gS","H"))
+    equation("inputerror",inp-(gamma*n-4*S))
+    equation("Lt",t*L-(t+2*S)*z)
+    equation("gS",n*gs-4*S**2)
+    equation("H",pell-(L**2+4*S**2-z**2-4*gs*L))
+    es = [field("E"+str(i)) for i in range(3)]
+    for base, left, right in (("hzero",inp,es[0]),("hone",es[1],pell)):
+        plus,minus = field(base+"P"),field(base+"M")
+        equation(base+"sum",plus+minus-2*left**2)
+        equation(base+"diff",plus-minus-2*C*right**2)
+    aa,bb = zip(*(fg[r] for r in ("n","t","z")))
+    e2 = field("ee2")
+    equation("ee2",e2-es[2]**2-C*aa[2])
+    e = [field("W"+str(i)) for i in range(4)]
+    equation("W0",e[0]-1-C*field("hzeroP")*field("hzeroM")-C**2*bar(bb[0])**2-C**4*f2**2)
+    equation("W1",e[1]-1-C*field("honeP")*field("honeM")-C**2*aa[1]**2)
+    equation("W2",e[2]-1-C*e2**2-C**2*(bar(bb[2])**2-2*e2*aa[2]))
+    equation("W3",e[3]-1-C*aa[0]**2-C**2*bar(B02)-C**3*bar(bb[1])**2)
+    e01,e23 = field("W01"),field("W23")
+    equation("W01",e01-e[0]*e[1])
+    equation("W23",e23-e[2]*e[3])
+    equation("Wfinal",C**2*original_field(150)-e01*e23)
+    # These identities recover the signed pure powers used by the valuation proof.
+    x,y,c=sp.symbols("x y c")
+    assert sp.expand(c*(x**2+c*y**2)*(x**2-c*y**2))==c*x**4-c**3*y**4
+    assert sp.expand(c*(x**2+c*y)**2-2*c**2*(x**2+c*y)*y)==c*x**4-c**3*y**2
+
+    r2, scaled, v2, J = name("R2"),field("ScZ"),field("ScV2"),field("ScW")
+    d, w, b = name("ScDen"),name("ScRatio"),name("ScB")
+    equation("R2",r2-R**2)
+    equation("ScZ",scaled*R-Z)
+    equation("ScV2",v2-(k*eps)**2)
+    equation("ScW",J-(R*r2+R*f2+scaled**2+v2**2))
+    equation("ScDen",d-J*bar(J)-r2*(J+bar(J)))
+    equation("ScRatio",(w-1)*d+r2*(J+bar(J)))
+    equation("ScB",9*R*b-7*w**2)
+    e,p,u,v,q,p2,q2 = [name("native"+n) for n in ("e","p","u","v","q","p2","q2")]
+    equation("nativep2",p2-p**2)
+    equation("nativeq2",q2-q**2)
+    equation("native1",e**2+b*p2-1)
+    equation("native2",u*v-e*(1-b))
+    equation("native3",u**2-v**2-b*q2)
+    abscissa_sum=sp.expand(abscissas["n"]+xt+xz)
+    equation("aggregate",2*C*(old(2)-old(68))+32+abscissa_sum.coeff(rho,0))
+    return rows
+
+
+def row_expression(terms, variables):
+    return sum(int(t["coefficient"])*P**t["parameterPower"]
+               *prod(variables[i] for i in t["monomial"]) for t in terms)
+
+
+def proportional(left, right, label):
+    a = sp.expand(left).as_coefficients_dict()
+    b = sp.expand(right).as_coefficients_dict()
+    assert set(a) == set(b), label
+    first = next(iter(a))
+    assert all(a[m]*b[first]==b[m]*a[first] for m in a), label
+
+
+def factorized_cover_rows():
+    rows = {}
+    for j in (0,1):
+        prefix = f"contact{j}_"
+        h, square, d, v = (name(prefix+n) for n in ("abscissa","square","root","partial"))
+        z = name("cover")-j
+        roots = [q*q for q in (77,23,21,75,51)]
+        A,B = [square-(a+b)*h+a*b for a,b in (roots[:2],roots[2:4])]
+        L = h-roots[4]
+        first = d*v-L*B
+        second = z*d-A*v
+        rows[f"joint.list{j}.partial"] = first
+        rows[f"joint.list{j}.factorized_cover"] = second
+        # Identities of polynomials, including d=0 and all five distinct roots.
+        implied = sp.expand((d*second+A*first).subs(square,h*h))
+        assert sp.expand(implied-z*d*d+prod(h-a for a in roots))==0
+        assert sp.cancel(first.subs(v,L*B/d))==0
+        assert sp.cancel((d*second).subs(v,L*B/d).subs(square,h*h)-implied)==0
+        assert len(set(roots))==5
+        for a in roots:
+            boundary = {h:a, square:a*a, d:0, v:0}
+            assert (first.subs(boundary)==0) == (a in roots[2:])
+            assert second.subs(boundary)==0
+    return rows
+
+
+def verify(system, parent):
+    coords=system["coordinates"]
+    assert coords[0]=="x1" and system["input"]==1 and len(set(coords))==len(coords)==system["variables"]
+    names={i+1:n for i,n in enumerate(coords)}
+    physical=physical_rows()
+    lookup = {n:terms for n,terms in ((r["name"],r["terms"]) for r in system["residuals"])}
+    assert len(lookup)==len(system["residuals"])
+    pn={int(i):"x"+str(j) for i,j in parent["parent_coordinates"].items()}
+    pn.update({int(i):n for i,n in parent["new_coordinates"].items()})
+    allowed_prefixes=("inputSquare.","testSquare.40.","sharedT.reference.","scalar.depressed.","unit.c_","joint.")
+    removed={f"joint.list{j}.{suffix}" for j in (0,1) for suffix in ("cube","square_witness","cover")}
+    imported={r["name"]:r["terms"] for r in parent["residuals"]
+              if r["name"].startswith(allowed_prefixes) and r["name"] not in removed}
+    raw={i:name(n) for i,n in names.items()}
+    new_covers=factorized_cover_rows()
+    for label,expression in new_covers.items():
+        proportional(row_expression(lookup[label],raw),expression,label)
+    for label,terms in imported.items():
+        ref={i:name(n) for i,n in pn.items()}
+        if label.startswith("scalar.depressed."):
+            ref[next(i for i,n in pn.items() if n=="x37")] /= 49
+        proportional(row_expression(lookup[label],raw),row_expression(terms,ref),label)
+
+    # Undo every stored scaling before comparing with the actual point equations.
+    ungauged={}
+    for i,n in names.items():
+        group=n if n in weights else n[:-1]
+        ungauged[i]=name(n)/C**weights.get(group,0)
+    units={"x155":C,"x156":1/C,"x157":1/C**2}
+    for i,n in names.items():
+        if n in units: ungauged[i]=units[n]
+    lifts=set(lookup)-set(imported)-set(physical)-set(new_covers)
+    for label in sorted(lifts):
+        assert label.startswith("lift_")
+        idx=coords.index(label)+1
+        expr=sp.expand(row_expression(lookup[label],ungauged))
+        coefficient=expr.coeff(name(label))
+        assert coefficient==1 and expr.count(name(label))==1, label
+        solution=sp.expand(name(label)-expr)
+        assert solution.free_symbols <= {C,name(label.split("_")[1])},label
+        ungauged[idx]=solution
+    for label, expr in physical.items():
+        r=weights["@"+label.split(".")[0]]
+        restored=row_expression(lookup[label],ungauged)*C**r
+        proportional(restored,expr,label)
+    return len(imported),len(physical)+len(new_covers),len(lifts)
+
+
+def geometric_fixtures(parent):
+    # Exact arithmetic on Q(sqrt(2)); coordinates are never sampled numerically.
+    domain=sp.QQ.algebraic_field(rho)
+    root=domain.from_sympy(rho)
+    one=domain.one
+    D=(3-root)**2
+    torsion=(domain.zero,domain.zero)
+    generator=(1+root,2*root)
+
+    def add(P,Q):
+        if P is None or Q is None:
+            return Q if P is None else P
+        x,y=P
+        v,w=Q
+        if x==v and y==-w:
+            return None
+        m=(3*x*x-D)/(2*y) if x==v else (w-y)/(v-x)
+        X=m*m-x-v
+        return X,m*(x-X)-y
+
+    def negative(P):
+        return P[0],-P[1]
+
+    def components(q):
+        # python-flint and Python-domain backends expose the same descending list.
+        digits=q.to_list()
+        digits=[domain.dom.zero]*(2-len(digits))+digits
+        return tuple(domain.dom.to_sympy(z) for z in reversed(digits))
+
+    P=add(generator,generator)
+    H=add(P,P)
+    candidates=(H,add(H,P),(3-root,domain.zero),add(P,(3-root,domain.zero)))
+    lab={int(i):"x"+str(j) for i,j in parent["parent_coordinates"].items()}
+    lab.update({int(i):n for i,n in parent["new_coordinates"].items()})
+    refrows=[r for r in parent["residuals"] if r["name"].startswith(("testSquare.40.","sharedT.reference."))]
+    for h in candidates:
+        hp=add(h,negative(P))
+        f=one/h[0]
+        t=h[1]/h[0]
+        g=one/hp[0]
+        th=hp[1]/hp[0]
+        vals={}
+        for index,val,scale in ((15,f,1),(17,t,1),(19,g*g,2),(50,f*f,2),(99,th,1)):
+            a,b=components(val)
+            vals["x"+str(index)]=a
+            vals["x"+str(index+1)]=b/scale
+        for row in refrows:
+            assert sum(int(q["coefficient"])*prod(vals[lab[n]] for n in q["monomial"])
+                       for q in row["terms"])==0,row["name"]
+
+    for left,right in ((H,P),(generator,negative(generator)),(P,add(P,torsion))):
+        x,y=left
+        X,Y=right
+        s,t=y/x,Y/X
+        F,G=one/x,one/X
+        chord=(3*x*x-D)/(2*y) if x==X else (y+Y)/(x-X)
+        h=chord-s
+        pi=h+s+t
+        line=pi*F
+        assert F*(D*F+s*s)==one and G*(D*G+t*t)==one
+        assert line==h*G and D*(F+G)==(s-t)*h-t*t
+        assert line*(s-t)-D*F*G==one
+        assert h*pi==add(left,negative(right))[0]
+    return len(candidates),3
+
+
+def expansion(system, report):
+    rows=system["residuals"]
+    ex=193**21
+    poly=Counter()
+    for row in rows:
+        residual=Counter()
+        for t in row["terms"]:
+            m=tuple(t["monomial"])
+            assert m==tuple(sorted(m)) and len(m)<=2
+            residual[m]+=int(t["coefficient"])*ex**t["parameterPower"]
+        for a,ai in residual.items():
+            for b,bi in residual.items():
+                poly[tuple(sorted(a+b))]+=ai*bi
+    poly={m:c for m,c in poly.items() if c}
+    text=(HERE/"expanded-fixture.txt").read_text(encoding="ascii")
+    spec=spec_from_file_location("joint_fixture_checker", JOINT/"check.py")
+    joint=module_from_spec(spec)
+    spec.loader.exec_module(joint)
+    assert joint.parse_literal(text)==poly
+    assert max(map(len,poly))==4 and poly[1,1,1,1]==1
+    assert set(i for m in poly for i in m)==set(range(1,system["variables"]+1))
+    assert report==dict(total_variables=system["variables"],exponent=21,residuals=len(rows),
+                        monomials=len(poly),coefficient_bits=max(abs(c).bit_length() for c in poly.values()),
+                        bytes=len(text),sha256_expanded=sha256(text.encode("ascii")).hexdigest())
+
+
+if __name__=="__main__":
+    system=json.loads((HERE/"system.json").read_text())
+    parent=json.loads((JOINT/"system.json").read_text())
+    report=json.loads((HERE/"census.json").read_text())
+    a,b,d=verify(system,parent)
+    refs,pairs=geometric_fixtures(parent)
+    expansion(system,report)
+    print(f"Verified {a} inherited, {b} independently reconstructed and {d} lift rows; "
+          f"{refs} exact reference and {pairs} secant/tangent/torsion fixtures; all {report['monomials']} fixture coefficients in {report['total_variables']} variables.")

@@ -84,7 +84,7 @@ assert by_id["abc_quartic50"]["degree"] == {"kind": "exact", "value": 4}
 assert by_id["abc_unrestricted11"]["degree"]["value"] == 179969
 assert "before" in literal and "joint integer-membership tests" in literal
 
-general = json.loads((root / "computation/joint_contact_pole_20261206/census.json").read_text())
+general = json.loads((root / "computation/three_label_abscissa_20261206/census.json").read_text())
 old_census = json.loads((root / "computation/seventh_power_scalar_20261206/census.json").read_text())
 specified = next(entry for entry in old_census if entry["total_variables"] == 173)
 for kind, entry in (("general", general), ("specified", specified)):

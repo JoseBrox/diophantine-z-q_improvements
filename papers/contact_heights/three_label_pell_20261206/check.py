@@ -60,6 +60,16 @@ def run():
             for p in (5,7,11,13,17,19):
                 if (n*n-1)%p == 0:
                     assert vp(z,p) == vp(j,p)
+    x = Q(1,11)
+    y = 2401+105*2**20*x*x
+    gamma = 1+3*y*(y-1)*(32*y+343)*(1+2*x*(x-1))/32
+    assert gamma == Q(407613227814743971030418956,214358881)
+    for n in (Q(3,2),Q(19,7),Q(51,11)):
+        p = n.denominator
+        for t in range(-7,9):
+            for z in range(-3,9):
+                shifted = (t+n*n)**2 - (n*n-1)*z*z-1
+                assert vp(shifted,p) == 4*vp(n,p)
     # With a failed leaf, propagation is independent of the other leaves.
     for mu in range(1,20,2):
         for f in range(-3,9):
