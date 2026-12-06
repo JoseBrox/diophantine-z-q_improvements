@@ -29,6 +29,16 @@ jobs:
         run: |
           python -B computation/fifth_power_scalar_20261206/build.py
           python -B computation/fifth_power_scalar_20261206/check.py
+      - name: Verify the norm-31 generator, Selmer group and Gaussian prime profile
+        run: |
+          python -B papers/elliptic_divisibility/norm31_carrier_20261206/check.py
+          python -B papers/elliptic_divisibility/norm31_carrier_20261206/check_profile.py
+      - name: Verify elementary and shared contact conics
+        run: |
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/check.py
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/common_check.py
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/check_implementation.py
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/check_first_order.py
       - name: Verify the split-contact height specialization
         run: python -B papers/contact_heights/split_contact_specialization_20261206/check.py
       - name: Reconstruct and independently verify seventh-power scalar quartics
