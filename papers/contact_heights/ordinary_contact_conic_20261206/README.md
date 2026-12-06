@@ -52,7 +52,7 @@ At a finite exceptional input $t$ where a displayed map or conic degenerates its
 
 In particular take $k=3$. If an ordinary comparison supplies just $M\mid a\Delta$ for a nonzero integer discrepancy with $|a\Delta|\le14B_0^5$, then $h(t)\ll B_0^{5/3}\log(2B_0)=o(B_0^2)$. This applies to each slope in a fixed-size aggregate. It contradicts a lower bound $B_0^2\ll \sum h(t)+o(B_0^2)$ for sufficiently large $B_0$. If the ordinary input error $J=|\operatorname{num}(\beta-n)|$ is nonzero with $M\mid J$ and $J\ll B_0\exp(h(\beta))$, use $M^{1/3}\log(2M)\ll M^{1/2}$ to obtain $\log B_0\le h(\beta)/3+O(1)$ from the same aggregate. Thus the existing Lucas lower bound still excludes a nonzero input error when $h(\beta)=o(|a|\log |a|)$.
 
-This reduces the precision required of a new ordinary comparison to the first power of each prime. A quartic construction must still compile the conics and their contact gates, prove first-order extraction with the new elliptic reference at all rational zeros, and count the complete system. No improved quartic variable count follows from this subsystem alone.
+This reduces the precision required of a new ordinary comparison to the first power of each prime. The [complete source](complete_source.md) uses four copies and proves first-order extraction on the new curve. Its [quadratic compilation](../../../computation/norm31_first_order_20261206/README.md) costs 303 variables in translated coordinates.
 
 ## Cost of the conic in ordinary quadratic equations
 

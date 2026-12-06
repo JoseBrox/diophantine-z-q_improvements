@@ -52,7 +52,7 @@ Outside the fixed midpoint-difference primes, each labelled contact is a simple 
  \frac{1/R(\lambda+s)-1}{1/R(\lambda+s')-1}\longrightarrow1
 \]
 
-at every fixed completion and at real infinity as \(\lambda\) tends to infinity there. This supplies the common leading term, parity and contact factorization used in the [canonical two-slope weight preparation](../../../computation/projective_contacts_20261126/README.md). Any new shared comparison gate must still prove its synchronized comparison and extraction for arbitrary zeros on the replacement carrier, as well as its global arithmetic realization.
+at every fixed completion and at real infinity as \(\lambda\) tends to infinity there. This supplies the common leading term, parity and contact factorization used in the [canonical two-slope weight preparation](../../../computation/projective_contacts_20261126/README.md). The [first-order pole proof](first_order.md) gives the synchronized extraction, and the [complete source](complete_source.md) supplies its ordered arithmetic realization.
 
 ## Quadratic circuit
 

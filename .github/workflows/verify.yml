@@ -52,6 +52,7 @@ jobs:
         run: |
           python -B computation/seventh_power_scalar_20261206/build.py
           python -B computation/seventh_power_scalar_20261206/check.py
+          python -B negative_results/seventh_power_reductions_20261206/affine_pivots.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify
