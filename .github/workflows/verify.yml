@@ -29,6 +29,12 @@ jobs:
         run: |
           python -B computation/fifth_power_scalar_20261206/build.py
           python -B computation/fifth_power_scalar_20261206/check.py
+      - name: Verify the split-contact height specialization
+        run: python -B papers/contact_heights/split_contact_specialization_20261206/check.py
+      - name: Reconstruct and independently verify seventh-power scalar quartics
+        run: |
+          python -B computation/seventh_power_scalar_20261206/build.py
+          python -B computation/seventh_power_scalar_20261206/check.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify

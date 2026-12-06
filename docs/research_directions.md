@@ -1,3 +1,9 @@
+## Current literal-definition targets (6 December 2026)
+
+For 16 unrestricted variables, sharing the scalar reference with the growth point gives 14 coordinates before a growth certificate. Let the two nonzero elliptic indices be c and j, and write r = |c|/gcd(|c|,|j|). Two rational witnesses suffice if their condition forces log max(|c|,|j|) to exceed a fixed positive power of r and admits the integer preparations in the proof. [Shared-reference criterion](../papers/elliptic_divisibility/shared_scalar_reference_20261206/README.md)
+
+For 107 quartic variables, the current family has 159 and the specified construction has 173. The two successive savings use weighted quadratic twists and then conductor reduction on a quadratic specialization. A larger saving requires reducing the number or size of comparison point blocks. Any proposed merger must recover the integer Lucas discrepancy and preserve the order in which the elliptic points and simultaneous primes are chosen. [Verified quartic construction](../computation/seventh_power_scalar_20261206/README.md)
+
 ## Priorities after the Bhargava–Burungale v2 audit
 
 The [v88 continuation](results_20261123_v88.md) integrates a product pole into all five few-variable routes and lowers their degrees. The remaining numerical variable counts are unchanged. The next tasks are a complete rational-coordinate compilation of the improved BB quadratic index model; global rational realization at actual detector functions, possibly after proving a common input-squareclass condition; and new quadratic charts or row combinations beyond the now excluded two-unit Laurent deletion of the shared R² register. The [full route status](bb_all_route_status_20261123_v88.md) records the exact hypotheses and unresolved conditions.

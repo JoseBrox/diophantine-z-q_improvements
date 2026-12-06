@@ -84,10 +84,10 @@ assert by_id["abc_quartic50"]["degree"] == {"kind": "exact", "value": 4}
 assert by_id["abc_unrestricted11"]["degree"]["value"] == 179969
 assert "before" in literal and "joint integer-membership tests" in literal
 
-quartic_census = json.loads((root / "computation/fifth_power_scalar_20261206/census.json").read_text())
+quartic_census = json.loads((root / "computation/seventh_power_scalar_20261206/census.json").read_text())
 for entry in quartic_census:
     count = entry["total_variables"]
-    record = by_id[("general" if count == 160 else "specified") + "_quartic" + str(count)]
+    record = by_id[("general" if count == 159 else "specified") + "_quartic" + str(count)]
     assert record["rows"] == entry["residuals"]
     assert record["monomials"] == entry["monomials"]
     assert record["expanded_bytes"] == entry["bytes"]
