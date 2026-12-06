@@ -117,6 +117,4 @@ all places have been prepared. If $G(t)$ is square globally, the split norm
 form represents every nonzero right side directly.
 
 The construction replaces the arithmetic conic tests for all lists with
-one norm equation. Its high-degree right side still needs an ordinary
-quadratic circuit to contribute to a quartic variable count. No defining
-polynomial record follows from this construction alone.
+one norm equation. The [full quartic circuit](../../../computation/norm31_first_order_20261206/README.md) implements the degree-twenty case with nine new rational coordinates per slope when the slope is already given and retained.

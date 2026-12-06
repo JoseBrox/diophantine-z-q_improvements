@@ -39,6 +39,13 @@ jobs:
           python -B papers/contact_heights/ordinary_contact_conic_20261206/common_check.py
           python -B papers/contact_heights/ordinary_contact_conic_20261206/check_implementation.py
           python -B papers/contact_heights/ordinary_contact_conic_20261206/check_first_order.py
+      - name: Reconstruct the affine and translated first-order quartics
+        working-directory: computation/norm31_first_order_20261206
+        run: |
+          python -B check_contacts.py
+          python -B check_gates.py
+          python -B check_translated.py
+          python -B check_polynomial.py
       - name: Verify the split-contact height specialization
         run: python -B papers/contact_heights/split_contact_specialization_20261206/check.py
       - name: Reconstruct and independently verify seventh-power scalar quartics

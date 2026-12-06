@@ -1,6 +1,6 @@
 # A complete point-based source with first-order ordinary comparisons
 
-This construction defines the integers in the rationals for every sufficiently large fixed exponent $N$. It uses the [norm-31 group computation](../../elliptic_divisibility/norm31_carrier_20261206/README.md), the full modular realization used for the two contact-height theorems, the transported simultaneous-prime estimates, the positive elliptic trace-height theorem, and the prepared BB-native realization. It introduces no odd-mass or abc hypothesis. This is a source for quartic compilation. The 159-variable coefficient tables use the earlier carrier.
+This construction defines the integers in the rationals for every sufficiently large fixed exponent $N$. It uses the [norm-31 group computation](../../elliptic_divisibility/norm31_carrier_20261206/README.md), the full modular realization used for the two contact-height theorems, the transported simultaneous-prime estimates, the positive elliptic trace-height theorem, and the prepared BB-native realization. It introduces no odd-mass or abc hypothesis. The [full quadratic compilation](../../../computation/norm31_first_order_20261206/README.md) gives a quartic in 303 rational variables including the input. The 159-variable coefficient tables use the earlier carrier.
 
 ## Equations and guards
 
