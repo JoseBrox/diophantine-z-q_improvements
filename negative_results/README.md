@@ -8,6 +8,10 @@ This directory contains proved negative results, separated from the constructive
 
 The [current construction table](../README.md) gives the positive bounds. No result in this directory establishes a number field whose ring of integers is not Diophantine in its fraction field.
 
+## The ordered Sun–Li witnesses
+
+The [dimension theorem](sun_li_point_charts_20261206/README.md) shows that preserving every canonical witness forces all fourteen point parameters on the cubic Pell route. It also gives the dimension after adjoining the slope and pole parameters. The proof allows the witness sets to depend on the input.
+
 ## Exponential quotient-cap obstructions
 
 The [generalized-Szpiro obstruction](papers/elliptic_divisibility/ico_szpiro_obstruction_20261125.md) extends the ico limitation to arbitrary arithmetic lifts: a uniform boundary radical budget at one reference per unbounded multiplier would contradict generalized Szpiro in bounded-degree dimension two. Under ordinary rational abc the indecomposable Torelli case necessarily has large decomposable good-reduction prime mass. Generalized Szpiro is a separate conjecture; neither assertion proves unconditional failure of all lifts.

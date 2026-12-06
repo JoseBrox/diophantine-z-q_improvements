@@ -1,4 +1,8 @@
-## Current BB-native quartics (24 November 2026)
+## Fifth-power scalar quartics (6 December 2026)
+
+The 160-variable family and the specified 174-variable quartic retain the projective-contact construction’s elliptic, formal-group, simultaneous-prime and Bhargava–Burungale inputs. Their sharper five-contact height bound uses the full modular realization and Jacobian estimates H0–H4 in the pinned v22 manuscript. The numerical inequality H4.1 alone does not supply this refinement. Counting quadratic twists in a common modular Jacobian removes an Euler factor. No weighted odd denominator mass or abc estimate enters either construction. The defining threshold for 160 variables is ineffective. For 174 variables the proof certifies the exponent 38. [Height proof](../papers/contact_heights/quadratic_twist_multiplicity_20261206/proof.pdf) · [Quartic proof and coefficient tables](../computation/fifth_power_scalar_20261206/README.md)
+
+## BB-native quartics (24 November 2026)
 
 The [new proof](../papers/quartic/bb_native_quartics_20261124.tex), [result ledger](results_20261124_bb_native.md) and [complete coefficient package](../computation/bb_native_quartic_20261124/README.md) now supply the **preferred 163- and 179-variable general quartics**, replacing the old native non-CM pole input by the congruent-number criterion from Bhargava–Burungale v2. The new 137/151-row quadratic systems have 2,771/3,012 expanded monomials and the same exact coefficient heights as the historical v82 systems. No Route K/CR₃/old Theorem 5.3 assumption enters these **new** defining polynomials. All other elliptic, geometry, comparison, height and prime-pattern premises remain inherited, and the fixed 179 coefficient specification is retained. The historical v82/Busy Beaver materials are preserved without changing their claims.
 

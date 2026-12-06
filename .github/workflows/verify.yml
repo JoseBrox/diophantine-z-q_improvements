@@ -21,6 +21,14 @@ jobs:
         run: python -B papers/elliptic_divisibility/mixed_carrier_all_depth_20261204/check.py
       - name: Verify localized gcd charge, shared-pole factor and fixed-multiplier fixtures
         run: python -B papers/elliptic_divisibility/localized_gcd_20261204/check.py
+      - name: Verify shared-reference denominator gains and integer preparations
+        run: python -B papers/elliptic_divisibility/shared_scalar_reference_20261206/check.py
+      - name: Verify the quadratic-twist five-contact height constants
+        run: python -B papers/contact_heights/quadratic_twist_multiplicity_20261206/check.py
+      - name: Reconstruct and independently verify fifth-power scalar quartics
+        run: |
+          python -B computation/fifth_power_scalar_20261206/build.py
+          python -B computation/fifth_power_scalar_20261206/check.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify
