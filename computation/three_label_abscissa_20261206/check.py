@@ -85,26 +85,35 @@ def physical_rows():
     equation("gS",n*gs-4*S**2)
     equation("H",pell-(L**2+4*S**2-z**2-4*gs*L))
     es = [field("E"+str(i)) for i in range(3)]
-    for base, left, right in (("hzero",C*inp,C*es[0]),("hone",C*es[1],C*pell)):
-        plus,minus = field(base+"P"),field(base+"M")
-        equation(base+"sum",plus+minus-2*left**2)
-        equation(base+"diff",plus-minus-2*C*right**2)
     aa,bb = zip(*(fg[r] for r in ("n","t","z")))
-    e2 = field("ee2")
-    equation("ee2",e2-(C*es[2])**2-C*aa[2])
-    e = [field("W"+str(i)) for i in range(4)]
-    equation("W0",e[0]-1-C*field("hzeroP")*field("hzeroM")-C**2*bar(bb[0])**2-C**4*f2**2)
-    equation("W1",e[1]-1-C*field("honeP")*field("honeM")-C**2*aa[1]**2)
-    equation("W2",e[2]-1-C*e2**2-C**2*(bar(bb[2])**2-2*e2*aa[2]))
-    equation("W3",e[3]-1-C*aa[0]**2-C**2*bar(B02)-C**3*bar(bb[1])**2)
-    e01,e23 = field("W01"),field("W23")
-    equation("W01",e01-e[0]*e[1])
-    equation("W23",e23-e[2]*e[3])
-    equation("Wfinal",C**2*original_field(150)-e01*e23)
-    # These identities recover the signed pure powers used by the valuation proof.
+    an_square = field("exsq0")
+    equation("exsq0",an_square-aa[0]**2)
+    data = (
+        (C*es[0], C*es[1], bar(bb[1]), an_square),
+        (C*pell, C*es[2], bar(bb[2]), bar(B02)),
+        (bar(bb[0])+C*aa[2], C*inp, aa[1], f2),
+    )
+    factors = [field("VG"+str(i)) for i in range(3)]
+    for i,(left,right,reciprocal,known_square) in enumerate(data):
+        label = "H"+str(i)
+        plus,minus = field(label+"P"),field(label+"M")
+        equation(label+"s",plus+minus-2*left**2)
+        equation(label+"d",plus-minus-2*C*right**2)
+        equation("VG"+str(i),factors[i]-1-C*plus*minus
+                 -C**2*reciprocal**2-C**4*known_square**2)
+    w01 = field("mmVG0VG1")
+    equation("mmVG0VG1",w01-factors[0]*factors[1])
+    equation("Wfinal",C**2*original_field(150)-w01*factors[2])
     x,y,c=sp.symbols("x y c")
     assert sp.expand(c*(x**2+c*y**2)*(x**2-c*y**2))==c*x**4-c**3*y**4
-    assert sp.expand(c*(x**2+c*y)**2-2*c**2*(x**2+c*y)*y)==c*x**4-c**3*y**2
+    # Point reciprocals have even valuation. For both signs of the odd
+    # contact depth, these four monomials and the constant occupy disjoint
+    # valuation classes modulo eight. Zero entries are simply absent.
+    for mu in range(-15,16,2):
+        classes = [{0}, {(mu+4*i)%8 for i in range(2)},
+                   {(3*mu+4*i)%8 for i in range(2)},
+                   {(2*mu+4*i)%8 for i in range(2)}, {(4*mu)%8}]
+        assert sum(map(len,classes))==len(set.union(*classes))==8
 
     J=field("ScW")
     d, w, b = name("ScDen"),name("ScRatio"),name("ScB")

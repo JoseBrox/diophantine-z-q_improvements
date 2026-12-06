@@ -123,27 +123,23 @@ eq('gS', pa[0][0] * gs - 4 * S ** 2)
 H = pin('H', L ** 2 - pa[2][0] ** 2 + 4 * S ** 2 - 4 * gs * L)
 A1, B1, A2, B2, A3, B3 = [q for pair in pa for q in pair[2:4]]
 
-def sq(n, x):
-    return pin(n, x ** 2)
-
-def hyper(n, A, B):
-    plus = kval(n + 'P')
-    minus = kval(n + 'M')
-    eq(n + 'sum', plus + minus - 2 * A ** 2)
-    eq(n + 'diff', plus - minus - 2 * B ** 2 * C)
+def paired_fourths(label, left, right):
+    # Their product is left^4 - C^2 right^4.
+    plus = kval(label + 'P')
+    minus = kval(label + 'M')
+    eq(label + 's', plus + minus - 2 * left**2)
+    eq(label + 'd', plus - minus - 2 * C * right**2)
     return plus * minus
-# Pair the first and third terms with opposite signs.
-paired0 = hyper('hzero', num*C, es[0]*C)
-paired1 = hyper('hone', es[1]*C, H*C)
-e2 = pin('ee2', (es[2]*C) ** 2 + A3 * C)
-W = []
-W.append(pin('W0', 1 + paired0 * C + B1.bar() ** 2 * C ** 2 + f2 ** 2 * C ** 4))
-W.append(pin('W1', 1 + paired1 * C + A2 ** 2 * C ** 2))
-W.append(pin('W2', 1 + e2 ** 2 * C + (B3.bar() ** 2 - 2 * e2 * A3) * C ** 2))
-W.append(pin('W3', 1 + A1 ** 2 * C + b0sq.bar() * C ** 2 + B2.bar() ** 2 * C ** 3))
-W01 = pin('W01', W[0] * W[1])
-W23 = pin('W23', W[2] * W[3])
-eq('Wfinal', ext(150) * C ** 2 - W01 * W23)
+
+pair0 = paired_fourths('H0', C*es[0], C*es[1])
+an_squared = pin('exsq0', A1**2)
+w0 = pin('VG0', 1 + C*pair0 + C**2*B2.bar()**2 + C**4*an_squared**2)
+pair1 = paired_fourths('H1', C*H, C*es[2])
+w1 = pin('VG1', 1 + C*pair1 + C**2*B3.bar()**2 + C**4*b0sq.bar()**2)
+pair2 = paired_fourths('H2', B1.bar() + C*A3, C*num)
+w2 = pin('VG2', 1 + C*pair2 + C**2*A2**2 + C**4*f2**2)
+w01 = pin('mmVG0VG1', w0*w1)
+eq('Wfinal', ext(150)*C**2 - w01*w2)
 # The stored scalar is C^2 R W, positive in both real embeddings.
 wc = pin('ScW', PARAM ** 2 * (r + Z ** 2 + ez ** 2) + f2 * I)
 den = pin('ScDen', wc.norm() + PARAM ** 2 * wc.tr())
