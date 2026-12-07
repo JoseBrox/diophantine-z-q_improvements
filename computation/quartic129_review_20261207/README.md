@@ -20,3 +20,11 @@ Run from repository root:
     python3 -B computation/quartic129_review_20261207/check.py
 
 No record table or main-branch status is changed by this audit.
+
+## Uniform affine-rechart obstruction (continuation)
+
+The only parameter-dependent quadratic monomials are (48,89), (49,90), (48,90), (49,89), all in rows 46 and 47 in one-based numbering. Delete these four columns from the quadratic coefficient matrix: its rank is 110 modulo 101. Stack all Hessian rows of the other 108 parameter-free quadratic forms: this matrix has rank 129 modulo 101. Both rank computations have been independently run using exact modular arithmetic. Thus the original forms are independent and their common Hessian kernel is zero at **every rational parameter**, without relying on the \(N=20\) fixture. The appended Python checker reproduces these parameter-free tests.
+
+These facts also exclude an entire class of nonlinear-looking single-coordinate substitutions after arbitrary invertible affine changes of coordinates and invertible constant row recombinations. In the new coordinates, suppose a pivot gives \(v=P(z)\) with \(P\) of degree at most two and coefficient of \(v\) a nonzero constant. If \(P\) is affine, the pivot is an affine equation, contradicting independence of the quadratic parts. If \(P\) is genuinely quadratic, write any other row as \(a v^2+v L(z)+Q(z)\) with \(a\) constant, \(L\) affine, and \(Q\) at most quadratic. Its substituted degree-four term is \(aP_2^2\), so \(a=0\) is necessary to remain quadratic. Then its cubic term is \(P_2 L_1\), forcing \(L_1=0\). The pivot itself has no quadratic \(v\)-dependence. Consequently the direction of \(v\) must lie in the common Hessian kernel of all recombined rows, hence also of all original rows, a contradiction. This proves the claimed obstruction even after mixing all coordinates linearly, provided the proposed elimination uses one constant-coefficient pivot and leaves each recombined residual quadratic.
+
+It does not exclude nonlinear rational charts, guarded variable coefficients, nonconstant ideal recombinations, simultaneous substitutions with higher intermediate degrees, or a new arithmetic gate. In particular it is not a variable-count lower bound for all quartic definitions.
