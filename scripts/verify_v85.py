@@ -54,7 +54,13 @@ def main():
     table=(ROOT/"README.md").read_text()
     assert "Expanded TXT size (kB)" in table
     literal_table=table.split("## Current constructions",1)[1].split("\n### ",1)[0]
-    assert literal_table.count("| Ordinary rational abc |")==2
+    # Regimes can include different degree restrictions.  Do not freeze
+    # a historical row count: validate the live inventory instead.
+    inventory=json.loads((ROOT/"data/record_frontier_20261203.json").read_text())
+    rows=[r for r in inventory["literal_rows"]
+          if r["comparison_class"].startswith("ordinary_abc_")]
+    assert rows and len({r["comparison_class"] for r in rows})==len(rows)
+    assert all(r["row"] in literal_table for r in rows)
     out={"schema":"bb-conditional-threshold/v85","status":"PASS",
          "conditional_index":"max(3,M)",
          "numeric_M_certified":False,"numeric_t_certified":False,
