@@ -106,3 +106,7 @@ Choose epsilon_0<1/2 and m large enough that the last term is less than 1/2. Thi
 This improves the fixed-tag flexibility and the counting exponent, not the global record. The set of false inputs can still be infinite even for a very small fixed positive exponent. Increasing m changes the polynomial. Neither this bound nor choosing a sequence of different polynomials supplies a finite deletion of all false inputs. A genuine all-depth mechanism or another unconditional global argument is needed. The companion [parity obstruction](even_depth_obstruction.md) explains why simply adjoining further input-only finite scalar branches does not charge arbitrary even denominator depths.
 
 Review status: the transfer has been derived from the pinned parent estimates, not an independent verification of every inherited arithmetic premise or the whole 14-variable encoder. No unconditional defining record is promoted.
+
+## Reproduction
+
+Run `python3 -B papers/elliptic_divisibility/fixed_tag_sieve_20261207/check.py` from the repository root. The standard-library Fraction checker was executed locally on 7 December: PASS, 54 polar-depth cases (including even depths), 63 fixed-place congruences, and 24 twist transformations. These finite exact tests do not establish the analytic premises or replace the proofs above.
