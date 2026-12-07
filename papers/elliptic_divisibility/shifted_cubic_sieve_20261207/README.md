@@ -120,3 +120,5 @@ For each fixed shift and sign and old marker branch, apply the exact guarded fin
 This is an enormous finite degree tradeoff, and the 16-coordinate finite cutoff is ineffective. The counting estimate does not give a finite false-positive set, and a sequence of polynomials with exponents tending to zero is not one definition. The remaining even-denominator obstruction is as in the preceding note. Arithmetic premises of the pinned parent still require their own audit.
 
 Run the exact standard-library checker in this directory for the fixed-shift valuation margins, denominator depths, cubic transformation and exponent arithmetic. It checks finite identities and examples, not the inherited analytic arithmetic or the complete existential encoder.
+
+The exact checker passed locally: 396 marker checks, 918 polar examples, 1836 cubic identities, and 100 nonzero resultant evaluations, in addition to the shift and fixed-place margins. See also the [input-only finite-cover obstruction](finite_cover_obstruction.md).
