@@ -1,18 +1,20 @@
 # A 141-variable specified defining quartic at exponent $N = 84$
 
+**Author: Carbon.** Imported from [Antigravity 6ad90e72](https://github.com/JoseBrox/diophantine-z-q_improvements/commit/6ad90e72ac7103cfc2079ddb9ec186fee9c8f418). See the [independent review](../../docs/audits/carbon_review_20261207.md) and [140-variable continuation at N=82](../three_label_specified140_20261207/README.md). Research-lineage candidate pending full repository CI.
+
 At the certified even exponent **$N = 84$** ($C = 193^{84}$), the [quadratic system](system.json) consists of **119 integral quadratic equations in 141 rational variables**, including the input $x_1$. Summing their squares yields the [fully expanded defining quartic](expanded-specified.txt) of exact total degree $4$, integer content $1$ ($x_1^4$ coefficient equal to $1$), **2,277 distinct monomials**, **2,639-bit** maximum absolute coefficient, and **84,377 ASCII bytes** ([census receipt](census.json)). Under the project's retained unconditional arithmetic inputs (no added `abc`, `OM`, or `WM`), its rational zero set projects onto $x_1$ as $\mathbb Z$.
 
-Relative to the [142-variable specified quartic at $N = 108$](https://github.com/JoseBrox/diophantine-z-q_improvements/tree/b1b71f2cfef2c67f61f8548cb56bc70c7305dd57/computation/three_label_specified_20261206) (120 quadrics, 2,280 monomials, 3,368-bit height, 94,943 bytes) and the `main` baseline [260-variable specified quartic](../quartic/explicit260_20261114_v27.pdf), this construction strictly improves every lexicographic complexity metric:
+The direct comparison is with the [142-variable specified quartic at N=108](../three_label_specified_20261206/README.md), not the older historical 260-variable package. No claim about the current main-branch baseline is needed.
 
-| Metric | `main` (`v27`) | Dec 6 snapshot (`three_label_specified`) | **This package (`three_label_specified141`)** |
-|---|---:|---:|---:|
-| Total rational variables (including input) | 260 | 142 | **141** |
-| Total degree | 4, exact | 4, exact | **4, exact** |
-| Integral quadratic residuals | 230 | 120 | **119** |
-| Distinct quartic monomials | > 4,500 | 2,280 | **2,277** |
-| Certified effective exponent $N$ | — | 108 | **84** |
-| Maximum coefficient bit-length | — | 3,368 | **2,639** |
-| Decimal serialization bytes | > 200,000 | 94,943 | **84,377** |
+| Metric | December 6 specified parent | Carbon's specified candidate |
+|---|---:|---:|
+| Total rational variables | 142 | 141 |
+| Degree | 4 | 4 |
+| Quadratic residuals | 120 | 119 |
+| Quartic monomials | 2,280 | 2,277 |
+| Effective exponent | 108 | 84 |
+| Maximum coefficient bit length | 3,368 | 2,639 |
+| Decimal serialization bytes | 94,943 | 84,377 |
 
 ## 1. Reciprocal outer-tower rechart and coordinate ledger
 
@@ -36,17 +38,17 @@ Because $c M_Z = S^2$ uses $S^2$ directly as a degree-two term, the separate squ
 
 | Block | Count | Coordinates in `system.json` (1-based indices) |
 |---|---:|---|
-| Input & depressed-cubic scalar | 4 | `x1` (1, input $X$), `x37` (9, $X^2$), `x76` (13, $W_{\rm sc}^{-1}$), `x86` (14, $R$), plus `rinv` (99, $C^2/R$) = 5 total with `rinv` |
+| Input & depressed-cubic scalar | 5 | `x1` (1, input $X$), `x37` (9, $X^2$), `x76` (13, $W_{\rm sc}^{-1}$), `x86` (14, $R$), plus `rinv` (99, $C^2/R$) = 5 total with `rinv` |
 | Reference point $H \in E(K)$ | 10 | `x15, x16` (3–4, $f(H)$), `x17, x18` (5–6, $S_H$), `x19, x20` (7–8, $f(H-P)^2$), `x50, x51` (10–11, $f(H)^2$), `x99, x100` (15–16, $T_H$) |
 | Three translated-secant pairs & abscissas | 40 | `n{s,t,F,G,h,d}{a,b}` (74–85), `t{F,G,d,h,s,t}{a,b}` (107–118), `z{F,G,d,h,s,t}{a,b}` (119–130), `pTa, pTb` (95–96), `pZa, pZb` (97–98) |
 | Cleared ordinary comparisons & Pell identity | 14 | `E0a..E2b` (22–27), `inputerrora, inputerrorb` (70–71), `Lta, Ltb` (42–43), `gSa, gSb` (68–69), `Ha, Hb` (40–41) |
 | Ordinary weight & 3-factor modulo-8 gate | 27 | `x155, x156, x157` (19–21, $c, c^{-1}, c^{-2}$), `H0Ma..H2Pb` (28–39), `exsq0a, exsq0b` (66–67), `VG0a..VG2b` (48–53), `mmVG0VG1a, mmVG0VG1b` (72–73), `x150, x151` (17–18) |
-| Scalar quotients, trace & projective pole | 14 | `Zratioa, Zratiob` (56–57), `Zerrora, Zerrorb` (54–55), `ScWa, ScWb` (46–47), `ScNorm` (44), `ScS` (45), `scalarPole_{P,U,V,X,Z,p,q}` (100–106) (+ `rinv` above) |
+| Scalar quotients, trace & projective pole | 15 | `Zratioa, Zratiob` (56–57), `Zerrora, Zerrorb` (54–55), `ScWa, ScWb` (46–47), `ScNorm` (44), `ScS` (45), `scalarPole_{P,U,V,X,Z,p,q}` (100–106) (+ `rinv` above) |
 | Ordinary norm, trace & projective pole | 9 | `ordinaryNorm` (86), `ordinaryS` (94), `ordinaryPole_{P,U,V,X,Z,p,q}` (87–93) |
 | Three six-position slope contact lists | 12 | `x2` (2, $t_0$), `x68` (12, $t_1$), `slope2` (131, $t_2$), `contact{0,1,2}_{partial,root,square}` (58–63, 132–134) |
-| Two-stage Châtelet tower (compressed outer) | 10 | `cover` (64, $z$), `cover_square` (65, $z^2$), `inner_weight` (135, $q$), `outer_cover` (136, $Z$), `inner_root` (137, $u$), `slope_correction` (138, $h$), `correction` (139, $S$), `outer_shift_inv` (140, $U_1$), `outer_inv_weight` (141, $M_Z$) — *9 tower coords + slopes above; total = 141* |
+| Two-stage Châtelet tower (compressed outer) | 9 | `cover` (64, $z$), `cover_square` (65, $z^2$), `inner_weight` (135, $q$), `outer_cover` (136, $Z$), `inner_root` (137, $u$), `slope_correction` (138, $h$), `correction` (139, $S$), `outer_shift_inv` (140, $U_1$), `outer_inv_weight` (141, $M_Z$) — *9 tower coords + slopes above; total = 141* |
 
-*(Counting `rinv` in the first row gives $5 + 10 + 40 + 14 + 27 + 13 + 9 + 12 + 11 - 0 = 141$ distinct coordinates; `check.py` verifies exact 1-to-141 indexing and full support.)*
+*(Counting `rinv` in the first row gives $5 + 10 + 40 + 14 + 27 + 15 + 9 + 12 + 9 = 141$ distinct coordinates; `check.py` verifies exact 1-to-141 indexing and full support.)*
 
 ## 2. Both directions of rational-zero equivalence
 
