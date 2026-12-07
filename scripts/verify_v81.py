@@ -113,8 +113,10 @@ def main():
     contributors=re.search(r'(?ms)^## Contributors and citation\n.*?(?=^## |\Z)',readme)
     assert contributors and hashlib.sha256(contributors.group().encode()).hexdigest()==CONTRIBUTORS_HASH
     assert 'notes of Gabe Conant with Astra 6.2' in readme
-    rows=[line for line in readme.split("## Fewest variables currently recorded for undecidability", 1)[0].splitlines() if '| Ordinary rational abc |' in line]
-    assert len(rows)==2
+    rows=[line for line in readme.split("## Fewest variables currently recorded for undecidability", 1)[0].splitlines() if line.startswith('| ') and line.split('|')[2].strip().startswith('Ordinary rational abc')]
+    abc_rows=[r for r in read(ROOT/'data/record_frontier_20261203.json')['literal_rows'] if r['comparison_class'].startswith('ordinary_abc_')]
+    assert rows==[r['row'] for r in abc_rows]
+    assert {r['comparison_class'] for r in abc_rows}>={'ordinary_abc_unrestricted_ineffective','ordinary_abc_quartic_ineffective'}
     current_link=re.search(r'\[results JSON\]\((data/results_[^)]*\.json)\)',readme)
     assert current_link
     latest=read(ROOT/current_link.group(1))
