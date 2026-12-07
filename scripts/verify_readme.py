@@ -77,11 +77,23 @@ for row in wanted:
     else:
         assert (root / row["proof"]).is_file()
 by_id = {row["id"]: row for row in wanted}
-assert by_id["sun_li_shared_cover"]["total_variables"] == 1 + by_id["sun_li_shared_cover"]["source_existential_unknowns"]
-assert by_id["folded_wm16"]["status"] == "reported_conditional_research_snapshot"
-assert by_id["abc_degree8_48"]["degree"] == {"kind": "exact", "value": 8}
-assert by_id["abc_quartic50"]["degree"] == {"kind": "exact", "value": 4}
-assert by_id["abc_unrestricted11"]["degree"]["value"] == 179969
+classes = [row["comparison_class"] for row in wanted]
+assert len(classes) == len(set(classes)), "Comparable duplicate literal record rows"
+assert len(by_id) == len(wanted), "Duplicate record identifier"
+for row in wanted:
+    if "source_existential_unknowns" in row:
+        assert row["total_variables"] == 1 + row["source_existential_unknowns"]
+    if "_quartic_" in row["comparison_class"]:
+        assert row["degree"] == {"kind": "exact", "value": 4}
+    if "_degree8_" in row["comparison_class"]:
+        assert row["degree"] == {"kind": "exact", "value": 8}
+    if row["comparison_class"].startswith(("WM_", "OM_", "weak_abc_")):
+        assert "conditional" in row["status"]
+# Counts may improve: do not pin historic record numbers in the checker.
+assert "general_quartic_effective" in classes
+assert "general_quartic_ineffective" in classes
+assert "general_unrestricted_effective" in classes
+assert "general_unrestricted_ineffective" in classes
 assert "before" in literal and "joint integer-membership tests" in literal
 
 frontier = json.loads((root / inventory["undecidability_ledger"]).read_text())
