@@ -1,0 +1,16 @@
+name: Verify twist scalar checkpoint
+on:
+  push:
+    branches:
+      - research/20261207-twist-scalar-and-coverage
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node computation/input_twist_scalar107_20261207/build.mjs 20 1055 --write
+      - run: git diff --exit-code -- computation/input_twist_scalar107_20261207/
+      - run: python3 -B computation/input_twist_scalar107_20261207/check.py
+      - run: python3 -B docs/audits/carbon_direct_duplication_20261207/check.py
