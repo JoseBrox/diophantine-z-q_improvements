@@ -13,7 +13,15 @@ function build(old){
   const prefix="growth_"+(a<0?"m"+(-a):"p"+a)+"_";
   rows.set(prefix+"trace",row(prefix+"trace",[[tDen*tDen,[K,K]],[2*tNum*tDen,[K,J]],[tNum*tNum-4*tDen*tDen,[J,J]],[-a*tDen*tDen,[prefix+"U",prefix+"U"]],[-tDen*tDen,["gj",prefix+"Q"]]].filter(x=>x[0]!==0)));
  }
- return {...old,parameter:"C=193^N, N sufficiently large even; signed growth-mass premise in README",residuals:old.residuals.map(r=>rows.get(r.name)||r)};
+ // Reallocate existing tag registers to D^2,...,D^64 and cs*D^64.
+ rows.set("sc.tag_product",row("sc.tag_product",[[1,["tag_product"]],[-1,["Dpow3","Dpow3"]]]));
+ rows.set("sc.Z_ab",row("sc.Z_ab",[[1,["gc2","Z_ab"]],[-1,["cs4","gj2"]]]));
+ rows.get("sc.Z_ab").terms.find(t=>t.coefficient==="1").parameterPower=2;
+ rows.set("sc.Z_jh",row("sc.Z_jh",[[1,["gj2","Z_jh"]],[-1,["csinv","gh2"]]]));
+ rows.get("sc.Z_jh").terms.find(t=>t.coefficient==="1").parameterPower=2;
+ rows.set("csinv",row("sc.tag_odd",[[1,["csinv"]],[-1,["cs","cs4"]]]));
+ rows.set("sc.S_scalar",row("sc.S_scalar",[[1,["S_scalar"]],[-1,[]],[-1,["T_j_new","T_j_new"]],[-1,["cs","Z_ab2"]],[-1,["cs","Z_jh2"]]]));
+ return {...old,coordinates:old.coordinates.map(x=>x==="csinv"?"tag_odd":x),parameter:"C=193^N; sufficiently large even N under signed mass premise eta>1/33",residuals:old.residuals.map(r=>rows.get(r.name)||r)};
 }
 function receipt(t,N=20){
  const C=193n**BigInt(N),p=new Map();
@@ -25,7 +33,7 @@ function receipt(t,N=20){
  for(const [k,v] of p)if(v===0n)p.delete(k);
  const full=new Set([...p.keys()].flatMap(k=>k.split(",").filter(Boolean).map(Number)));
  if(full.size!==t.variables||p.get("1,1,1,1")!==1n)throw Error("support or primitive");
- return {N,variables:t.variables,residuals:t.residuals.length,monomials:p.size,max_degree:Math.max(...[...p.keys()].map(k=>k?k.split(",").length:0)),coefficient_bits:Math.max(...[...p.values()].map(x=>(x<0n?-x:x).toString(2).length)),source_radical_power:18,reduced_index_radical_power:19,scope:"signed-mass-conditioned family; not an unconditional defining polynomial"};
+ return {N,variables:t.variables,residuals:t.residuals.length,monomials:p.size,max_degree:Math.max(...[...p.keys()].map(k=>k?k.split(",").length:0)),coefficient_bits:Math.max(...[...p.values()].map(x=>(x<0n?-x:x).toString(2).length)),source_radical_power:33,reduced_index_radical_power:33,scope:"signed-mass-conditioned family; not an unconditional defining polynomial"};
 }
 const parent=JSON.parse(fs.readFileSync(path.join(here,"../mixed_growth107_20261207/system.json"),"utf8"));
 const table=build(parent),stats=receipt(table);
