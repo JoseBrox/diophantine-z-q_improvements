@@ -1,7 +1,7 @@
 {
   "variables": 107,
   "input": 1,
-  "parameter": "C=193^N, N sufficiently large even; signed growth-mass premise in README",
+  "parameter": "C=193^N; sufficiently large even N under signed mass premise eta>1/33",
   "coordinates": [
     "x1",
     "x37",
@@ -96,7 +96,7 @@
     "etah",
     "Z_jh",
     "Z_jh2",
-    "csinv",
+    "tag_odd",
     "growth_K",
     "growth_m1_U",
     "growth_m1_V",
@@ -2930,20 +2930,20 @@
       "name": "sc.Z_ab",
       "terms": [
         {
-          "parameterPower": 0,
-          "monomial": [
-            31,
-            69
-          ],
-          "coefficient": "-1"
-        },
-        {
-          "parameterPower": 2,
+          "coefficient": "1",
           "monomial": [
             28,
             71
           ],
-          "coefficient": "1"
+          "parameterPower": 2
+        },
+        {
+          "coefficient": "-1",
+          "monomial": [
+            31,
+            69
+          ],
+          "parameterPower": 0
         }
       ]
     },
@@ -2986,6 +2986,14 @@
         {
           "coefficient": "-1",
           "monomial": [
+            67,
+            93
+          ],
+          "parameterPower": 0
+        },
+        {
+          "coefficient": "-1",
+          "monomial": [
             70,
             70
           ],
@@ -2995,14 +3003,6 @@
           "coefficient": "1",
           "monomial": [
             73
-          ],
-          "parameterPower": 0
-        },
-        {
-          "coefficient": "-1",
-          "monomial": [
-            93,
-            94
           ],
           "parameterPower": 0
         }
@@ -3335,7 +3335,7 @@
         {
           "coefficient": "-1",
           "monomial": [
-            67,
+            87,
             87
           ],
           "parameterPower": 0
@@ -3399,20 +3399,20 @@
       "name": "sc.Z_jh",
       "terms": [
         {
-          "coefficient": "-1",
-          "monomial": [
-            69,
-            90
-          ],
-          "parameterPower": 0
-        },
-        {
           "coefficient": "1",
           "monomial": [
             31,
             92
           ],
           "parameterPower": 2
+        },
+        {
+          "coefficient": "-1",
+          "monomial": [
+            90,
+            94
+          ],
+          "parameterPower": 0
         }
       ]
     },
@@ -3437,17 +3437,19 @@
       ]
     },
     {
-      "name": "csinv",
+      "name": "sc.tag_odd",
       "terms": [
         {
           "coefficient": "-1",
-          "monomial": [],
+          "monomial": [
+            67,
+            69
+          ],
           "parameterPower": 0
         },
         {
           "coefficient": "1",
           "monomial": [
-            67,
             94
           ],
           "parameterPower": 0
