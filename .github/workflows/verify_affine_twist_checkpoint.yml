@@ -1,0 +1,15 @@
+name: Verify affine twist checkpoint
+on:
+  push:
+    branches: [research/20261207-twist-scalar-and-coverage]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node computation/input_twist_affine107_20261208/build.mjs 20 1055 --write
+      - run: git diff --exit-code -- computation/input_twist_affine107_20261208/
+      - run: python3 -B computation/input_twist_affine107_20261208/check.py
+      - run: python3 -B negative_results/computation/quartic129_weight_scaling_20261208/check.py
