@@ -72,11 +72,38 @@ function twist(parent,amp,withGrowth){
  return {variables:width,input:1,parameter:"C=193^N, sufficiently large positive even N; sparse exceptions, not a defining polynomial",coordinates,residuals};
 }
 
+
+function semilocal(parent,amp,kap){
+ if(typeof kap!=="bigint"||kap<=0n||kap%8n!==7n)throw Error("kappa must be positive and 7 mod 8");
+ const sys=twist(parent,amp,false);
+ const coordinates=sys.coordinates.concat(["semi_C","semi_R","semi_M","semi_K","semi_T","semi_P","semi_Z","semi_p","semi_q","semi_X","semi_U","semi_V"]);
+ const idx=new Map(coordinates.map((n,i)=>[n,i+1])),residuals=sys.residuals.slice();
+ function row(name,terms){residuals.push({name,terms:terms.map(([c,ns=[]])=>({coefficient:String(c),parameterPower:0,monomial:ns.map(n=>{if(!idx.has(n))throw Error(n);return idx.get(n)}).sort((a,b)=>a-b)}))});}
+ // C=1+2*x^2+x(x-1)(x-2)(x-3)=x^4-6*x^3+13*x^2-6*x+1.
+ row("semi.C",[[1,["semi_C"]],[-1,["x37","x37"]],[6,["x1","x37"]],[-13,["x37"]],[6,["x1"]],[-1]]);
+ row("semi.R",[[1,["semi_R"]],[-16n*kap,["semi_C"]],[-32n*kap,["semi_C","x37"]]]);
+ row("semi.K",[[1,["semi_R","semi_K"]],[-1,["semi_M","semi_M"]]]);
+ row("semi.T",[[1,["semi_T"]],[-1,["semi_T","semi_K"]],[-1]]);
+ row("semi.P",[[1,["semi_R","semi_P"]],[-1,["semi_p","semi_p"]]]);
+ row("semi.Z",[[1,["semi_R","semi_Z"]],[-1,["semi_q","semi_q"]]]);
+ row("semi.X",[[1,["semi_X"]],[-1],[1,["semi_P","semi_Z"]]]);
+ row("semi.UV",[[1,["semi_U","semi_V"]],[-1,["semi_T","semi_T"]],[1,["semi_R"]]]);
+ row("semi.ratio",[[1,["semi_X","semi_U"]],[1,["semi_P","semi_U"]],[-1,["semi_Z","semi_U"]],[-1,["semi_X","semi_V"]],[1,["semi_P","semi_V"]],[-1,["semi_Z","semi_V"]]]);
+ if(coordinates.length!==100+amp||residuals.length!==83+amp)throw Error("semilocal shape");
+ return {...sys,variables:coordinates.length,parameter:sys.parameter+"; exact semilocal kappa="+kap,coordinates,residuals};
+}
+
 const N=Number(process.argv[2]||20);
+const kap=BigInt(process.argv[3]||1055);
 if(!Number.isSafeInteger(N)||N<2||N%2)throw Error("positive even N required");
 for(const [amp,withGrowth] of [[6,false],[19,false],[9,true]]){
  const sys=twist(JSON.parse(src),amp,withGrowth);
  const key=withGrowth?"joint":"sparse-"+sys.variables;
  console.log(JSON.stringify({key,...expand(sys,N)},null,2));
+ if(process.argv.includes("--write"))fs.writeFileSync(fileURLToPath(new URL("./system-"+key+".json",import.meta.url)),JSON.stringify(sys,null,2)+"\n");
+}
+for(const amp of [6,7]){
+ const sys=semilocal(JSON.parse(src),amp,kap),key="semilocal-"+sys.variables;
+ console.log(JSON.stringify({key,kappa:String(kap),...expand(sys,N)},null,2));
  if(process.argv.includes("--write"))fs.writeFileSync(fileURLToPath(new URL("./system-"+key+".json",import.meta.url)),JSON.stringify(sys,null,2)+"\n");
 }
