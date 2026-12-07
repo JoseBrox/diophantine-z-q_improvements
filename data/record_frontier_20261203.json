@@ -1,79 +1,85 @@
 {
   "schema": "diophantine-record-inventory/v1",
-  "date": "2026-12-03",
-  "audited_main": "fa6ab78f10cbed8ca23650edbace9a6212c7eb21",
-  "scope": "Repository proof packages and specified source theorem, including pinned unmerged research snapshots. Counts are reported upper bounds with source qualifications, not independent mathematical certification or global minima.",
+  "date": "2026-12-07",
+  "audited_main": "54f2e28c5b6b5df321c4f58bebb9576b570fa10b",
+  "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
-      "id": "sun_li_shared_cover",
+      "id": "general_unrestricted20",
+      "comparison_class": "general_unrestricted_ineffective",
       "total_variables": 20,
       "degree": {
-        "kind": "unrestricted_unevaluated"
+        "kind": "upper_bound_power_of_two",
+        "exponent": 122,
+        "strict": true
       },
-      "status": "external_theorem_and_research_snapshot",
-      "premise": "Sun–Li v1 retained inputs; no added abc",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/pole_parameters/sun_li_shared_cover_20261202/cubic_and_transfers.md",
-      "row": "| [Sun–Li shared-cover family](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/pole_parameters/sun_li_shared_cover_20261202/cubic_and_transfers.md) | No added abc; Sun–Li inputs | **20** | Unrestricted; bound unevaluated | [Sun–Li v1, Thm. 1.1](https://hexagonmath.org/pdf/2612.00115v1): 19 witnesses + input; refinement on pinned snapshot; ineffective $M$ | Not expanded |",
+      "status": "research_snapshot",
+      "premise": "Carbon three-label transfer; retained elliptic, trace, modular, prime supply and BB arithmetic inputs; no added abc, OM or WM",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/docs/audits/carbon_and_bounds_review_20261207.md",
+      "row": "| [General unrestricted family](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7c7ebfdb1b20716e1c25cc79f458550a4f2beeff/papers/pole_parameters/three_label_unrestricted20_21_20261207/README.md) | No added abc, OM or WM | **20** | $<2^{122}$ | [Reviewed clearing and degree bound](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/docs/audits/carbon_and_bounds_review_20261207.md); ineffective parameter; Carbon's construction; Sun–Li independently gives the same count | Not expanded |",
+      "source_commit": "83a8676a39d7155cc4e209b925307a6215743ea4",
+      "effectivity": "ineffective",
+      "source_original_commit": "7c7ebfdb1b20716e1c25cc79f458550a4f2beeff",
       "source_theorem": "https://hexagonmath.org/pdf/2612.00115v1",
-      "source_existential_unknowns": 19,
-      "source_commit": "244832f9dce5c83ef479517808c14102c5912dad"
+      "source_existential_unknowns": 19
     },
     {
-      "id": "mixed_class_general",
-      "total_variables": 22,
+      "id": "specified_unrestricted21",
+      "comparison_class": "general_unrestricted_effective",
+      "total_variables": 21,
       "degree": {
-        "kind": "unrestricted_unevaluated"
+        "kind": "upper_bound_power_of_two",
+        "exponent": 133,
+        "strict": true
       },
-      "status": "integrated",
-      "premise": "Retained mixed-class inputs; no added abc",
-      "proof": "papers/pole_parameters/mixed_class_simultaneous_20261125/selective.md",
-      "row": "| [General selective mixed-class family](papers/pole_parameters/mixed_class_simultaneous_20261125/selective.md) | No added abc | **22** | Finite determinant specification; bound not optimized | Shared mixed Kummer poles and common input/Lucas numerator; sufficiently large $L$ in fixed progression, cutoff ineffective. | Not expanded |"
+      "status": "research_snapshot",
+      "premise": "Same as Carbon 21 transfer, effective full-field height and Chatelet inputs; no added abc, OM or WM",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/docs/audits/carbon_and_bounds_review_20261207.md",
+      "row": "| [Specified unrestricted polynomial](https://github.com/JoseBrox/diophantine-z-q_improvements/pull/3#issuecomment-7489689613) | No added abc, OM or WM | **21** | $<2^{133}$ | [Reviewed two-anchor endpoint and exact clearing recipe](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/docs/audits/carbon_and_bounds_review_20261207.md); fixed coefficients, rank $2^{20}$; Carbon and variable-bounds chat | Not expanded |",
+      "source_commit": "83a8676a39d7155cc4e209b925307a6215743ea4",
+      "effectivity": "specified_under_retained_effective_inputs"
     },
     {
-      "id": "mixed_class_specified",
-      "total_variables": 24,
-      "degree": {
-        "kind": "unrestricted_unevaluated"
-      },
-      "status": "integrated",
-      "premise": "Retained mixed-class and effective inputs; no added abc",
-      "proof": "papers/pole_parameters/mixed_class_simultaneous_20261125/selective.md",
-      "row": "| [Fully specified selective mixed-class polynomial](papers/pole_parameters/mixed_class_simultaneous_20261125/selective.md) | No added abc | **24** | Finite determinant specification; bound not optimized | Explicit $L=171033187$; exact fixed coefficient recipe. | Not expanded |"
-    },
-    {
-      "id": "general_quartic161",
-      "total_variables": 161,
+      "id": "general_quartic129",
+      "comparison_class": "general_quartic_ineffective",
+      "total_variables": 129,
       "degree": {
         "kind": "exact",
         "value": 4
       },
       "status": "research_snapshot",
-      "premise": "Same as integrated projective-contact family",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md",
-      "row": "| [General quartic (smaller mixed-factor presentation)](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md#2-general-routes-two-multiplication-stages-instead-of-three) | No added abc | **161** | **4, exact** | Snapshot; 135 quadrics; 2,813 monomials at $N=21$; sufficient $N$ ineffective | [64.683](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/expanded161-N21.txt) (fixture only) |",
-      "source_commit": "a90471a146aabf305f6e538fd239bbad6ecac264",
-      "expanded_bytes": 64683,
-      "expanded_kind": "fixture_N21",
-      "monomials": 2813,
-      "rows": 135
+      "premise": "Retained elliptic, modular, Gaussian prime-pattern and native-pole inputs; no added abc, OM or WM",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/b1b71f2cfef2c67f61f8548cb56bc70c7305dd57/computation/one_conic_quartic129_20261206/README.md",
+      "row": "| [General quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/b1b71f2cfef2c67f61f8548cb56bc70c7305dd57/computation/one_conic_quartic129_20261206/README.md) | No added abc, OM or WM | **129** | **4, exact** | 110 quadrics, 2,082 monomials; sufficient even $N$ ineffective; coefficient fixture at $N=20$ | [46.032](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/b1b71f2cfef2c67f61f8548cb56bc70c7305dd57/computation/one_conic_quartic129_20261206/expanded-fixture.txt) (fixture only) |",
+      "source_commit": "b1b71f2cfef2c67f61f8548cb56bc70c7305dd57",
+      "expanded_bytes": 46032,
+      "expanded_kind": "fixture_N20",
+      "monomials": 2082,
+      "rows": 110,
+      "coefficient_height_bits": 610,
+      "effectivity": "ineffective"
     },
     {
-      "id": "specified_quartic175",
-      "total_variables": 175,
+      "id": "specified_quartic138",
+      "comparison_class": "general_quartic_effective",
+      "total_variables": 138,
       "degree": {
         "kind": "exact",
         "value": 4
       },
       "status": "research_snapshot",
-      "premise": "Same as integrated specified projective-contact family",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md",
-      "row": "| [Specified quartic (smaller mixed-factor presentation)](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md#2-general-routes-two-multiplication-stages-instead-of-three) | No added abc | **175** | **4, exact** | Snapshot; $C=331^{21}$; 147 quadrics, 3,162 monomials, 802-bit coefficient height | [72.390](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/expanded175-N21.txt) |",
-      "source_commit": "a90471a146aabf305f6e538fd239bbad6ecac264",
-      "expanded_bytes": 72390,
+      "premise": "Retained original specified height, elliptic, modular, prime-pattern, Chatelet and BB inputs; no added abc, OM or WM",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/computation/three_label_specified138_linear_20261207/README.md",
+      "row": "| [Specified quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/computation/three_label_specified138_linear_20261207/README.md) | No added abc, OM or WM | **138** | **4, exact** | $N=10$ with balanced tags; 116 quadrics, 2,252 monomials, **413-bit** maximum coefficient; reviewed snapshot | [53.652](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/computation/three_label_specified138_linear_20261207/expanded-specified.txt) |",
+      "source_commit": "83a8676a39d7155cc4e209b925307a6215743ea4",
+      "expanded_bytes": 53652,
       "expanded_kind": "specified_defining_under_retained_inputs",
-      "monomials": 3162,
-      "rows": 147,
-      "coefficient_height_bits": 802
+      "monomials": 2252,
+      "rows": 116,
+      "coefficient_height_bits": 413,
+      "sha256_expanded": "45de8d89a265b7a35f764b4333e5e0c8fb874e421077f648d5191cbf7a8b9192",
+      "effectivity": "specified_under_retained_effective_inputs",
+      "attribution": "Carbon 141 precursor; variable-bounds chat 138 linear tower and N=24 anchor; lead review balanced N=10"
     },
     {
       "id": "abc_unrestricted11",
@@ -85,7 +91,8 @@
       "status": "integrated",
       "premise": "Ordinary rational abc and retained inputs",
       "proof": "papers/conditional_few_variables/six_test_sum_20261125/paired_slope_reciprocal_degree.md",
-      "row": "| [Few-variable family under abc](papers/conditional_few_variables/six_test_sum_20261125/paired_slope_reciprocal_degree.md) | Ordinary rational abc | **11** | **≤ 179,969** | Reciprocal-slope point charts, six-by-six contacts, paired comparisons and guard outside the field norm; sufficient fixed shift $B\\equiv7\\pmod 8$, ineffective. | Not expanded; new coefficient bound unevaluated |"
+      "row": "| [Few-variable family under abc](papers/conditional_few_variables/six_test_sum_20261125/paired_slope_reciprocal_degree.md) | Ordinary rational abc | **11** | **≤ 179,969** | Reciprocal-slope point charts, six-by-six contacts, paired comparisons and guard outside the field norm; sufficient fixed shift $B\\equiv7\\pmod 8$, ineffective. | Not expanded; new coefficient bound unevaluated |",
+      "comparison_class": "ordinary_abc_unrestricted_ineffective"
     },
     {
       "id": "abc_quartic50",
@@ -102,7 +109,8 @@
       "expanded_bytes": 16134,
       "expanded_kind": "fixture_B1",
       "monomials": 1022,
-      "rows": 40
+      "rows": 40,
+      "comparison_class": "ordinary_abc_quartic_ineffective"
     },
     {
       "id": "abc_degree8_48",
@@ -119,19 +127,8 @@
       "expanded_bytes": 21592,
       "expanded_kind": "fixture_B1",
       "monomials": 1133,
-      "rows": 38
-    },
-    {
-      "id": "abc_quartic52",
-      "total_variables": 52,
-      "degree": {
-        "kind": "exact",
-        "value": 4
-      },
-      "status": "integrated_alternative",
-      "premise": "Ordinary rational abc and retained inputs",
-      "proof": "computation/denominator_radical52_20261125/README.md",
-      "row": "| [Smaller-support quartic under abc](computation/denominator_radical52_20261125/README.md) | Ordinary rational abc | **52** | **4, exact** | 42 quadratic squares; 785 coordinate monomials; sufficiently large fixed $B\\equiv1\\pmod 8$, cutoff ineffective. | [11.146](computation/denominator_radical52_20261125/expanded-B1.txt) ($B=1$ algebraic fixture) |"
+      "rows": 38,
+      "comparison_class": "ordinary_abc_degree8_ineffective"
     }
   ],
   "additional_hypothesis_rows": [
@@ -146,30 +143,8 @@
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/elliptic_divisibility/folded_odd_mass_20261202/without_normalizer.md",
       "row": "| [Folded shared cover without a square normalizer](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/elliptic_divisibility/folded_odd_mass_20261202/without_normalizer.md) | WM + retained Sun–Li inputs | **16** | Unrestricted; ineffective threshold; snapshot, full proof audit outstanding |",
       "source_commit": "244832f9dce5c83ef479517808c14102c5912dad",
-      "finite_checks": "128 Selmer cases, 175576 valuation cases and 32 local squareclass pairs passed in branch CI; this does not verify global realization or WM"
-    },
-    {
-      "id": "folded_wm17",
-      "total_variables": 17,
-      "degree": {
-        "kind": "unrestricted_unevaluated"
-      },
-      "status": "reported_conditional_research_snapshot",
-      "premise": "WM and retained Sun–Li inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/elliptic_divisibility/folded_odd_mass_20261202/README.md",
-      "row": "| [Folded shared cover with square normalizer](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/244832f9dce5c83ef479517808c14102c5912dad/papers/elliptic_divisibility/folded_odd_mass_20261202/README.md) | WM + retained Sun–Li inputs | **17** | Unrestricted; ineffective threshold; alternative snapshot |",
-      "source_commit": "244832f9dce5c83ef479517808c14102c5912dad"
-    },
-    {
-      "id": "om18",
-      "total_variables": 18,
-      "degree": {
-        "kind": "unrestricted_unevaluated"
-      },
-      "status": "integrated_conditional",
-      "premise": "OM and retained mixed-class inputs",
-      "proof": "papers/elliptic_divisibility/mixed_pole_odd_mass_20261125/README.md",
-      "row": "| [Lucas-free mixed-pole family](papers/elliptic_divisibility/mixed_pole_odd_mass_20261125/README.md) | Conjectural bounded odd denominator mass (OM) | **18** | Unrestricted; ineffective threshold |"
+      "finite_checks": "128 Selmer cases, 175576 valuation cases and 32 local squareclass pairs passed in branch CI; this does not verify global realization or WM",
+      "comparison_class": "WM_unrestricted_ineffective"
     },
     {
       "id": "om20",
@@ -180,7 +155,8 @@
       "status": "integrated_conditional",
       "premise": "OM with effective data; retained effective estimates",
       "proof": "papers/elliptic_divisibility/mixed_pole_odd_mass_20261125/README.md",
-      "row": "| [Lucas-free three-scale family](papers/elliptic_divisibility/mixed_pole_odd_mass_20261125/README.md) | OM with effective data | **20** | Unrestricted; effective relative to retained effective estimates |"
+      "row": "| [Lucas-free three-scale family](papers/elliptic_divisibility/mixed_pole_odd_mass_20261125/README.md) | OM with effective data | **20** | Unrestricted; effective relative to retained effective estimates |",
+      "comparison_class": "OM_unrestricted_effective"
     },
     {
       "id": "weak_abc_121_100",
@@ -192,7 +168,8 @@
       "status": "integrated_conditional",
       "premise": "Weak abc exponent 121/100 and retained inputs",
       "proof": "papers/conditional_few_variables/six_test_sum_20261125/weak.md",
-      "row": "| [Weak-abc family](papers/conditional_few_variables/six_test_sum_20261125/weak.md) | Weak abc exponent $121/100$ | **11** | $\\deg F\\le3{,}810{,}177$; ineffective shift |"
+      "row": "| [Weak-abc family](papers/conditional_few_variables/six_test_sum_20261125/weak.md) | Weak abc exponent $121/100$ | **11** | $\\deg F\\le3{,}810{,}177$; ineffective shift |",
+      "comparison_class": "weak_abc_121_100_unrestricted_ineffective"
     },
     {
       "id": "weak_abc_16_15",
@@ -204,7 +181,8 @@
       "status": "integrated_conditional",
       "premise": "Weak abc exponent 16/15 and retained inputs",
       "proof": "papers/conditional_few_variables/six_test_sum_20261125/weak.md",
-      "row": "| [Stronger weak-abc family](papers/conditional_few_variables/six_test_sum_20261125/weak.md) | Weak abc exponent $16/15$ | **11** | $\\deg F\\le2{,}282{,}369$; ineffective shift |"
+      "row": "| [Stronger weak-abc family](papers/conditional_few_variables/six_test_sum_20261125/weak.md) | Weak abc exponent $16/15$ | **11** | $\\deg F\\le2{,}282{,}369$; ineffective shift |",
+      "comparison_class": "weak_abc_16_15_unrestricted_ineffective"
     }
   ],
   "undecidability_ledger": "undecidability/frontier_20261202_mixed_poles.json",
@@ -232,6 +210,18 @@
       "additional_witnesses_target": 3,
       "reason": "Coefficient-free localized gcd budget is sufficient, but no rational certificate of a positive-power gain has been proved. A support-preserving shared-pole extension admits fixed-multiplier tuples with bounded gain.",
       "proof": "papers/elliptic_divisibility/localized_gcd_20261204/README.md"
+    },
+    {
+      "id": "mass_conditioned107",
+      "total_variables": 107,
+      "reason": "Explicit complete quadratic circuit with ordered integer completeness and conditional soundness only under unproved uniform denominator-mass inequality (G); not an unconditional record.",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/computation/mixed_growth107_20261207/README.md"
+    },
+    {
+      "id": "global16_moving_even_depth",
+      "total_variables": 16,
+      "reason": "Late quaternion tests charge even-depth mass at actual ramified primes, but no uniform moving-prime coverage theorem.",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/papers/elliptic_divisibility/high_precision_receiver_20261207/late_multi_proximity.md"
     }
   ],
   "verification_status": {
@@ -240,6 +230,10 @@
     "main_full_CI": "failed later on stale manifest entry docs/arithmetic_inputs.md",
     "sun_li_branch_run": 46930711976,
     "folded_finite_checks": "passed",
-    "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py"
-  }
+    "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py",
+    "reviewed_snapshot": "83a8676a39d7155cc4e209b925307a6215743ea4",
+    "review_status": "Independent coefficient expansions, local checks and numerical endpoint audits; full CI and inherited global arithmetic audit outstanding",
+    "readme_policy": "Update root README and machine inventory on main every active session; one best entry per comparison_class. Pinned reported snapshots do not imply merging their proofs into main."
+  },
+  "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
 }
