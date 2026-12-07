@@ -139,15 +139,15 @@ def main():
     assert contributors and hashlib.sha256(contributors.group().encode()).hexdigest()==CONTRIBUTORS_HASH
     assert 'notes of Gabe Conant with Astra 6.2' in readme
     assert '[v82 records](data/results_20261120_v82.json)' in readme
-    rows=[line for line in readme.split("## Fewest variables currently recorded for undecidability", 1)[0].splitlines() if '| Ordinary rational abc |' in line]
-    expected_rows=[r['row'] for r in read(ROOT/'data/record_frontier_20261203.json')['literal_rows'] if '| Ordinary rational abc |' in r['row']]
+    rows=[line for line in readme.split("## Fewest variables currently recorded for undecidability", 1)[0].splitlines() if line.startswith('| ') and line.split('|')[2].strip().startswith('Ordinary rational abc')]
+    abc_rows=[r for r in read(ROOT/'data/record_frontier_20261203.json')['literal_rows'] if r['comparison_class'].startswith('ordinary_abc_')]
+    expected_rows=[r['row'] for r in abc_rows]
     assert rows==expected_rows
     assert any('| **11** |' in row and '4, exact' not in row for row in rows)
     historical = {row['id']: row for row in read(ROOT/'data/results_20261120_v82.json')['current_constructions']}
     for key, count in [('ordinary_abc_quartic56', 56), ('quartic163', 163), ('quartic179', 179)]:
         assert historical[key]['variables'] == count and historical[key]['degree'] == 4
-    assert any(int(m.group(1)) <= 56 for row in rows
-               if (m := re.search(r'\| \*\*(\d+)\*\* \| \*\*4, exact\*\* \|', row)))
+    assert any(r['total_variables'] <= 56 and r['degree'] == {'kind':'exact','value':4} for r in abc_rows)
     assert r'\(' not in readme and r'\[' not in readme  # GitHub dollar-delimited math is supported.
 
     builds=read(ROOT/'data/audits/tex_build_20261120_v82.json')
