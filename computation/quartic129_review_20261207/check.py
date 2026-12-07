@@ -87,6 +87,57 @@ def audit_pivots(rows, input_id):
     return candidates, successes
 
 
+
+def uniform_rank_checks(data):
+    """Use only parameter-free submatrices, over F_101."""
+    p = 101
+
+    def rank_sparse(rows):
+        basis = {}
+        for r in rows:
+            a = {m: c % p for m,c in r.items() if c % p}
+            for pivot,b in basis.items():
+                scale = a.get(pivot,0)
+                if scale:
+                    for m,c in b.items():
+                        a[m] = (a.get(m,0)-scale*c) % p
+                        if not a[m]:
+                            del a[m]
+            if a:
+                pivot=min(a)
+                inv=pow(a[pivot],-1,p)
+                basis[pivot]={m:c*inv % p for m,c in a.items()}
+        return len(basis)
+
+    omitted = {tuple(t["monomial"]) for r in data["residuals"]
+               for t in r["terms"]
+               if t["parameterPower"] and len(t["monomial"]) == 2}
+    assert omitted == {(48,89),(49,90),(48,90),(49,89)}
+    qr, hr = [], []
+    for r in data["residuals"]:
+        q=Counter()
+        for t in r["terms"]:
+            m=tuple(t["monomial"])
+            if len(m)==2 and m not in omitted:
+                assert t["parameterPower"]==0
+                q[m]+=int(t["coefficient"])
+        qr.append(q)
+        if any(t["parameterPower"] and len(t["monomial"])==2 for t in r["terms"]):
+            continue
+        H=[Counter() for _ in range(data["variables"])]
+        for t in r["terms"]:
+            m=t["monomial"]
+            if len(m)==2:
+                i,j=m
+                c=int(t["coefficient"])
+                H[i-1][j]+=c
+                H[j-1][i]+=c
+        hr.extend(h for h in H if h)
+    assert rank_sparse(qr)==110
+    assert rank_sparse(hr)==129
+    print("PASS: parameter-independent quadratic rank 110 and Hessian rank 129 modulo 101")
+
+
 def main():
     data = json.loads((SOURCE / "system.json").read_text())
     assert data["variables"] == len(data["coordinates"]) == len(set(data["coordinates"])) == 129
@@ -101,6 +152,7 @@ def main():
             out[m] += int(t["coefficient"]) * 193**(20*t["parameterPower"])
         rows.append(clean(out))
     assert len(rows) == 110
+    uniform_rank_checks(data)
     total = Counter()
     for row in rows:
         for m,c in multiply(row,row).items():
