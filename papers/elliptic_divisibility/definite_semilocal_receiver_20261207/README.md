@@ -1,6 +1,6 @@
 # One definite quaternion with guaranteed semilocal integrality and moving-prime growth
 
-2026-12-07. Extend the [definite contact receiver](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/66c8e26d3ef2b127df2cc28133c32d5ff4cd8c86/papers/elliptic_divisibility/definite_contact_receiver_20261207/README.md) on the same [14-coordinate high-precision base](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e5f487d52362004a8e08d50c88d489b663c5bc78/papers/elliptic_divisibility/high_precision_receiver_20261207/README.md). **Partial exactness, not a global 16-variable definition.** All retained arithmetic premises apply; no new conjecture is used for the following local and restricted statements.
+2026-12-07. Extend the [definite contact receiver](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/66c8e26d3ef2b127df2cc28133c32d5ff4cd8c86/papers/elliptic_divisibility/definite_contact_receiver_20261207/README.md) on the same [14-coordinate high-precision base](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e5f487d52362004a8e08d50c88d489b663c5bc78/papers/elliptic_divisibility/high_precision_receiver_20261207/README.md). **Partial exactness, not a global 16-variable definition.** All retained arithmetic premises apply; no new conjecture is used for the following local and restricted statements. The semilocal objective is also related to the variable-bounds chat's [four-variable Chatelet predicate](https://github.com/JoseBrox/diophantine-z-q_improvements/pull/2#issuecomment-7477050814); the construction here instead combines that objective with the moving trace and uses no extra coordinate beyond the original two-coordinate addition.
 
 ## 1. Guarantee the coefficient at an arbitrary finite set
 
@@ -28,7 +28,7 @@ At every division place the norm-one trace T and its central value t_a are integ
 
 ## 3. Moving contact charge, including even input depths
 
-Outside a fixed exceptional set containing S0, the parent exceptions, prime divisors of m0, and the finite contact collision set, a moving division prime has a nonsquare unit and v_p(b) odd. Indeed the odd-prime Hilbert symbol is determined by (a|p)^v_p(b). At such a prime v_p(lambda)=|v_p(b)| is odd. Hence the same separation forces both perturbation terms integral; writing t=(-v_p(X))_+, one obtains
+Outside a fixed exceptional set containing S0, the parent exceptions, prime divisors of m0 and K_0, and the finite contact collision set, a moving division prime has a nonsquare unit and v_p(b) odd. Indeed the odd-prime Hilbert symbol is determined by (a|p)^v_p(b). At such a prime v_p(lambda)=|v_p(b)| is odd. Hence the same separation forces both perturbation terms integral; writing t=(-v_p(X))_+, one obtains
 $$|v_p(b)|\ge 2dt,\qquad -v_p(g_c)\ge -v_p(\mathcal F)\ge 2Dt+2|v_p(b)|.$$
 Here 1-aX^2 is a norm with valuation -2t, and g_j^2-a has valuation 2min(v_p(g_j),0)<=0 since a is a nonsquare unit. The b^2,b^-2 terms have unequal valuations. Thus there is no missing unit-cancellation case. This inequality includes even input pole depths.
 

@@ -1,0 +1,14 @@
+name: Replay joint input-depth research
+on:
+  push:
+    branches: [research/joint-input-depth-20261207]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node computation/mixed_growth107_input_depth_20261207/build.mjs
+      - run: python3 -B computation/mixed_growth107_input_depth_20261207/check_valuations.py
+      - run: python3 -B papers/elliptic_divisibility/definite_semilocal_receiver_20261207/check.py
