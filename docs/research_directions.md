@@ -627,3 +627,14 @@ The [submitted arbitrary-precision checkpoint](https://github.com/JoseBrox/dioph
 - [Exact arithmetic checker](../papers/elliptic_divisibility/high_precision_receiver_20261207/check.mjs): executed all 216444 finite assertions (formal tail 102422, coefficient recurrence 100, odd clipping 90692, dyadic clipping 21648, real clipping 768, scalar 490, chart 324). The checker verifies local algebraic identities and finite specializations, not the inherited arithmetic hypotheses or full CI.
 
 The 107/16 targets remain research priorities, not achieved records. Integrate the reviewed material on the separate research branch; the unreviewed full PR and published main branch remain unchanged.
+
+
+## Carbon review, 2026-12-07
+
+The lead-agent review of [Carbon's Antigravity submission 6ad90e72](https://github.com/JoseBrox/diophantine-z-q_improvements/commit/6ad90e72ac7103cfc2079ddb9ec186fee9c8f418) is recorded in [the audit](audits/carbon_review_20261207.md). Research-lineage integrations, not published record updates:
+
+- Carbon's 141-variable specified outer-tower reduction at N=84 is preserved with attribution. A further exact rechart and sharper endpoint give a [140-variable specified candidate at N=82](../computation/three_label_specified140_20261207/README.md), retaining the original arithmetic inputs.
+- Carbon's mixed 86-variable base has a local parity defect. The [repaired 84-variable base](../computation/mixed_base84_20261207/README.md) exposes the remaining 107-variable task: at most 23 further quadratic registers giving compatible growth log B >= K R^eta for eta>1/3, with R the reduced numerator of c/j. This is not a defining polynomial without the growth certificate.
+- The dyadic isometry and fixed-S quaternion estimate are accepted in corrected scope. The 16-variable challenge remains moving exterior even-depth mass, rather than a fixed-place or dyadic issue. Do not treat Carbon's arbitrary-binary-form or carrier-necessity assertions as universal obstructions.
+
+Full CI and inherited global arithmetic review are still outstanding. Preserve the two branch lineages and avoid marking either target achieved.
