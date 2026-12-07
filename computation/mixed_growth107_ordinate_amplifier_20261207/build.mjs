@@ -24,11 +24,15 @@ function build(old,mode){
    const p="growth_"+(a<0?"m"+(-a):"p"+a)+"_";
    rows.set(p+"trace",row(p+"trace",[[tDen*tDen,["growth_K","growth_K"]],[2*tNum*tDen,["growth_K","Yj2"]],[tNum*tNum-4*tDen*tDen,["Yj2","Yj2"]],[-a*tDen*tDen,[p+"U",p+"U"]],[-tDen*tDen,["Yj",p+"Q"]]]));
   }
- }else if(mode==="amplifier"){
+ }else if(mode==="amplifier"||mode==="translated-amplifier"){
   rows.set("sc.Z_jh2",row("sc.Dpow128",[[1,["Dpow128"]],[-1,["cs4","cs4"]]]));
   rows.set("Psidef.b",row("sc.Dpow256",[[1,["Dpow256"]],[-1,["Dpow128","Dpow128"]]]));
   rows.set("sc.Z_ab",row("sc.Z_ab",[[1,["gc2","Z_ab"],2],[-1,["gj2","Dpow256"]]]));
   rows.set("sc.tag_odd",row("sc.tag_odd",[[1,["tag_odd"]],[-1,["cs","Dpow256"]]]));
+  if(mode==="translated-amplifier"){
+   rows.set("growth.K",row("growth.K",[[1,["gc","growth_K"]],[-1,["gj2","gj2"]],[-2,[]]]));
+   rows.set("growth_m2_trace",row("growth_m2_trace",[[-1024,["gj2","gj2"]],[-6144,["gj","gj2"]],[-4608,["gj2"]],[96,["gj2","growth_K"]],[-9216,["gj","gj"]],[-13824,["gj"]],[288,["gj","growth_K"]],[-5184,[]],[216,["growth_K"]],[18,["growth_K","growth_K"]],[36,["growth_m2_U","growth_m2_U"]],[-18,["gj","growth_m2_Q"]],[-27,["growth_m2_Q"]]]));
+  }
  }else throw Error(mode);
  for(const r of old.residuals)if(!rows.has(r.name)&&r.terms.some(t=>t.monomial.some(i=>old.coordinates[i-1] in rename)))throw Error("unhandled renamed register: "+r.name);
  const residuals=old.residuals.map(r=>rows.get(r.name)||r);
@@ -53,7 +57,7 @@ const raw=fs.readFileSync(path.join(here,'parent-system.json'));
 const gitBlob=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
 if(gitBlob!=="f68a23e6fda06ebb76c59a035e81e2bb350e42b0")throw Error('wrong parent blob');
 const old=JSON.parse(raw.toString('utf8'));
-for(const mode of ['ordinate','amplifier']){
+for(const mode of ['ordinate','amplifier','translated-amplifier']){
  const t=build(old,mode),c=receipt(t,mode);
  for(const [name,value] of [[mode+'-system.json',t],[mode+'-census.json',c]]){
   const content=JSON.stringify(value,null,2)+'\n',p=path.join(here,name);
