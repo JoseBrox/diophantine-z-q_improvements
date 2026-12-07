@@ -21,6 +21,60 @@ jobs:
         run: python -B papers/elliptic_divisibility/mixed_carrier_all_depth_20261204/check.py
       - name: Verify localized gcd charge, shared-pole factor and fixed-multiplier fixtures
         run: python -B papers/elliptic_divisibility/localized_gcd_20261204/check.py
+      - name: Verify shared-reference denominator gains and integer preparations
+        run: python -B papers/elliptic_divisibility/shared_scalar_reference_20261206/check.py
+      - name: Verify fourteen-coordinate scalar odd-mass extraction constants
+        run: python -B papers/elliptic_divisibility/scalar_odd_mass_20261207/check.py
+      - name: Verify the quadratic-twist five-contact height constants
+        run: python -B papers/contact_heights/quadratic_twist_multiplicity_20261206/check.py
+      - name: Reconstruct and independently verify fifth-power scalar quartics
+        run: |
+          python -B computation/fifth_power_scalar_20261206/build.py
+          python -B computation/fifth_power_scalar_20261206/check.py
+      - name: Verify the norm-31 generator, Selmer group and Gaussian prime profile
+        run: |
+          python -B papers/elliptic_divisibility/norm31_carrier_20261206/check.py
+          python -B papers/elliptic_divisibility/norm31_carrier_20261206/check_profile.py
+      - name: Verify elementary and shared contact conics
+        run: |
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/check.py
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/common_check.py
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/check_implementation.py
+          python -B papers/contact_heights/ordinary_contact_conic_20261206/check_first_order.py
+      - name: Reconstruct the affine and translated first-order quartics
+        working-directory: computation/norm31_first_order_20261206
+        run: |
+          python -B check_contacts.py
+          python -B check_gates.py
+          python -B check_translated.py
+          python -B check_polynomial.py
+      - name: Verify the split-contact height specialization
+        run: python -B papers/contact_heights/split_contact_specialization_20261206/check.py
+      - name: Reconstruct and independently verify seventh-power scalar quartics
+        run: |
+          python -B computation/seventh_power_scalar_20261206/build.py
+          python -B computation/seventh_power_scalar_20261206/check.py
+          python -B negative_results/seventh_power_reductions_20261206/affine_pivots.py
+      - name: Verify shared ordinary pole, Pell labels and reduced-index certificates
+        run: |
+          python -B computation/joint_contact_pole_20261206/build.py
+          python -B computation/joint_contact_pole_20261206/check.py
+          python -B computation/three_label_abscissa_20261206/build.py
+          python -B computation/three_label_abscissa_20261206/check.py
+          python -B computation/one_conic_quartic_20261206/build.py
+          python -B computation/one_conic_quartic_20261206/check.py
+          python -B computation/one_conic_quartic129_20261206/build.py
+          python -B computation/one_conic_quartic129_20261206/check.py
+          python -B computation/one_conic_quartic129_20261206/check_local.py
+          python -B papers/pole_parameters/merged_native_20261206/check_input.py
+          python -B papers/elliptic_divisibility/reduced_index_certificates_20261206/check_moving_places.py
+          python -B papers/elliptic_divisibility/reduced_index_certificates_20261206/check_native_odd_mass.py
+          python -B computation/three_list_specified_20261206/build.py
+          python -B computation/three_list_specified_20261206/check.py
+          python -B computation/three_label_specified_20261206/build.py
+          python -B computation/three_label_specified_20261206/check.py
+          python -B papers/contact_heights/three_label_pell_20261206/check.py
+          python -B papers/elliptic_divisibility/reduced_index_certificates_20261206/check_norm.py
       - name: Verify complete BB-native 163/179 quartic tables and Laurent maps
         run: |
           python -B computation/bb_native_quartic_20261124/build.py --verify

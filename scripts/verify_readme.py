@@ -55,7 +55,7 @@ for rec in records["models_and_interpretations"]:
         assert profile(q) in interpretations and "**" + str(q["C_ring"]) + "**" in interpretations
 
 # Record inventory includes pinned research snapshots, not only merged packages.
-inventory = json.loads((root / "data/record_frontier_20261203.json").read_text())
+inventory = json.loads((root / "data/record_frontier_20261206.json").read_text())
 literal = section(expected[2], expected[3])
 actual_rows = [
     line for line in literal.splitlines()
@@ -83,6 +83,17 @@ assert by_id["abc_degree8_48"]["degree"] == {"kind": "exact", "value": 8}
 assert by_id["abc_quartic50"]["degree"] == {"kind": "exact", "value": 4}
 assert by_id["abc_unrestricted11"]["degree"]["value"] == 179969
 assert "before" in literal and "joint integer-membership tests" in literal
+
+general = json.loads((root / "computation/one_conic_quartic129_20261206/census.json").read_text())
+specified = json.loads((root / "computation/three_label_specified_20261206/census.json").read_text())
+compact = json.loads((root / "computation/three_list_specified_20261206/census.json").read_text())
+for kind, entry in (("general", general), ("specified", specified), ("specified", compact)):
+    record = by_id[f"{kind}_quartic{entry['total_variables']}"]
+    assert record["rows"] == entry["residuals"]
+    assert record["monomials"] == entry["monomials"]
+    assert record["expanded_bytes"] == entry["bytes"]
+    assert record["coefficient_height_bits"] == entry["coefficient_bits"]
+    assert record["exponent"] == (entry["fixture_exponent"] if kind == "general" else entry["exponent"])
 
 frontier = json.loads((root / inventory["undecidability_ledger"]).read_text())
 ud_section = section(expected[3], expected[4])
