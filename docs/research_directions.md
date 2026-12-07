@@ -638,3 +638,14 @@ The lead-agent review of [Carbon's Antigravity submission 6ad90e72](https://gith
 - The dyadic isometry and fixed-S quaternion estimate are accepted in corrected scope. The 16-variable challenge remains moving exterior even-depth mass, rather than a fixed-place or dyadic issue. Do not treat Carbon's arbitrary-binary-form or carrier-necessity assertions as universal obstructions.
 
 Full CI and inherited global arithmetic review are still outstanding. Preserve the two branch lineages and avoid marking either target achieved.
+
+
+## Balanced anchors, mixed growth and late proximity, 2026-12-07
+
+The [independent review](audits/carbon_and_bounds_review_20261207.md) records Carbon's 20/21-coordinate unrestricted transfer and the variable-bounds chat's subsequent checkpoints, with explicit attribution and corrections. The revised weighted determinant ledger uses strict ceilings 2^122 and 2^133 for the equivalent 20/21-coordinate clearing recipes. The two-anchor specified 21-coordinate arithmetic endpoint has been checked under its retained premises.
+
+- [Specified 138](../computation/three_label_specified138_linear_20261207/README.md): the submitted N=24 linear tower and scalar refinement have been audited; the balanced N=10 specialization has 116 quadratic residuals, 2252 quartic monomials, maximum coefficient 413 bits and 53652 ASCII bytes. Independent ordered/unordered exact coefficient expansions and 3873 input-profile plus 164909 local assertions passed. The retained global arithmetic inputs still require the complete repository review.
+- [Amplified mixed base](../computation/mixed_amplified_base_20261207/README.md): a short square chain increases scalar depth divisibility without changing the ordinary gate. The [107-coordinate mixed growth circuit](../computation/mixed_growth107_20261207/README.md) supplies a large absolute source index and three shared trace tests, all inside the original 23-register budget. It is conditional on the explicit mass inequality (G) with eta>1/18, not a defining-quartic record. Its integer-witness direction avoids the former opposite-depth conflict.
+- [Late multi-proximity certificate](../papers/elliptic_divisibility/high_precision_receiver_20261207/late_multi_proximity.md): the symmetric pure quaternion normalization improves local coefficient penalties and handles poles and zeros of a finite list of input rational functions at actual moving ramification places. It has ordered integer completeness within 16 coordinates and passed 219839 finite exact assertions. The missing global coverage of moving even depths is not proved.
+
+Keep the 107/16 master targets open. This branch is a research-lineage integration, not an update to main or a promotion of a mass-conditioned system. Full CI/document rebuild and inherited arithmetic audits remain outstanding.
