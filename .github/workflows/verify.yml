@@ -23,6 +23,8 @@ jobs:
         run: python -B papers/elliptic_divisibility/localized_gcd_20261204/check.py
       - name: Verify shared-reference denominator gains and integer preparations
         run: python -B papers/elliptic_divisibility/shared_scalar_reference_20261206/check.py
+      - name: Verify fourteen-coordinate scalar odd-mass extraction constants
+        run: python -B papers/elliptic_divisibility/scalar_odd_mass_20261207/check.py
       - name: Verify the quadratic-twist five-contact height constants
         run: python -B papers/contact_heights/quadratic_twist_multiplicity_20261206/check.py
       - name: Reconstruct and independently verify fifth-power scalar quartics
