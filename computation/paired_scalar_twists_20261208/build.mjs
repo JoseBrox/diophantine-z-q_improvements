@@ -5,13 +5,13 @@ if(crypto.createHash('sha1').update('blob '+src.length+'\0').update(src).digest(
 function build(parent, amp, semi, kap=1055n){
  const assert=(v,m)=>{if(!v)throw Error(m)};
  assert(parent.variables===107&&parent.residuals.length===90,"parent shape");
- assert(Number.isInteger(amp)&&amp>=6&&amp<=(semi?10:21),"amplifier");
+ assert(Number.isInteger(amp)&&amp>=6&&amp<=(semi?11:21),"amplifier");
  assert(kap>0n&&kap%8n===7n,"kappa");
  const powers=Array.from({length:amp},(_,i)=>"Dpow"+(i+1));
  const old=parent.coordinates;
- const coords=old.flatMap(n=>n==="Dpow1"?powers:/^Dpow\d+$/.test(n)||["inputF6","inputTwist","semi_C"].includes(n)||(!semi&&n.startsWith("semi_"))?[]:[n]);
+ const coords=old.flatMap(n=>n==="Dpow1"?powers:/^Dpow\d+$/.test(n)||["inputF6","inputTwist","semi_C","semi_R"].includes(n)||(!semi&&n.startsWith("semi_"))?[]:[n]);
  const idx=new Map(coords.map((n,i)=>[n,i+1]));
- const rows=parent.residuals.filter(q=>!/^sc\.Dpow\d+$/.test(q.name)&&!["inputTwist","inputFproduct","semi.C","semi.R"].includes(q.name)&&(semi||!q.name.startsWith("semi."))).map(q=>({
+ const rows=parent.residuals.filter(q=>!/^sc\.Dpow\d+$/.test(q.name)&&!["inputTwist","inputFproduct","semi.C","semi.R","semi.K","semi.P","semi.Z","semi.UV"].includes(q.name)&&(semi||!q.name.startsWith("semi."))).map(q=>({
   name:q.name==="inputF6"?"F":q.name,
   terms:q.terms.map(t=>({...t,monomial:t.monomial.map(i=>{
    let n=old[i-1]; if(n==="inputF6") {assert(q.name==="inputF6","input F6 consumer");n="F";}
@@ -23,14 +23,19 @@ function build(parent, amp, semi, kap=1055n){
  row("sc.Dpow1",[[1,[powers[0]]],[-1,["F","F"]],[-2,["F","J"]],[-1,["J","J"]]]);
  for(let i=1;i<amp;i++)row("sc."+powers[i],[[1,[powers[i]]],[-1,[powers[i-1],powers[i-1]]]]);
  if(semi){
-   // Substitute the fixed kappa into the two pole and K relations.
-   const oldkap=1055n;
-   // The retained semi.K, P, Z, UV rows depend only on R, not directly on old kappa.
-   assert(rows.filter(q=>q.name.startsWith("semi.")).length===7,"semi residuals");
-   row("semi.R",[[1,["semi_R"]],[-4n*kap],[-8n*kap,["x37","x37"]],[-24n*kap,["x37"]]]);
+   // Y2=(A+B*x37)^2 is retained, hence R is affine in Y2 and x37.
+   const A=2401n,B=2268945n*2n**20n,D=B*B;
+   const r0=4n*kap*(D-2n*A*A),r1=4n*kap*(6n*D-4n*A*B),r2=8n*kap;
+   const y2=rows.find(q=>q.name==="Y2");
+   const got=new Map(y2.terms.map(t=>[t.monomial.map(i=>coords[i-1]).join(","),BigInt(t.coefficient)]));
+   assert(got.size===4&&got.get("")===-A*A&&got.get("x37")===-2n*A*B&&got.get("x37,x37")===-D&&got.get("Y2")===1n,"Y2 identity");
+   assert(rows.filter(q=>q.name.startsWith("semi.")).length===3,"semi residuals");
+   for(const [name,v,w] of [["K","semi_K","semi_M"],["P","semi_P","semi_p"],["Z","semi_Z","semi_q"]])
+     row("semi."+name,[[r0,[v]],[r1,["x37",v]],[r2,["Y2",v]],[-D,[w,w]]]);
+   row("semi.UV",[[D,["semi_U","semi_V"]],[-D,["semi_T","semi_T"]],[r0],[r1,["x37"]],[r2,["Y2"]]]);
  }
- const width=(semi?97:86)+amp;
- assert(coords.length===width&&idx.size===width&&rows.length===(semi?80:72)+amp,"new shape");
+ const width=(semi?96:86)+amp;
+ assert(coords.length===width&&idx.size===width&&rows.length===(semi?79:72)+amp,"new shape");
  assert(rows.every(q=>q.terms.every(t=>t.monomial.length<=2)),"quadratic");
  return {variables:width,input:1,parameter:"C=193^N, sufficiently large positive even N; partial exactness"+(semi?"; semilocal kappa="+kap:""),coordinates:coords,residuals:rows};
 }
@@ -52,4 +57,4 @@ function expand(sys,N){
 const N=Number(process.argv[2]||20), kap=BigInt(process.argv[3]||1055);
 if(!Number.isSafeInteger(N)||N<2||N%2)throw Error('positive even N');
 const parent=JSON.parse(src);
-for(const [amp,semi] of [[6,true],[7,true],[8,true],[9,true],[10,true],[21,false]]){const sys=build(parent,amp,semi,kap);const key=(semi?'semi-':'sparse-')+sys.variables;console.log(JSON.stringify({key,amp,...expand(sys,N)}));if(process.argv.includes('--write'))fs.writeFileSync(new URL('system-'+key+'.json',import.meta.url),JSON.stringify(sys,null,2)+'\n');}
+for(const [amp,semi] of [[6,true],[7,true],[8,true],[9,true],[10,true],[11,true],[21,false]]){const sys=build(parent,amp,semi,kap);const key=(semi?'semi-':'sparse-')+sys.variables;console.log(JSON.stringify({key,amp,...expand(sys,N)}));if(process.argv.includes('--write'))fs.writeFileSync(new URL('system-'+key+'.json',import.meta.url),JSON.stringify(sys,null,2)+'\n');}
