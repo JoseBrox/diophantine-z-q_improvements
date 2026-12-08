@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-08",
-  "audited_main": "ebfaeabf97ce60ea8ff0d85e68ec6091c5955767",
+  "audited_main": "28425db11535350b6a3aedb6fc0d46f68f96b09c",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -235,21 +235,23 @@
       "effectivity": "ineffective"
     },
     {
-      "id": "alpoge_quartic48",
+      "id": "alpoge_quartic47",
       "comparison_class": "alpoge_quartic_ineffective",
-      "total_variables": 48,
+      "total_variables": 47,
       "degree": {
         "kind": "exact",
         "value": 4
       },
       "status": "reported_conditional_research_snapshot",
-      "premise": "Conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained 49-route inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/alpoge_trace48_20261208/README.md",
-      "row": "| [Trace-compressed quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/alpoge_trace48_20261208/README.md) | Conditional on Alpöge's (abc + fixed-degree Vojta) | **48** | **4, exact** |",
-      "source_commit": "c117791329f07140dc2502f62b3ed51244c0e660",
+      "premise": "Conditional on Alpöge's; ordinary abc, fixed-degree Vojta, weak Bombieri–Lang and retained 49-route arithmetic/prime-pattern inputs",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/docs/exceptional47_etale_polar_degrees_20261208.md",
+      "row": "| [Trace-compressed quartic: étale-polar completion](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/docs/exceptional47_etale_polar_degrees_20261208.md) | Conditional on Alpöge's (abc + fixed-degree Vojta + weak Bombieri–Lang) | **47** | **4, exact**; 37 quadrics; ineffective shift |",
+      "source_commit": "19658d605845a8061cf4fbfcfb6256665facf520",
       "effectivity": "ineffective",
-      "rows": 38,
-      "monomials": 1027
+      "rows": 37,
+      "monomials": 1044,
+      "finite_checks": "Exact expansions at B=1,9,65,257; 249248 bidegree profiles; exact margin 9659/125000; no defining B evaluated.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/alpoge_exceptional47_20261208/system-47.json"
     },
     {
       "id": "alpoge_degree6_41",
@@ -408,11 +410,9 @@
       "latest_criterion": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/papers/pole_parameters/two_square_one_parameter_20261208.md"
     },
     {
-      "id": "alpoge_quartic47_etale_exception",
-      "total_variables": 47,
-      "reason": "Complete integer witnesses and off-exceptional soundness. Ramified dominant components eliminated using weak Bombieri–Lang, Kawamata and Chevalley–Weil; finite etale abelian covers still require uniform cancellation control.",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/alpoge_exceptional47_20261208/README.md",
-      "refinement": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/docs/exceptional47_ramified_covers_20261208.md"
+      "id": "projective_pole_fixed_bridge_six",
+      "reason": "The seven-coordinate bridge chart is sound, but specializing its bridge to a fixed nonzero multiple of t0 fails universal prepared-input completeness at an even-depth negative prime with nonsquare -b. Actual detector-image realization is not decided.",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/docs/projective_pole_fixed_bridge_obstruction_20261208.md"
     }
   ],
   "verification_status": {
@@ -479,6 +479,12 @@
       "head": "2b6030a9d58e9f1e6ec63a0914a709f4e29245e3",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/independent_conditional_audit_20261208/README.md",
       "summary": "Independent radix-7 expansion of five systems at B=1,9,65,257; 60 exact evaluations, five rational margins, 21148 local profiles at 58 primes. Exact supplied Vojta/abc/plane-Mordell/Lang statements reopened. All complete record counts unchanged. New 47-variable partial and 10-variable criterion explicitly excluded; full geometry pipeline, giant coefficients, inherited arithmetic and full checkout CI not completed."
+    },
+    "alpoge_etale47": {
+      "research_head": "19658d605845a8061cf4fbfcfb6256665facf520",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/docs/exceptional47_etale_polar_degrees_20261208.md",
+      "checker": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/computation/alpoge_exceptional47_20261208/check_etale_polar.py",
+      "finite_checks": "Independent BigInt expansion: four B fixtures, 1044 terms each, degree four, support 47, primitive, 33-bit coefficient maximum. Python exact 249248 profiles and margin 9659/125000; bridge counterexample exact. Full checkout CI and inherited arithmetic audit remain outstanding; threshold ineffective."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
