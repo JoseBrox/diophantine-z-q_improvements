@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
-  "date": "2026-12-07",
-  "audited_main": "54f2e28c5b6b5df321c4f58bebb9576b570fa10b",
+  "date": "2026-12-08",
+  "audited_main": "1f88b105b4d82ad8315647f4cc5db56ff2c4798f",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -82,34 +82,38 @@
     },
     {
       "id": "abc_unrestricted11",
+      "comparison_class": "ordinary_abc_unrestricted_ineffective",
       "total_variables": 11,
       "degree": {
         "kind": "upper_bound",
-        "value": 179969
+        "value": 137729
       },
-      "status": "integrated",
-      "premise": "Ordinary rational abc and retained inputs",
-      "proof": "papers/conditional_few_variables/six_test_sum_20261125/paired_slope_reciprocal_degree.md",
-      "row": "| [Few-variable family under abc](papers/conditional_few_variables/six_test_sum_20261125/paired_slope_reciprocal_degree.md) | Ordinary rational abc | **11** | **≤ 179,969** | Reciprocal-slope point charts, six-by-six contacts, paired comparisons and guard outside the field norm; sufficient fixed shift $B\\equiv7\\pmod 8$, ineffective. | Not expanded; new coefficient bound unevaluated |",
-      "comparison_class": "ordinary_abc_unrestricted_ineffective"
+      "status": "research_snapshot",
+      "premise": "Ordinary rational abc and retained paired-slope inputs; signed linear slope height",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/papers/conditional_few_variables/six_test_sum_20261125/linear_slope_anchor_20261208.md",
+      "row": "| [Few-variable family under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/papers/conditional_few_variables/six_test_sum_20261125/linear_slope_anchor_20261208.md) | Ordinary rational abc | **11** | **≤ 137,729** | Signed linear slope anchor; six-by-six contacts, paired comparisons and reciprocal gate; sufficiently large positive $B\\equiv0\\pmod8$, ineffective; snapshot | Not expanded |",
+      "source_commit": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "effectivity": "ineffective",
+      "finite_checks": "Exact margin 1435058/2994003, degree ledger, 32 actual slope valuations and 160 dyadic-square fixtures passed."
     },
     {
-      "id": "abc_quartic50",
-      "total_variables": 50,
+      "id": "abc_quartic49",
+      "comparison_class": "ordinary_abc_quartic_ineffective",
+      "total_variables": 49,
       "degree": {
         "kind": "exact",
         "value": 4
       },
       "status": "research_snapshot",
-      "premise": "Ordinary rational abc and the 52-route inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4c0436948d502f0290e9f2ed1018366a61a9d905/computation/linear_reciprocal50_20261127/README.md",
-      "row": "| [Fewest quartic variables under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4c0436948d502f0290e9f2ed1018366a61a9d905/computation/linear_reciprocal50_20261127/README.md) | Ordinary rational abc; same 52-route inputs | **50** | **4, exact** | Snapshot; 40 quadrics, 1,022 monomials; sufficiently large $B\\equiv1\\pmod8$, ineffective | [16.134](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4c0436948d502f0290e9f2ed1018366a61a9d905/computation/linear_reciprocal50_20261127/expanded-B1.txt) ($B=1$ fixture) |",
-      "source_commit": "4c0436948d502f0290e9f2ed1018366a61a9d905",
-      "expanded_bytes": 16134,
-      "expanded_kind": "fixture_B1",
-      "monomials": 1022,
-      "rows": 40,
-      "comparison_class": "ordinary_abc_quartic_ineffective"
+      "premise": "Ordinary rational abc and same 50-route inputs; projective pole transfer",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/README.md",
+      "row": "| [Fewest quartic variables under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/README.md) | Ordinary rational abc; same 50-route inputs | **49** | **4, exact** | Snapshot; 39 quadrics, 1,030 monomials at tested $B$; sufficiently large $B\\equiv1\\pmod8$, ineffective | [Quadratic system](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/quadrics.json); not expanded |",
+      "source_commit": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "effectivity": "ineffective",
+      "monomials": 1030,
+      "rows": 39,
+      "expanded_kind": "coefficient_fixture_B1_B9_B65",
+      "finite_checks": "Two exact independent expansions agree parametrically and at B=1,9,65."
     },
     {
       "id": "abc_degree8_48",
@@ -182,6 +186,38 @@
       "proof": "papers/conditional_few_variables/six_test_sum_20261125/weak.md",
       "row": "| [Stronger weak-abc family](papers/conditional_few_variables/six_test_sum_20261125/weak.md) | Weak abc exponent $16/15$ | **11** | $\\deg F\\le2{,}282{,}369$; ineffective shift |",
       "comparison_class": "weak_abc_16_15_unrestricted_ineffective"
+    },
+    {
+      "id": "fixed_twist_height14",
+      "comparison_class": "fixed_sextic_twist_height_unrestricted_ineffective",
+      "total_variables": 14,
+      "degree": {
+        "kind": "unrestricted_unevaluated"
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "Fixed split-sextic quadratic-twist linear height property LT6, supplied effective Mordell implies it; retained shared-raw-scalar inputs",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/docs/statement_bundle_audit_20261208.md",
+      "row": "| [Fixed sextic twist-height definition](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/docs/statement_bundle_audit_20261208.md) | LT6 from effective Mordell; retained shared-scalar inputs | **14** | Unrestricted; ineffective finite-deletion bound; conditional snapshot |",
+      "source_commit": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "effectivity": "ineffective"
+    },
+    {
+      "id": "fixed_genus7_twist_height95",
+      "comparison_class": "fixed_genus7_twist_height_quartic_ineffective",
+      "total_variables": 95,
+      "degree": {
+        "kind": "exact",
+        "value": 4
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "Fixed genus-seven plane curve quadratic-field linear discriminant-height bound from effective Mordell; retained native quotient inputs; no added ordinary abc",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/mordell_twist95_20261208/README.md",
+      "row": "| [Fixed genus-seven twist-height quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/mordell_twist95_20261208/README.md) | Fixed-curve effective-Mordell consequence; retained native quotient inputs; ineffective anchor | **95** | **4, exact** |",
+      "source_commit": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "effectivity": "ineffective",
+      "rows": 79,
+      "monomials": 979,
+      "finite_checks": "Two independent exact expansions at N=2,20,40; no certified defining anchor."
     }
   ],
   "undecidability_ledger": "undecidability/frontier_20261202_mixed_poles.json",
@@ -300,6 +336,11 @@
     "twist_scalar_checkpoint": {
       "head": "d1060d35b43a0a907825aa48eabbcf5c3b18fa0e",
       "checks": "Independent coefficient expansions agreed; local check.py passed; dedicated replay pending; no full checkout CI claimed."
+    },
+    "statement_bundle_20261208": {
+      "head": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "summary": "49-variable quartic, 11-variable degree <=137729, fixed-curve conditional 14/95; dual exact coefficient expansion and 160 dyadic-square fixtures; all 41 supplied Lean files have sorry; no kernel or full repository verification",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/docs/statement_bundle_audit_20261208.md"
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
