@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-08",
-  "audited_main": "1f88b105b4d82ad8315647f4cc5db56ff2c4798f",
+  "audited_main": "05230fa293afd4574184a4904df90e7a289fb33b",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -116,22 +116,22 @@
       "finite_checks": "Two exact independent expansions agree parametrically and at B=1,9,65."
     },
     {
-      "id": "abc_degree8_48",
-      "total_variables": 48,
+      "id": "abc_degree6_47",
+      "total_variables": 47,
+      "comparison_class": "ordinary_abc_degree6_ineffective",
       "degree": {
         "kind": "exact",
-        "value": 8
+        "value": 6
       },
       "status": "research_snapshot",
-      "premise": "Ordinary rational abc and the 50-route inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md",
-      "row": "| [Degree-eight tradeoff under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/README.md#1-a-48-coordinate-degree-eight-ordinary-abc-definition) | Ordinary rational abc; same 50-route inputs | **48** | **8, exact** | Snapshot; 36 quadratic and two quartic residuals; ineffective sufficient $B$ | [21.592](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a90471a146aabf305f6e538fd239bbad6ecac264/computation/homogeneous_gate_20261127/expanded48-B1.txt) ($B=1$ fixture) |",
-      "source_commit": "a90471a146aabf305f6e538fd239bbad6ecac264",
-      "expanded_bytes": 21592,
-      "expanded_kind": "fixture_B1",
-      "monomials": 1133,
-      "rows": 38,
-      "comparison_class": "ordinary_abc_degree8_ineffective"
+      "premise": "Ordinary rational abc and retained 50/49-route inputs",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/abc_sextic47_20261208/README.md",
+      "row": "| [Degree-six tradeoff under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/abc_sextic47_20261208/README.md) | Ordinary rational abc; same 49-route inputs | **47** | **6, exact** | 34 quadratic and 3 cubic residuals; 1,128 fixture monomials; ineffective sufficient $B$ | [Coefficient system](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/abc_sextic47_20261208/system-47.json); not expanded |",
+      "source_commit": "c117791329f07140dc2502f62b3ed51244c0e660",
+      "effectivity": "ineffective",
+      "rows": 37,
+      "monomials": 1128,
+      "finite_checks": "Two independent exact expansions agree at B=1,9,65,257."
     }
   ],
   "additional_hypothesis_rows": [
@@ -218,6 +218,55 @@
       "rows": 79,
       "monomials": 979,
       "finite_checks": "Two independent exact expansions at N=2,20,40; no certified defining anchor."
+    },
+    {
+      "id": "alpoge_unrestricted11",
+      "comparison_class": "alpoge_unrestricted_ineffective",
+      "total_variables": 11,
+      "degree": {
+        "kind": "upper_bound",
+        "value": 96513
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "Conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained paired-slope inputs",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/papers/conditional_few_variables/six_test_sum_20261125/alpoge_denominator_anchor_20261208.md",
+      "row": "| [Few-variable family](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/papers/conditional_few_variables/six_test_sum_20261125/alpoge_denominator_anchor_20261208.md) | Conditional on Alpöge's (abc + fixed-degree Vojta) | **11** | $\\deg F\\le96{,}513$; ineffective shift; signed slope denominator bound |",
+      "source_commit": "c117791329f07140dc2502f62b3ed51244c0e660",
+      "effectivity": "ineffective"
+    },
+    {
+      "id": "alpoge_quartic48",
+      "comparison_class": "alpoge_quartic_ineffective",
+      "total_variables": 48,
+      "degree": {
+        "kind": "exact",
+        "value": 4
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "Conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained 49-route inputs",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/alpoge_trace48_20261208/README.md",
+      "row": "| [Trace-compressed quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/alpoge_trace48_20261208/README.md) | Conditional on Alpöge's (abc + fixed-degree Vojta) | **48** | **4, exact** |",
+      "source_commit": "c117791329f07140dc2502f62b3ed51244c0e660",
+      "effectivity": "ineffective",
+      "rows": 38,
+      "monomials": 1027
+    },
+    {
+      "id": "alpoge_degree6_46",
+      "comparison_class": "alpoge_degree6_ineffective",
+      "total_variables": 46,
+      "degree": {
+        "kind": "exact",
+        "value": 6
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "Conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained 47-route inputs",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/alpoge_trace48_20261208/README.md",
+      "row": "| [Trace-compressed sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/computation/alpoge_trace48_20261208/README.md) | Conditional on Alpöge's (abc + fixed-degree Vojta) | **46** | **6, exact** |",
+      "source_commit": "c117791329f07140dc2502f62b3ed51244c0e660",
+      "effectivity": "ineffective",
+      "rows": 36,
+      "monomials": 1125
     }
   ],
   "undecidability_ledger": "undecidability/frontier_20261202_mixed_poles.json",
@@ -303,6 +352,11 @@
       "total_variables": 16,
       "reason": "Finite input squareclass domains for tau can be made exact by Faltings finiteness and ineffective anchor enlargement; no uniform bound over all squareclasses.",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/d1060d35b43a0a907825aa48eabbcf5c3b18fa0e/papers/elliptic_divisibility/qualitative_mass_and_twist_finiteness_20261207/README.md"
+    },
+    {
+      "id": "alpoge_actual_pole9_10",
+      "reason": "The full statement bundle gives height and exceptional-locus control, not the actual rational-square incidence or a rational point on a prescribed one-parameter BB pole slice.",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/docs/alpoge_regime_20261208.md"
     }
   ],
   "verification_status": {
@@ -341,6 +395,11 @@
       "head": "1d39d9c48805e02d64073c06376a94c7af0ad939",
       "summary": "49-variable quartic, 11-variable degree <=137729, fixed-curve conditional 14/95; dual exact coefficient expansion and 160 dyadic-square fixtures; all 41 supplied Lean files have sorry; no kernel or full repository verification",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/docs/statement_bundle_audit_20261208.md"
+    },
+    "alpoge_20261208": {
+      "head": "c117791329f07140dc2502f62b3ed51244c0e660",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/docs/alpoge_regime_20261208.md",
+      "summary": "Ordinary abc 47 degree-six; conditional on Alpöge's 48 degree-four, 46 degree-six, 11 degree <=96513. 4+18 dual exact coefficient expansion fixtures; 154448 exact rational cancellation fixtures; no defining B certified. Fixed-degree Vojta and inherited arithmetic inputs retained; full checkout CI and independent arithmetic audit pending. Nine/ten realization unresolved."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"

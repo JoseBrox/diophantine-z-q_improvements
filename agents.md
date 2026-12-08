@@ -52,3 +52,7 @@ The owner explicitly requires the root README on the default branch (main) to be
 Report the final main commit and links to the relevant research commits in the brief on-screen summary. This is an active-session obligation, not a promise of autonomous background research or monitoring.
 
 The protocol is durable repository coordination, not a background monitoring service. Review Carbon's actual submitted commits/PRs during active sessions; do not claim that unseen work was reviewed.
+
+## Conditional on Alpöge's (owner decision, 2026-12-08)
+
+Maintain a distinct literal-definition hypothesis regime called **conditional on Alpöge's**, assuming the conjunction of the 41 intended mathematical statements in the supplied archive (SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`). It includes ordinary rational abc, whose weaker-premise records remain separate. Use the same variable/degree/effectivity optimization protocol. Do not mark the supplied statements as proved or Lean-certified merely because the owner chooses to assume them. Check each theorem's actual mathematical hypotheses, exceptional loci, normalizations, and completeness. See the [scope and review](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/docs/alpoge_regime_20261208.md). The current conditional research priority is a 48-to-below-48 quartic and an 11-to-10-or-9 unrestricted reduction; distinguish rational point existence from height and counting estimates. Preserve the unconditional master targets.
