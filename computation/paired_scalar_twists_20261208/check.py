@@ -139,3 +139,14 @@ for p,v,w in product((2,3,5,7,11),[None,-5,-3,-1,1,3,5],[None,-5,-3,-1,1,3,5]):
 
 print(dict(pair_maps=maps, support_profiles=supports, pole_profiles=profiles,
            dyadic_profiles=dyadic, exact_lifts=lifts, projective_boundaries=boundaries))
+
+# Independent check of elimination of the R register using the old Y2 row.
+affine = 0
+for n,den,kap in product(range(-30,31),range(1,31),(7,1055)):
+    x=Q(n,den)
+    X=x*x
+    Y2=(A+B*X)**2
+    D=B*B
+    assert D*R(x,kap)==4*kap*((D-2*A*A)+(6*D-4*A*B)*X+2*Y2)
+    affine += 1
+print(dict(affine_pole_elimination=affine))
