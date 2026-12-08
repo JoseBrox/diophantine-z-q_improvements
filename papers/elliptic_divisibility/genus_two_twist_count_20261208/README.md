@@ -1,0 +1,64 @@
+# Genus-two twist counts with the existing scalar and translated-window receivers
+
+2026-12-08. Research checkpoint, **partial exactness only**. The parent quartic is the [paired scalar twists package](https://github.com/JoseBrox/diophantine-z-q_improvements/tree/c6b98a4c8a5a6fff3c381c2537ec84f075a07fb0/computation/paired_scalar_twists_20261208), and the unrestricted parent is the [translated contact window](https://github.com/JoseBrox/diophantine-z-q_improvements/tree/cc4de7d8d7b6acf5d73e9ef3154256e3cd71ce07/papers/elliptic_divisibility/contact_window16_20261207). The new estimates use the proved uniform Mordell theorem (Dimitrov--Gao--Habegger), not abc, OM, WM, or a conjectural uniform bound independent of rank. All original arithmetic qualifications remain. Neither polynomial nor either projection map is modified. The coefficient specifications, variable counts, denominator guards, and integer preparations are exactly those of the pinned parents; no genus-two ordinate or squareclass is a quantified coordinate.
+
+## 1. Uniform counting lemma
+
+Let f be a fixed squarefree rational sextic. In the applications below the rank of the Jacobian of the smooth projective model C_d of d y^2=f(x) is bounded by c0+c1 omega(|d|), for nonzero signed squarefree d. The constants depend only on f. Here omega counts distinct prime factors. Dimitrov, Gao and Habegger, *Uniformity in Mordell--Lang for curves*, Ann. Math. 194 (2021), 237--298, https://doi.org/10.4007/annals.2021.194.1.4, gives a bound c(g,[K:Q])^(1+rank) for rational points on a smooth projective geometrically irreducible curve of genus g>=2 over a number field K. The exact exponential dependence is also stated in Kühne, *Equidistribution in Families of Abelian Varieties and Uniformity*, Theorem 4 and its following equation (7), https://arxiv.org/abs/2101.10272. These are unconditional theorems; no effectivity is needed or asserted. Apply them over Q, using a rational point as Abel--Jacobi base if one exists (otherwise there is nothing to count). The count for a fixed d is at most C T^omega(|d|) for constants C,T independent of d.
+
+Consequently the number of rational x with 0<|sf(f(x))|<=D, with NO height cutoff on x, is O(D (1+log D)^s) for some fixed integer s. Here sf is the signed squarefree representative of a nonzero rational squareclass. To see the summation bound, take an integer l>=max(2,T). For squarefree n, l^omega(n)=tau_l(n), the number of ordered l-tuples of positive integers with product n. Summing over n<=D is at most D(1+log D)^(l-1), by first fixing the first l-1 entries and bounding the number of final entries by D divided by their product. Count both signs. The map from each rational x to a point on C_d is immediate from f(x)/d being a rational square; distinct x give distinct points. This proves the claimed height-free squareclass count, with s=l-1. It is not a height bound for those finitely many x.
+
+## 2. Quartic: use all three scalar factors
+
+Use A=2401, B=2268945*2^20, r1=A+B X^2, r2=A-1+B X^2, r3=32A+343+32B X^2, F=2731722 r1 r2 r3, gamma=1+F(1+2X(X-1))/159859578816, k=2^(a-1), and the parent amplifier length a. Write d=sf(r1 r2 r3)>0. Outside the fixed exceptions the three factors have disjoint positive supports and at any pole of X have even valuations; the differences of their scaled factors are the nonzero constants 1,343,375. At a positive odd depth mu of a single factor, the parent's scalar tag gives v_p(j)-v_p(h)>=N v_p(193)+k mu+1. In particular v_p(j)>=k+1 (h is a nonzero integer). Thus the exterior part of d to the (k+1)-st power divides |j|. Fixed exceptions cost only their fixed product in d. On false inputs the parent obtains log Bmax<=(56/5)h(X)+O(1) from the nonzero integral-label discrepancy, with constants uniform in the allowed sufficiently large anchor N. Therefore
+
+    d <= C H^(56/(5(k+1))), H=max(|num X|,den X).
+
+This uses the extra +1 in the established scalar tag; the earlier pair count only used k. It does not assert that every positive depth is odd. The curve C_d is the genus-two even sextic d y^2=product_i(A_i+B_i X^2). Each A_i,B_i is positive and all A_i/B_i are distinct (the pairwise cross differences are nonzero). Hence the six roots are distinct in characteristic zero and the smooth double cover has genus 2 by Riemann--Hurwitz.
+
+The rank hypothesis of section 1 follows by splitting its Jacobian into two elliptic quotients. Put L=product_i B_i, M=product_i A_i. The two maps are given on the indicated affine open sets by
+
+    u=X^2, v=y;                 d v^2=product_i(A_i+B_i u);
+    t=1/X^2, w=y/X^3;           d w^2=product_i(B_i+A_i t).
+
+The curves on the right are smooth cubics, and their projective models have rational points at infinity. The maps extend to morphisms on the smooth proper curves, including X=0 and the infinities. Pullbacks of du/v and dt/w are 2X dX/y and -2 dX/y; these span the two-dimensional space of holomorphic differentials of C_d. Hence the homomorphism from Jac(C_d) to the product of the two elliptic curves induced by pushforward has an isomorphism on cotangent spaces and is an isogeny over Q. In the first quotient use U=d L u,V=d^2 L v, giving V^2=product_i(U+d L A_i/B_i); in the second use U=d M t,V=d^2 M w giving V^2=product_i(U+d M B_i/A_i). All indicated roots are integers and distinct. Each is a quadratic twist of a fixed elliptic curve with rational two-torsion. Shifting by one root reduces to the usual rational 2-isogeny descent; the two descent images lie in squareclasses supported on the sign, the primes of d and a fixed set determined by the nonzero second coefficient and discriminant of the shifted cubic (and 2). Indeed at odd primes outside these sets, the coordinate valuation is even, directly from the equation. The rank is at most the sum of the two descent-image dimensions, hence <=2 omega(d)+O(1) for each quotient (Silverman, *Arithmetic of Elliptic Curves*, X.4.9). Isogeny preserves rank; their sum is <=4 omega(d)+O(1). This proves the required rank premise without a conjecture on twists or Sha.
+
+Apply section 1 to obtain, for each fixed epsilon>0, the improved false-input count
+
+    O(H^(56/(5(k+1))+epsilon)).
+
+In fact the epsilon can be replaced by a fixed power of 1+log H in the multiplicative constant. This replaces the earlier exponent 224/(15k). At 107 variables the semilocal and joint-growth circuits with a=11 have exponent 56/5125 (previously 7/480); the pure sparse circuit with a=21 has exponent 56/5242885 (previously 7/491520). The 102-variable semilocal circuit a=6 has exponent 56/165 (previously 7/15). The joint-growth conditional threshold theta>1/1025 is unchanged; this count is independent of it. No quartic coefficient changes or additional rows are needed.
+
+## 3. Unrestricted: cyclic sextic windows at fixed native exponent
+
+In the pinned contact-window receiver fix even m>=466, a prescribed finite set S, and native exponent D0>=1 (called D in its README; t=4D0+15). Retain exactly its eight normalization menus and the parent anchor L0. On any noninteger zero the parent extracts
+
+    2D0 sum_{i=0}^{m-1} log O_E(a-i b) <= log Bmax
+       <= (21/8)h(tau)+O(1),
+
+where x=a/b in lowest terms, tau=1+product_{i=0}^{465}(x-i)^2, h(tau)<=932 log H+O(1), and E is its fixed exclusion set. The other positive odd-mass terms can simply be dropped. No translated numerator vanishes on a noninteger. Consider the m cyclic windows of six consecutive positions in Z/mZ. Each position occurs six times; one window W has sum of its six log odd masses at most 6/m times the full sum. Let f_W(x)=product_{i in W}(x-i), a fixed squarefree monic sextic. Its signed squarefree representative d is the squareclass of the integer product of its six translated numerators: the denominator b^6 is a square. Thus
+
+    |d| <= C_E exp(sum_{i in W} log O_E(a-i b))
+         <= C H^(14679/(2 m D0)).
+
+The factor C_E may be the sixth power of the product of fixed exception primes. The sign of d is allowed to be negative. No window choice is imposed as a Diophantine equation: it is only a union of m external counting domains.
+
+For each window and each d, the smooth projective C_{W,d}: d y^2=f_W(x) has genus 2 and six rational Weierstrass points. Its Jacobian J has all 16 points of J[2] rational: the even subsets of the six Weierstrass points, modulo complement, give the usual two-torsion description. Outside primes dividing 2d times the product of the nonzero pairwise root differences, the hyperelliptic double cover (also its infinity chart) has smooth reduction, hence J has good reduction. We give the rank bound directly. The Kummer injection J(Q)/2J(Q) -> H^1(Q,J[2])=(Q*/Q*^2)^4 is unramified outside these primes: over the integer ring at an odd good prime multiplication by 2 on the abelian scheme is finite etale, and the division torsor of a rational point extends over this ring by properness. For Q a quadratic character unramified at an odd prime has even valuation there. Thus all four squareclasses are supported on the sign and the indicated primes, and the dimension is <=4(1+|S_W|+omega(|d|)) where S_W is the fixed set of primes of 2 times the root differences. This bounds rank by Mordell--Weil. This argument includes d=+/-1 and any coincidences with the fixed set. Section 1 applies with constants depending on W; there are only m windows.
+
+It follows that the unchanged 16-variable polynomial, for sufficiently large fixed permitted anchor, admits every integer, is integral at S on all its zeros, and has
+
+    O_{S,m,D0,epsilon}(H^(14679/(2 m D0)+epsilon))
+
+accepted nonintegers. A fixed power of log H again suffices in place of H^epsilon. In particular for any delta>0 this sparsity can now be achieved by increasing only the fixed translation window m, while keeping the native exponent D0 fixed. The old independent charge-based exclusion domains remain valid whenever their original D0 and anchor requirements are met. This tradeoff does not improve the arbitrary-degree variable count but decouples the sparsity exponent from the native power.
+
+## 4. New simultaneous restricted exactness via finite twist sets
+
+For any prescribed finite set of signed nonzero squarefree integers T, the quartic may be chosen exact on all inputs with sf(r1 r2 r3) in T, and the 16-variable receiver exact on all inputs with sf(f_W(x)) in T for ANY of its m fixed cyclic windows. This applies at arbitrary denominators and heights, in addition to the parents' existing restricted domains. Indeed by the Mordell theorem (or section 1), each of the finitely many smooth genus-two curves for these d has finitely many rational points, hence the indicated union of input sets is finite. For nonintegers among them the parent's upper bound on Bmax is uniform in the anchor, while |j| is divisible by 193^(N+k+1) in the quartic, and the 16-variable relative index is divisible by 67^(2L0+1). Increase the permitted fixed anchor to exceed all their finite upper bounds. Every integer retains its original ordered lift. There is no new coefficient guard, no new variable, and no assertion that a particular numerical anchor suffices. This argument requires the uniform-in-anchor estimates of the respective parent, not just an O-constant valid for a single anchor. Finiteness of rational points is not an effective enumeration of them. In particular the bounded-squareclass domains do not cover all inputs for any fixed T.
+
+## 5. Verification and limitations
+
+Both projections are unchanged: the new genus-two curves are used only for external counting/finite-domain elimination; integer completeness is exactly the pinned parents' construction for the chosen anchor, and the new conclusions about every rational zero follow from their audited scalar and native valuations and height estimates. No assumption of existence of rational points on a varying genus-two twist is used to prepare integer witnesses. The rank checks above do not use BSD. The uniform Mordell theorem is a new cited *proved* analytic input for the counting improvement, not independently reproved here. The prior elementary pair count remains available without it.
+
+The independent standard-library checker verifies exact rational quotient identities, disjoint/even scalar prime profiles, cyclic-window multiplicities and squareclass identities, and rational exponent arithmetic. It is not a proof of the uniform Mordell theorem or the inherited comparison/realization hypotheses. Local git cannot resolve github.com; full repository verifier, manifest update for publication, and PDF rebuilding/inspection have not been performed. This research branch is deliberately not a record-table or main-branch change.
+
+No uniform lower bound on weighted source odd mass, no effective sufficient global member, no general even-depth moving-prime exclusion and no global exactness are established. Both master targets remain open.
