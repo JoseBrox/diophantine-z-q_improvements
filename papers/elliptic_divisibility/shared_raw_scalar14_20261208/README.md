@@ -15,9 +15,20 @@ Keep x=a/b (b>0), G(x)=product_{i=0}^{465}(x-i), tau=1+G(x)^2=A/b^932, beta=1632
     rho0=(7/9)^2*102^2*67^3*7*q/(1+7*q)^2,
     P=2*3*7*17*67*113*233, K0=P^8.
 
+First clear the variable scalar denominator by a *square*, without introducing new finite-place defects. Write
+
+    d(beta)=(beta-2401)*(32*beta+343)+7*T*beta*(beta-1),
+    d0=d(2477)=1296672213985935496532,
+    h=least positive inverse of d0/4 modulo P^3,
+    R0=rho0*(h*d(beta)/4)^2
+      =lambda*beta*(beta-1)*(beta-2401)*(32*beta+343),
+    lambda=(7/9)^2*102^2*67^3*7*T*h^2/16.
+
+Here d0/4 is an integer coprime to P, and lambda is a positive integer by the factors of T. In particular R0 is a positive integer for every integer x, not merely a rational number with square denominator. At every p in P the quantity h*d(beta)/4 is a unit congruent to 1 modulo p^3 on integer inputs: v_p(1632*(466!)^2)-v_p(d0)>=4, and d has integer coefficients. The exact seven margins, in the displayed order of P, are 925,459,152,57,12,8,4. This preserves the original scalar squareclass and required local preparations. Multiplying rho0 directly by an integral multiplier would be invalid in general: a positive odd valuation of the multiplier could change a negative even valuation of rho0 into a negative odd valuation. The square denominator clearing above repairs that defect before any raw scalar is used.
+
 Fix an odd integer m>=5 and integer k>=3. For each of two sign branches sigma=+/-1 use ell_i=1+K0*(i+sigma*x), i=1,...,m. Define
 
-    R=rho0*tau*product_i ell_i,
+    R=R0*tau*product_i ell_i,
     M=g_j^2/g_c,
     rho=R*(1-M^2/R^(2*k+1))^2,
     alpha_0=1, alpha_1=1+R*psi(V)^2, psi(V)=V/(1+7*V^2).
@@ -57,11 +68,11 @@ The last follows from r<=Bmax, |N0|<=2*Bmax*exp(h(tau)) by absorption. All const
 
 ## 3. Fixed exceptions, exact parity and sparse count
 
-Besides the parent's fixed exclusions and primes of P, T, 1632, 32, include primes of all the nonzero rational constants q_inf=T/32, 1+7*q_inf, q(845), 1+7*q(845), where q(beta) is the displayed rational function of beta. Include the primes of the nonzero pairwise root differences for each sign, and of the values of tau and rho0 at each fixed root of ell_i. These evaluations are nonzero: beta>=2477 and q>1 on the rational real axis, while tau>=1. All primes of numerators and denominators of these nonzero constants may be included without effective factoring in the mathematical specification. The resulting E is finite and independent of all witnesses and inputs.
+Besides the parent's fixed exclusions and primes of P, T, 1632, 32 and lambda, include the prime factors of the nonzero four beta factors at beta=845. Include the primes of the nonzero pairwise root differences for each sign, and of the values of tau and R0 at each fixed root of ell_i. These evaluations are nonzero: beta>=2477 on the rational real axis, while tau>=1. All primes of numerators and denominators of these nonzero constants may be included without effective factoring in the mathematical specification. The resulting E is finite and independent of all witnesses and inputs.
 
-At p outside E dividing b, with e=v_p(b)>0, v_p(tau)=-932e and q has the unit leading residue T/32. The additional excluded constant 1+7*T/32 ensures v_p(rho0)=0. Thus v_p(R)=-(932+m)e, which is negative odd for odd e. Section 2 excludes these e completely. The earlier normalization q'/(1+7*q')^2 instead made such a negative valuation positive; it cannot give this exclusion by itself.
+At p outside E dividing b, with e=v_p(b)>0, v_p(tau)=-932e and v_p(beta)=-932e. Each of the four beta factors has that same valuation, so v_p(R0)=-3728e. Thus v_p(R)=-(4660+m)e, which is negative odd for odd e. Section 2 excludes these e completely. The earlier normalization q'/(1+7*q')^2 instead made such a negative valuation positive; it cannot give this exclusion by itself.
 
-At exterior p dividing the numerator A or a linear numerator D_i=sigma*K0*a+(1+K0*i)*b, all the other factors and rho0 are units, using the fixed exclusions and gcd(A,b)=1. In particular the supports of A,b,D_1,...,D_m are disjoint outside E, and v_p(R) is v_p(A) or v_p(D_i) there. Write O_E(d) for the product of p^v_p(d) over p outside E of positive odd depth in a nonzero integer d (absolute value for signed d). Section 2 gives the combined full-depth divisibility
+At exterior p dividing the numerator A or a linear numerator D_i=sigma*K0*a+(1+K0*i)*b, all the other factors and R0 are units, using the fixed exclusions and gcd(A,b)=1. In particular the supports of A,b,D_1,...,D_m are disjoint outside E, and v_p(R) is v_p(A) or v_p(D_i) there. Write O_E(d) for the product of p^v_p(d) over p outside E of positive odd depth in a nonzero integer d (absolute value for signed d). Section 2 gives the combined full-depth divisibility
 
     [O_E(A)*product_i O_E(D_i)]^k | r.
 
@@ -75,7 +86,7 @@ Here H=max(|a|,b), h(tau)<=932 log H+O(1); the factor -K0^3 changes the class on
 
 ## 4. Ordered integer realization
 
-For any integer x, choose sigma*x>=0. The multiplier tau*product ell_i is a positive integer congruent to 1 at the fixed scalar places to the precision of the parent (at least p^2 and at least 2^3). This follows from G(x) divisible by 466! and K0=P^8. Thus R>0, v_p(R)=v_p(rho0) at those places, and R preserves the dyadic class/depth, 3-depth 2, 7-depth 3, 67-depth 3, and both marker residues. Every negative R-depth is even, since rho0 has this property and the multiplier is integral. The squareclass J of R/7 is the parent positive odd class congruent to 1 mod 8, prime to 7, containing 67.
+For any integer x, choose sigma*x>=0. The multiplier tau*product ell_i is a positive integer congruent to 1 at the fixed scalar places to the precision of the parent (at least p^2 and at least 2^3). This follows from G(x) divisible by 466! and K0=P^8. Thus R is a positive integer by the square-cleared integral polynomial R0, and v_p(R)=v_p(rho0) at the fixed scalar places. It preserves the dyadic class/depth, 3-depth 2, 7-depth 3, 67-depth 3, and both marker residues. In particular it has no negative valuations. The squareclass J of R/7 is the parent positive odd class congruent to 1 mod 8, prime to 7, containing 67.
 
 Fix the input and R, and fix the root label n=tau. Prepare all finite places of odd R-depth together with the old finite preparation set and the marker places. Choose W_j along a divisible index progression sufficiently deep at these places. With j fixed, choose c a sufficiently divisible multiple of j; W_c can be made so deep that M=g_j^2/g_c is arbitrarily small at the prescribed places, and the scalar ratio z(W_c)/z(W_j) arbitrarily small. Then rho/R is arbitrarily close to 1 there, so all specified local scalar conditions are preserved. For clarity the needed smallness can be chosen using the fixed R and a compact/open neighborhood of R in each local field. The power 2*k+1 is fixed.
 
@@ -97,6 +108,6 @@ Use the coefficient algorithm and unconditional semilocal theorem there; the cap
 
 ## 6. Verification and limits
 
-The independent checker checks the raw scalar fixed-place preparations, exact polar input examples, the full-depth valuation implication for arbitrary bounded integer profiles (including both signs), and exact rational normalizations. Executed counts: 126 fixed-place profiles, 114 polar-input degree profiles, 40,200 odd-depth valuation profiles, 1,080 exact rational normalization profiles. This checks arithmetic interfaces, not the inherited global group/prime-pattern/height/pole-realization proofs. Full repository verification was not available because direct git failed DNS. The square-denominator, moving even-depth obstruction is not eliminated. This is not a record-table promotion.
+The independent checker checks the repaired raw scalar fixed-place preparations and integer coefficient, exact polar input examples, the full-depth valuation implication for arbitrary bounded integer profiles (including both signs), and exact rational normalizations. See check.py for the executed counts. This checks arithmetic interfaces, not the inherited global group/prime-pattern/height/pole-realization proofs. Full repository verification was not available because direct git failed DNS. The square-denominator, moving even-depth obstruction is not eliminated. This is not a record-table promotion.
 
 Credit the variable-bounds chat for the previous 14-variable odd-mass receiver, its parity checkpoints and twist-height argument; Carbon for mixed carriers; lead continuation for the separated raw/physical scalar and the higher-power coupled normalization.
