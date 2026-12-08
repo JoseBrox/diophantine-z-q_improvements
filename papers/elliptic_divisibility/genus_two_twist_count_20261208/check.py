@@ -2,7 +2,7 @@
 """Independent exact checks of the new counting arguments (not a proof of UML)."""
 from fractions import Fraction as Q
 from itertools import combinations
-from math import gcd, prod
+from math import gcd, prod, isqrt
 
 A = 2401
 B = 2268945 * 2**20
@@ -77,17 +77,20 @@ for m in (466,468,600,1000):
         assert gcd(a,b)==1 and b>1
         ns=[a-h*b for h in range(m)]
         assert all(ns)
-        ds=[abs(sf(v)) for v in ns]
-        scores=[prod(ds[h] for h in g) for g in groups]
-        assert min(scores)**m <= prod(ds)**6
+        ds=[sf(v) for v in ns]
+        scores=[prod(abs(ds[h]) for h in g) for g in groups]
+        assert min(scores)**m <= prod(abs(d) for d in ds)**6
         # All six-root sextics have square denominator b^6; compare the
         # signed squareclass via individual numerator factorizations.
         for g in groups:
             n=prod(ns[h] for h in g)
-            d=sf(prod(sf(ns[h]) for h in g)) if all(abs(ns[h])<50 for h in g) else prod(sf(ns[h]) for h in g)
-            # In either case n/d is a nonnegative rational square.
-            q=Q(n,d)
-            from math import isqrt
+            d=1
+            for h in g:
+                d=d*ds[h]//gcd(abs(d),abs(ds[h]))**2
+            # Multiplication of signed squarefree representatives by gcd
+            # cancellation retains the squareclass and gives |d|<=score.
+            assert abs(d)<=prod(abs(ds[h]) for h in g)
+            q=Q(n,d*b**6)
             assert q>0 and isqrt(q.numerator)**2==q.numerator and isqrt(q.denominator)**2==q.denominator
             windows+=1
 for a in (6,7,8,9,10,11,21):
