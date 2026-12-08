@@ -42,7 +42,7 @@ Even the weaker R_c<=h(X)+log(1+|m|) suffices here. Substituting it and the new 
       - ((5/6)(3/2+delta)+1+delta)*gamma] H
       <= (1+delta)log(1+|m|)+O(1).
 
-The bracket is strictly positive (see check.py). This lower contact bound also proves that at least one consumed prime exists independently of the terminal square equation for large B. Thus there are no hidden t=0 or gate-denominator fibers: the unchanged parity argument of the 179969-degree parent applies. Section 1 gives m^2=O(1+H), hence H bounded on any erroneous tuple, independently of B, contradicting H>=log B for sufficiently large B. Therefore every rational solution has integer input.
+The bracket is strictly positive (see check_linear_anchor_20261208.py). This lower contact bound also proves that at least one consumed prime exists independently of the terminal square equation for large B. Thus there are no hidden t=0 or gate-denominator fibers: the unchanged parity argument of the 179969-degree parent applies. Section 1 gives m^2=O(1+H), hence H bounded on any erroneous tuple, independently of B, contradicting H>=log B for sufficiently large B. Therefore every rational solution has integer input.
 
 ## 3. Integer completeness, including dyadic normalization
 
@@ -66,4 +66,4 @@ Clear fixed rational denominators and normalize content. No numerical sufficient
 
 ## Scope of verification
 
-The exact arithmetic ledger and dyadic residue cases are reproduced by check.py. The main new mathematical proof is the linear slope height argument, with the original published family height theorem, and the uniform abc/contact calculation above. The inherited group, prime-pattern and BB hypotheses are not independently re-proved. No 10-variable construction is asserted. The repository-wide check is outstanding because the container's git network access failed.
+The exact arithmetic ledger and dyadic residue cases are reproduced by check_linear_anchor_20261208.py. Executed locally: exact margin 1435058/2994003, exact degree ledger, 32 actual slope valuations and 160 dyadic-square fixtures passed. The main new mathematical proof is the linear slope height argument, with the original published family height theorem, and the uniform abc/contact calculation above. The inherited group, prime-pattern and BB hypotheses are not independently re-proved. No 10-variable construction is asserted. The repository-wide check is outstanding because the container's git network access failed.
