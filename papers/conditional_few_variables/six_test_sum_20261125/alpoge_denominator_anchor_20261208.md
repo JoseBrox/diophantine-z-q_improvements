@@ -40,7 +40,7 @@ Consequently
     [3/4-25 delta/2-(5/4+delta)*5/16] H
       <= (1+delta)/2 log(1+|m|)+O(1).
 
-The bracket equals 3623/10656 >0 (see exact checker). Using m²=O(1+H) forces H bounded on all false-input fibers independently of B. This contradicts H>=log B for sufficiently large B. The exterior factor supplies zero.
+The bracket equals 7249/21312 >0 (see exact checker). Using m²=O(1+H) forces H bounded on all false-input fibers independently of B. This contradicts H>=log B for sufficiently large B. The exterior factor supplies zero.
 
 ## 3. Ordered realization
 
