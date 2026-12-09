@@ -66,7 +66,10 @@ assert actual_rows == [row["row"] for row in wanted], "Literal record table diff
 for row in wanted:
     assert f"| **{row['total_variables']}** |" in row["row"]
     if row["degree"]["kind"] == "exact":
-        assert f"| **{row['degree']['value']}, exact** |" in row["row"]
+        # The additional-hypothesis table includes the proof notes in its degree cell.
+        degree_cell = row["row"].split("|")[4].strip()
+        degree_label = f"**{row['degree']['value']}, exact**"
+        assert degree_cell == degree_label or degree_cell.startswith((degree_label + " ", degree_label + ";", degree_label + ".")), row["id"]
     assert row["status"] in {
         "integrated", "integrated_alternative", "integrated_conditional",
         "external_theorem_and_research_snapshot", "research_snapshot",
