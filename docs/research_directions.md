@@ -11,7 +11,7 @@ bundle-dependent results **conditional on Alpöge's**. The
 for current counts; the older research sections below are historical.
 
 1. **Reduce independent coordinates.** The current conditional counts
-   are 11 unrestricted, 46 quartic and 35 sextic (specified quartic 46). The new
+   are 11 unrestricted, 45 quartic and 35 sextic (specified quartic 46). The new
    [denominator-prime discard](../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
    lowers the unrestricted degree ceiling to 26,369 with the same eleven
    variables. A further count reduction needs a smaller carrier, a
@@ -36,6 +36,10 @@ for current counts; the older research sections below are historical.
    arbitrary finite preparation. Neither obstruction places its scalar
    on the canonical integer witnesses. Concentrate on that actual
    image instead of assuming local conditions supply rational points.
+   The [nonthin prepared-scalar theorem](../papers/conditional_few_variables/elliptic_anchor45_20261209/nonthin_pole_obstruction.md)
+   shows that even arbitrarily low-radical prepared sets are nonthin. Vojta
+   excludes log-general-type uniform standalone one-parameter pole menus;
+   actual detector-image completeness is still unresolved.
    The [new effective-Mordell obstruction](../papers/conditional_few_variables/ico_mordell_obstruction_20261209/README.md)
    excludes the particular seven- and eight-coordinate small-coefficient
    ico caps even with one reference selected separately for each integer.
@@ -100,9 +104,7 @@ for current counts; the older research sections below are historical.
    and ordered integer preparation. Its 46-coordinate eighth-power
    member now has a full conditional existence proof with the original
    p² comparison and margin 11/200; its 45-coordinate fourth-power
-   member remains open. The [effective 46 transfer](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/README.md) has made the parameter choice computable. The [carrier polar-surplus result](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/fourth_power_surplus.md) settles fourth-power soundness off the fixed contact curves, including source exceptional branches. The [direct product log lemma](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/direct_log_product.md) supplies a strict margin on the curve branches off a new higher-dimensional exceptional family. Eliminate those dominating exceptional families and evaluate the specified 46 coefficients if feasible,
-   seek a stronger margin or new detector for 45, and continue the
-   smaller-carrier and actual-image pole routes for the 9 and 19 targets.
+   member is now completed by the [two-anchor theorem](../papers/conditional_few_variables/two_elliptic_anchors45_20261209/README.md), which adds an independent quadratic shift as a fixed coefficient, not a variable. The [effective 46 transfer](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/README.md) has made the parameter choice computable. The [carrier polar-surplus result](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/fourth_power_surplus.md) settles fourth-power soundness off the fixed contact curves, including source exceptional branches. The [direct product log lemma](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/direct_log_product.md) supplies a strict margin on the curve branches off a new higher-dimensional exceptional family. The two-anchor completion removes those families via the independent grid, high prime-degree base change and no-section argument over etale abelian carriers. Make the 45 coefficient choice effective, investigate smaller quadratic charts, and continue the smaller-carrier and actual-image pole routes for the 9 and 19 targets.
    The [five-field-coordinate Kummer pair](../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_pair_obstruction.md)
    admits explicit guarded points on varying twists and excludes the
    original canonical odd-input pairs. It cannot replace the physical
@@ -113,7 +115,7 @@ for current counts; the older research sections below are historical.
    main's records after checked integration. Coordinate scoped ownership
    and exact SHAs in the permanent mailbox. Preserve Carbon's branch
    and credit its accepted inputs. The
-   [latest lead audit](audits/ramified_contact46_review_20261209.md) records
+   [latest lead audit](audits/two_elliptic_anchors45_review_20261209.md) records
    the completed work, inherited assumptions and verification limits.
 
 ## Earlier research notes
