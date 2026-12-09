@@ -15,6 +15,12 @@ jobs:
       - run: python -m pip install sympy==1.14.0 passagemath-pari==10.8.14
       - name: Verify README navigation and current record profiles
         run: python -B scripts/verify_readme.py
+      - name: Verify conditional dimension proofs and scoped obstructions
+        run: |
+          python -B papers/conditional_few_variables/reduction_under10_20261209/check_three_term_pair.py
+          python -B papers/conditional_few_variables/reduction_under10_20261209/check_norm_menu.py
+          python -B papers/conditional_few_variables/alpoge_new_routes_20261209/check.py
+          python -B computation/conditional_quartic_reduction_20261209/check.py
       - name: Verify clipped all-depth charge and global CRT fixtures
         run: python -B papers/elliptic_divisibility/clipped_all_depth_20261203/check.py
       - name: Verify mixed-carrier all-depth charge and norm CRT obstruction
