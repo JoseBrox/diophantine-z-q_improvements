@@ -1,0 +1,131 @@
+# Effective exceptional covers and a stronger threefold height margin for the 47-variable quartic
+
+## Result and scope
+
+Under the owner's full **conditional on Alpöge's** regime, and the same retained elliptic, simultaneous-prime and BB realization inputs as the [47-variable theorem](exceptional47_etale_polar_degrees_20261208.md), the pinned 47-coordinate sum of squares admits a terminating algorithm for a sufficient fixed positive integer B = 1 mod 8. This improves the *specified* quartic width 48 to 47; the ineffective 47 theorem is unchanged. No defining numerical B has been evaluated. The system is literally the [37 quadratic residuals](../computation/alpoge_exceptional47_20261208/system-47.json), including the input and every auxiliary register. No new equations or variables are inserted to test the exceptional loci.
+
+This is conditional effectivity in the intended mathematical interpretation of the supplied statements, not a proof of those statements or kernel verification. The supplied archive has SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796. In particular use the actual `VojtaConjecture.lean` explicit fixed-degree clause, `EffectiveMordell.lean` Plane and PlaneGenus, and `BombieriLangHypersurface.lean` FromEquations, specifically `Arithmetic.ProjectiveHeights.OneHypersurfaceOver`. The last is stronger than the qualitative weak Lang premise used in the original 47 argument. We also retain the explicit rational abc and prior effective contact constants. The following is an algorithmic existence proof using exact number-field and characteristic-zero algebraic geometry algorithms; its giant finite enumerations have not been implemented or executed.
+
+## 1. Effective intersections of the actual orbit with proper closed subsets over enlarged fields
+
+Use S = E_d x E_d', K = Q(sqrt(2)), d = 3-sqrt(2), d'=3+sqrt(2) and the notation of the [étale-polar proof](exceptional47_etale_polar_degrees_20261208.md). The actual orbit is P_m=[m]G+T, G=(R0,R0^sigma), with finitely many possible torsion translates T. After the fixed pointed isomorphisms to E0: y^2=x^3-x, G becomes (R,R'), with equal positive canonical heights kappa for O and with <R,alpha R'>=0 for every alpha in Z[i]. The latter follows from the sign-changing Galois automorphism in the previous proof; it remains a height identity even after enlarging the field. Thus for any nonzero (alpha,beta) in Z[i]^2,
+
+    hat h(alpha R+beta R')=(|alpha|^2+|beta|^2) kappa>0.
+
+Lemma. Given an explicit proper closed subset C of S over ANY fixed number field L containing its equations and the orbit, a bound for |m| at every P_m in C is computable under the supplied Plane/PlaneGenus. The same holds for any fixed translate of the orbit.
+
+Geometrically decompose C by characteristic-zero polynomial algorithms, enlarging the fixed field to contain the component equations and, when needed, the fixed translations and pointed isomorphisms. Zero-dimensional pieces have explicit algebraic points. Their coordinate heights bound the index by the effective duplication height comparison on E0 (or one may compare after subtracting T). For an irreducible curve compute its normalization and genus. Genus zero is impossible because its nonconstant projection to an elliptic curve would violate Riemann-Hurwitz.
+
+In genus at least two choose a birational affine plane model by a primitive element of a finite separable function-field extension of a rational function field. Geometric irreducibility and the normalization genus certify the HasLargeHeight condition by the supplied PlaneGenus. Compute delta bounding total degree and H_f bounding individual absolute logarithmic coefficient heights. Over the now fixed field of degree d_L and discriminant D_L, Plane bounds the two coordinate heights by
+
+    (15 delta d_L)^(2*10^9*d_L) (1+H_f+log |D_L|)
+       +(15 delta d_L)^(4*10^16*d_L).
+
+The exceptional finite boundary of the birational charts is handled by zero-dimensional elimination. The inverse rational maps give a computable bound on the height of the point in S, hence on |m|.
+
+In genus one, the normalized curve maps into E0^2 as a translate of an elliptic subvariety. A nonzero homomorphism
+
+    ell(P,Q)=[alpha]P+[beta]Q, (alpha,beta) in Z[i]^2,
+
+is constant on this curve (complete reducibility, or the two projection isogenies and their duals). Find such a pair by enumerating Gaussian integer pairs and testing whether the restriction has zero-dimensional image by elimination. This search terminates; it does not test a conjectural Mordell-Weil condition. Compute its constant image c. On the orbit, ell(P_m)-ell(T)=[m](alpha R+beta R'), so its canonical height equals m^2 (|alpha|^2+|beta|^2) kappa. A certified positive lower bound for kappa is found by successive doublings using the effective degree-four duplication height error; termination follows from non-torsion. The algebraic point c-ell(T) has a computable upper height bound. This bounds |m|. This argument also handles curves with only one nonconstant projection.
+
+This is the required extension of the earlier [effective exceptional-locus lemma](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/ff58c5a5a71c216596ad83016102ad4c1a3d43d0/docs/alpoge_effective_exception_loci_20261208.md) from K to splitting fields. Nonisogeny over K alone would NOT justify the genus-one step over L. A finite list of all candidate m follows from the computed bounds, without enumerating arbitrary rational points.
+
+## 2. Effective explicit Vojta calls on the fixed models
+
+The threefold X at infinity and the trace polar and simultaneous-pole blowups are as in the pinned proofs. Construct their projective models by blowups and effective resolution/principalization, preserving the already smooth specified charts; the actual domain with A and X finite is unchanged. The atlas, local divisor equations, bounded algebraic presentations, ample sections, section comparison and Weil-modulus recipe of sections 3-4 of the preceding effective exceptional-locus lemma works in dimension three as well as two, and over an arbitrary fixed number field. Use the actual explicit statement with epsilon rational below one, the specified fixed-degree bound r=1 over the field of definition of each orbit, and its finite exceptional set Data.exceptional(max(G(g), B_ex)). All lists of integer polynomials in the algebraically independent transcendence basis with degree and coefficient one-norm bounded by the stated e are finite and enumerable; the zero/pole loci and the other supports are computable. Each resulting exceptional set is proper under the supplied statement. Its proper image in the fixed ambient variety is computable by elimination.
+
+For clarity, the atlas/modulus construction does not use a search for the smallest global Vojta constant. Use finite algebraic trivializations of the relevant line bundles and their globally generated twists; on each affine chart express the two generating-section lists in terms of one another by module membership. The maximum absolute value ratios are bounded by explicit coefficient sums and monomial-degree bounds on the affine generators. Clear algebraic coefficient denominators and increase the integer modulus N to dominate these bounds for the prescribed factorial size cutoff. This yields the HasModulus conditions, uniformly at finite and infinite places. For arbitrary fixed base L the normalizing factor is [L:Q]. All fixed bad primes are obtained by clearing denominators and spreading the models and morphisms to finite-type integral models; finite additional exceptional-support contributions are computable. Choose the Vojta epsilon by dividing the desired height coefficient by the effective ample-height comparison constant, and use the explicit error formula (not the ineffective both-degrees assertion). The same procedure makes the 41-route reduced-polar depth and 42-route simultaneous-pole estimates effective.
+
+For a surface mapping birationally to S, any proper closed exceptional image is handled by section 1. For the threefold, keep its dominating surface components for the next sections. Nothing is assumed about the actual rational input X avoiding that exceptional set.
+
+## 3. Effective removal of the ramified dominating covers
+
+Decompose the explicit proper exceptional image Z in S x P^1. A component not dominating S, and the birational boundary in any dominating surface, has proper closed image in S. Apply section 1 to these images. For each dominating surface normalize S in its function field, giving a normal finite cover pi:Y -> S, birational to the surface. Restrict to the identified open; the omitted boundary is already covered. Test etaleness by standard finite-morphism algorithms. The ramified case is the one not dealt with by the effective curve-only arguments in the earlier notes.
+
+By Kawamata, Characterization of abelian varieties, Compositio Math. 43 (1981), 253-276, Theorems 4 and 13 (printed pages 254 and 257, respectively), a ramified finite normal cover has positive Kodaira dimension and admits, over a finite extension L, a finite etale cover q:Y'->Y dominating a positive-dimensional normal projective variety W of general type. See also Corvaja-Demeio-Javanpeykar-Lombardo-Zannier, Compositio Math. 158 (2022), 2109-2155, introduction, DOI 10.1112/S0010437X22007746. The original pages of Kawamata were independently rechecked in this session: https://www.numdam.org/article/CM_1981__43_2_253_0.pdf . The structure theorem is used only for existence of these finite algebraic data.
+
+These data can be found by a terminating dovetailed search. Enumerate finite number fields, projective equations and maps, testing finite etale surjectivity of q and surjectivity to W. Certify W of general type by resolving W and exhibiting a finite pluricanonical system with algebraically independent ratios. For each candidate smooth resolution these sections and algebraic independence are effectively checkable (or enumerate rational forms, testing regularity on its charts). Dovetail the search so an unsuitable candidate never blocks it. Existence over the algebraic closure follows from the structure theorem and characteristic-zero descent: the finitely presented maps, etaleness, surjectivity, and a finite certificate of general type can be defined over an algebraic number field. One need not compute an Iitaka fibration by an unbounded procedure. We may choose all W geometrically integral, and take a single common fixed L for the finitely many covers.
+
+Spread q out to a finite etale morphism of proper models outside a computable finite set Sigma of primes of L. For any actual L-rational point y of Y, its extension to the proper model gives a finite etale fiber outside Sigma. Choose a closed point of its generic fiber; its residue field F has [F:L] <= deg q, and is unramified outside Sigma. Consequently the absolute degree is at most d_*= [L:Q] deg q and absolute discriminant has a computable upper bound D_*. For example include in a finite rational-prime set all primes below Sigma and all ramified primes of L; the local different bound gives v_p(disc F)<= d_*(1+d_*) at these primes, so their product raised to that exponent suffices. This argument supplies effective bounded Chevalley-Weil data without a need to guess or enumerate a uniform splitting field.
+
+Now use **the supplied bounded hypersurface statement**, not merely non-density. In BombieriLangHypersurface.lean, FromEquations includes OneHypersurfaceOver with G(g)=ack 19 (g+6). Present W as the homogeneous prime ideal of a projective variety over L; choose a nonzero coordinate chart x_b, a primitive element theta of L and a transcendence basis among its coordinate ratios. Algebraic independence and all polynomial relations giving AlgOfSize for the other ratios and theta can be computed by elimination over Q. Increase the integer g to dominate the degrees, one-norms and projective dimension. The general-type hypothesis IsGeneralType follows from the pluricanonical certificate: regular pluriforms on a smooth proper resolution pull back regularly at divisorial valuations by the valuative criterion and smooth local differential forms. Thus the intended hypotheses of OneHypersurfaceOver apply to W.
+
+For degree d_* and discriminant D_* that statement asserts existence of a homogeneous integer polynomial Psi not in the prime ideal of W, vanishing on all its points in these number fields, with the explicit Bounded bound
+
+    2 ^ (G g + 3) ^ (g + 2)
+      + 2 ^ (20 * (d_* + 1)^2 * (G(g+d_*)*(Nat.log 2 D_*+2)+1)).
+
+Use the precise natural-number expression in the supplied Lean statement. There is NO need to decide which polynomial is the unknown Psi. Enumerate ALL homogeneous integer polynomials with the stated total-degree and one-norm bound, discard those lying in the ideal, and take the union of their zero sets on W. Because W is integral and the list is finite, this is a computable proper closed subset W_bad. The asserted Psi is one of its members, so W_bad contains every relevant bounded-degree and bounded-discriminant point. This finite-union argument avoids the non-effective step of finding a polynomial by checking a universal vanishing assertion. Alternatively the GeneralOver height statement and effective Northcott enumeration give another route, but the hypersurface argument suffices.
+
+The inverse image of W_bad in Y' is proper since the map to W is surjective. Its image under the two finite maps q and pi is a computable proper closed subset of S. Apply section 1 to bound every actual index there. This is the effective ramified-cover exclusion, also when the general-type factor is a curve. It is the only use here of the stronger supplied BombieriLangHypersurface statement.
+
+## 4. Effective etale-cover height comparison; only one pencil needs Vojta
+
+For the etale covers, keep the previous pullback reduction to rational functions f and g on S, with X=f([k]G), s=g([k]G)=f^4+f^2 r, r=r1+r2+6 and n=N^2 double poles in each direction. All translated isogeny pullbacks can be constructed effectively. One certificate-search formulation avoids computing the group law on Y: search over N and finite extensions and exhibit splitting sections of the finite etale pullback along [N]+P_m0, for every residue class m0 modulo N and every torsion translate. Check that their graphs exhaust the finite pullback. The etale isogeny property guarantees some N and these sections (dual isogeny, translations by its finite kernel); the certificates are finite algebraic equalities and ideal tests. There are finitely many f,g, computed as rational functions using the birational identification. Values on its omitted boundary have already been assigned to section 1.
+
+Recheck the polar inequality from scratch. At a pole of f of order a, g has pole order 4a unless it is a simple pole of f on one of the double-pole trace fibers and the leading coefficient cancels. In direction i let e_i count these leading cancellations, and b_i<=e_i those for which the pole order of g is at most 1 (including no pole). Let d_i,p_i be the fiber degrees of the polar divisors of f,g. A mild cancellation costs at most 2, a severe one at most 4. Hence p_i>=4d_i-2e_i-2b_i, 0<=b_i<=e_i<=min(d_i,n). For a severe fiber F in direction one, f=a_-1/u+a_0+a_1 u+..., r=u^-2+r2+6+O(u^2). The vanishing of the first three coefficients of f^2+r gives a_-1^2=-1, a_0=0, 2a_-1 a_1=-(r2+6). The constant a_-1 is nonzero. On the entire fiber, (uf-a_-1)/u^2 restricts to a_1; it is a section of O(D_f-F) on an open product containing F since u is regular and invertible away from F there. The divisorial criterion on the smooth surface handles oblique pole components and their intersections. Thus 2n=deg pole(a_1)<=D_f.F=d_2. The symmetric implication is b_2>0 => d_1>=2n. If both b vanish, p_i>=2d_i separately; if both positive, each d_i>=2n and p_i>=4d_i-4n>=2d_i; if only b_1>0, the loss p_1-2d_1>=-2n is offset by p_2-2d_2>=2n. Consequently
+
+    p_1+p_2 >= 2(d_1+d_2).
+
+No assumption of disjoint pole divisors or absence of whole-divisor cancellation is made. This confirms the decisive geometric step of the preceding 47 theorem.
+
+For any fixed Cartier divisor D on E0^2 with fiber degrees d_i, the polarized height is kappa(d_1+d_2)k^2 along [k]G, with a computable error bounded by C_D(|k|+1). Here are effective details. The rational Neron-Severi group is generated by the pullbacks of O under the two projections and the two maps (P,Q)->P+Q and (P,Q)->P+iQ; this is the usual Hermitian matrix description for the product principal polarization, with diagonal entries equal to the fiber degrees. Subtract a rational combination, clearing denominators, and express the algebraically trivial remaining class by the two pullbacks of degree-zero divisors [T_i]-[O]. All relations can be found by intersection calculations and Picard computations, or by a terminating simultaneous enumeration of the integer multiple, four integer coefficients, two algebraic points and a rational function witnessing equality of divisors. Termination follows from NS and Pic^0(E0^2)=Pic^0(E0)^2, and each proposed equality is an exact divisor test. Use effective Weil-height comparison for these finitely presented line-bundle relations (section comparison on finitely many charts). The four symmetric heights have effective errors from duplication and orthogonality. For the degree-zero divisors use h_O(P-T_i)-h_O(P); the canonical bilinear term grows at most linearly in |k|, with a computable coefficient by Cauchy-Schwarz and effective upper heights. Divide by the cleared multiple. All constants are computable over a single finite number field.
+
+If f is constant the required bound is immediate. Otherwise d=d_1+d_2>0. Resolve the pencil [1:g] by point blowups on S. Its base divisor correction F_g is effective exceptional, with F_g <= C K_resolution for an effectively computed C, because every exceptional coefficient of the canonical discrepancy is positive. Heights obey h(g)=h_Dg-h_Fg+O(1). The inverse lift outside the base points has effective ample height <=C_A(k^2+1), by fixed rational-map bounds and effective canonical heights. Choose the explicit Vojta epsilon so that h_Fg <= delta k^2+C' off the explicit proper exceptional image, with delta=kappa_lo*d/100 and 0<kappa_lo<=kappa a certified rational lower bound. On the exceptional image, section 1 bounds the finite indices. Evaluate the finitely many function values where defined (the remaining indeterminacy is assigned to the finite-index boundary argument). Enlarge constants over this list. Thus
+
+    h(g([k]G)) >= (2 kappa d-delta)k^2-C_g(|k|+1).
+
+There is no need to estimate the indeterminacy correction of f using Vojta: h(f)<=h_Df+O(1) follows directly from its effective exceptional base divisor and its height bounded below off the support. Hence
+
+    h(f([k]G)) <= kappa d k^2+C_f(|k|+1).
+
+With gamma=51/100, the quadratic coefficient of gamma h(g)-h(f) is at least (149/10000) kappa_lo*d>0. Complete the square to get a computable additive constant in h(X)<=gamma h(s)+O(1). Take maxima over the finite cover list. This replaces the earlier o(k^2) argument by one explicit pencil estimate per function pair, with no second Vojta call for the upper estimate.
+
+As an alternative effective trace-index argument, apply the same fixed-divisor height comparison to t=x_1+x_2 on S, with fiber degrees (2,2). The resolved trace pencil has effective exceptional correction <=delta k^2+O(1), from the explicit Vojta clause and section 1. For any fixed 0<delta<4 kappa this gives h(t)>=(4 kappa-delta)m^2-O(|m|+1) and an effective bound on m^2 in terms of h(t)+1; the upper bound follows from the polar-divisor height. This uses the same orbit and does not assume a new trace-distribution theorem. The older effective trace-index proof may instead be retained.
+
+## 5. Stronger off-exceptional height/contact budget
+
+This additional improvement is not needed for effectivity. It strengthens the threefold proof using the initial blowup, which had been discarded in the old estimate.
+
+Use exactly the main stratum of the original 47 candidate: outside fixed bad primes, d_x=v_p(den X)=1, v_p(den t)=2, and just one conjugate abscissa is formal. In the chart u=w k of the first blowup, s=G/(w^4 k^2) with w=1/X and G as in the original proof. At a cancellation prime put ell=min(v_p(G),4), so ell=1,...,4. The next four successive blowups charge at least ell log p. The first blowup *also* contributes log p, since both w and u have depth one. The total canonical discrepancy therefore charges at least (ell+1) log p >= (5/4) ell log p. The conjugate split slot gives the same charge after normalization. This uses pullback of every previous discrepancy at each step, not the last strict transform alone.
+
+Use epsilon=1/10000. Vojta on the same threefold gives a main-stratum cancellation bound (4/5)((2+epsilon)h(X)+epsilon h(t))+O(1). Retain the old 12epsilon h(t) and 4epsilon h(t) estimates for high depths and simultaneous formality. Writing G1 for the denominator cancellation supported on den X gives
+
+    log G1 <= a h(X)+b h(t)+O(1),
+    a=8/5+(4/5)epsilon, b=(84/5)epsilon.
+
+Since h(s)>=4h(X)-log G1 and h(t)<=h(s)+4h(X)+O(1), on the complement of the new fixed proper exceptional image,
+
+    h(X)<=gamma_off H+O(1), gamma_off=(1+b)/(4-a-4b)=12521/29915,
+    h(t)<=(1+4gamma_off)H+O(1).
+
+All constants are computable by section 2. The new denominator budget also improves: a depth-one denominator of M at an odd prime dividing den X requires equal depths and cancellation exponent 4 d_x-1>=3. Its log p can therefore be charged to (log G1)/3. Outside den X, depth one requires odd trace denominator depth. This gives
+
+    d_M <= H/2 + (log G1)/6 + (epsilon/2)h(t)+O(1).
+
+Insert this into the original eight-contact bound R_u >= (5/2-3/200)H-3d_M/2-O(1), then compare with R_u<=5 h(X)/2+(1/2)log(1+|m|) for false inputs. The strict coefficient of H is now
+
+    347/200 -(5/2+a/4)gamma_off
+        -(3epsilon/4+b/4)(1+4gamma_off)
+    = 622071003/1196600000 > 0.
+
+This is about 0.519865, rather than the old off-exceptional 80821403/797240000 (about 0.1014). It is explicitly only an improvement off the fixed exceptional image. On etale covers use section 4 and the original budget d_M<=H/2+h(X)/2+epsilon h(t)/2+O(1), with the original positive margin 9659/125000; on the finite trace labels use the polynomial height comparison h(s)=4h(X)+O_t(1), whose constants can be computed by homogeneous resultant identities. The latter margin is 369/400. No global six-contact saving follows from the improved off-exceptional margin alone.
+
+## 6. Terminating fixed anchor
+
+For every nonzero input M=B+8s>=B, H=h(M)>=log B and h(s)<=H+log 8. All constants in the preceding estimates have been computed or given terminating algorithms on fixed geometric data independent of B. The proper exceptional image for the threefold is chosen before B, as are its covers. By taking maxima of finitely many constants, keep the smallest of the three positive margins (or any positive rational below it), a computable C_0 giving existence of a consumed prime for H>C_0, and a computable C_m for m^2<=C_m(H+1). As in the previous proof, on a false nonzero tuple the projective pole and unit-input detector now yield
+
+    margin * H <= C_1 + (1/2)log(1+|m|).
+
+All nonunit X consumed primes are charged in the original upper radical estimate; no additional local hypothesis is inserted. Choose an integer H_* larger than C_0 and the explicit upper bound on false H obtained by log(H+1)<=sqrt(H) for H>=1 and elementary quadratic absorption. Also exceed any explicit fixed real/zero-input thresholds in the unchanged completeness construction. Take B=1+2^(2H_*+10). This is a fixed positive integer in the required residue class and log B>H_*. No false input can have a witness. X=0 is already integral and every integer has the original ordered witnesses, choosing the primes after the center and the BB pole last. None of the auxiliary geometric algorithms or exception-locus tests becomes a variable of the defining quartic.
+
+Hence the 47-coordinate polynomial has a specified coefficient recipe in the full supplied conjecture regime. The prior 48-coordinate specified proof is archived and remains a distinct weaker-premise route when the effective Lang input is not assumed. Under the owner's combined Alpöge regime the new width is better. The eleven-variable unrestricted and 41-variable sextic counts are unchanged.
+
+## 7. Audit and reproducibility limits
+
+The previous polar-degree and height argument has been independently rederived here, including its whole-divisor cancellation case, base-points, conjugate height normalization, ramified-cover structure hypotheses and finite-index boundary. The primary Kawamata PDF pages 254 and 257 were actually inspected. The 249248 finite profiles in the existing checker and its exact fixed-bridge example were replayed with Python integer/Fraction arithmetic. The pinned 37 quadratic rows were independently expanded by triangular BigInt products at B=1,9,65,257, giving 1044 terms, exact degree 4, all 47 coordinates, content one by coefficient of X^4, and 33-bit maximum at those fixtures. The attached check_effective47.py records the additional exact margin calculation; the fixture B values are not certified defining values.
+
+The huge algebraic algorithms, explicit anchor numeral, full inherited arithmetic audit, Lean theorem proofs and repository-wide CI have not been executed. Direct local Git access still fails DNS; the research and record updates use the GitHub connector. Independent Carbon review is requested, especially the effectivity certificate searches, Weil-modulus input and finite-cover normalization. No claim is made of unconditional exactness or of reaching <20 quartic variables.
+
+Credit: all original carrier/point charts, prime selection, BB realization and finite algebra come from the inherited work. The original 47 polar compensation is retained and independently checked. The effective bounded-hypersurface transfer, enlarged-field orbit bound, one-pencil simplification and stronger local charge are the present continuation.
