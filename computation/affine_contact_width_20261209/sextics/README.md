@@ -39,3 +39,8 @@ python build.py /path/to/parent/system-40.json /path/to/parent/system-42.json --
 ```
 
 The two replay algorithms collect identical parameter-polynomial coefficients. At B=1,9,65,257 each of the 35- and 37-variable systems has 4,168 nonzero coordinate monomials and all coordinates occur. The 35-variable system has eight quadratic and seventeen cubic rows. The 37-variable system has ten quadratic and seventeen cubic rows. The coefficient of the input fourth power is 1. The top-degree forms of the cubics are independent of B, giving exact degree six in the real sum of squares for all B. The four measured fixture coefficient heights are 25 bits. These fixtures verify the algebraic change of coordinates, and their B values are not certified defining anchors.
+
+
+## Returning to degree four
+
+The [height of the leading cubic ideal](leading_cubics/README.md) is exactly ten in both systems. The [height-ten components](leading_cubics/eleven_helpers.md) show that reproducing each residual by a quadratic polynomial using auxiliary coordinates that are quadratic polynomials in the old coordinates costs at least eleven such coordinates. The lower bounds of 46 and 48 total variables apply only to this direct conversion.

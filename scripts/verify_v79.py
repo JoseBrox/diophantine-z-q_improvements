@@ -78,7 +78,10 @@ def main():
     assert section and hashlib.sha256(section.group().encode()).hexdigest() == CONTRIBUTORS_HASH
     assert 'notes of Gabe Conant with Astra 6.2' in readme
     abc_rows = [line for line in readme.split("## Fewest variables currently recorded for undecidability", 1)[0].splitlines() if '| Ordinary rational abc |' in line]
-    assert len(abc_rows) == 2
+    frontier = read(ROOT / 'data/record_frontier_20261203.json')
+    expected_rows = [r['row'] for r in frontier['literal_rows']
+                     if r['comparison_class'].startswith('ordinary_abc_')]
+    assert abc_rows == expected_rows
     # Keep the complete historical 59-variable audit while README advances.
     record_link = re.search(r'\[results JSON\]\((data/results_[^)]*\.json)\)', readme)
     assert record_link
