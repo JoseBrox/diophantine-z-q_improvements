@@ -12,8 +12,8 @@ for current counts; the older research sections below are historical.
 
 1. **Reduce independent coordinates.** The current conditional counts
    are 11 unrestricted, 47 quartic and 35 sextic. The new
-   [three-term paired detector](../papers/conditional_few_variables/reduction_under10_20261209/three_term_pair.md)
-   lowers the unrestricted degree ceiling to 30,465 with the same eleven
+   [denominator-prime discard](../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
+   lowers the unrestricted degree ceiling to 26,369 with the same eleven
    variables. A further count reduction needs a smaller carrier, a
    shared coordinate with a complete rational lifting proof, or a new
    pole architecture. The [contact-reconstruction theorem](../papers/conditional_few_variables/contact_reconstruction_limits_20261209/README.md)
