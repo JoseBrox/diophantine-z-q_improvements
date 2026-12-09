@@ -43,3 +43,24 @@ assert max(len(m) for _,m in exp)==4
 assert exp[0,(1,1,1,1)]==1
 assert {i for _,m in exp for i in m} == set(range(1,47))
 print("PASS: effective-transfer margins, "+str(count)+" resonance identities, 46-variable fixture; geometric algorithm not executed")
+
+# The divisor-order estimates are symbolic inequalities on integer
+# orders; these finite checks are supplementary regression tests.
+profiles=0
+for d in range(1,151):
+    for e in range(0,8*d+1):
+        if e>=4*d:
+            lower=Q(e-1)-Q(3,4)*(d+1)
+        elif e:
+            lower=Q(e-1)+Q(3,4)*(4*d-e-1)
+        else:
+            lower=Q(3,4)*(4*d-1)
+        assert lower>=Q(3,2)*d
+        profiles+=1
+# Combining (3),(4) leaves identical positive H and input margins.
+assert Q(9,10)*(-Q(1,100))+Q(1,10)*Q(99,100)==Q(9,100)
+assert Q(9,10)*Q(299,100)-Q(1,10)*Q(101,100)-Q(5,2)==Q(9,100)
+# Direct-product logarithmic margin with k>=20 and ample loss 1/20.
+assert 1-Q(1,20)-Q(1,20)==Q(9,10)
+assert 2-Q(1,20)-Q(5,4)==Q(7,10)
+print("PASS: "+str(profiles)+" fourth-power divisor-order profiles and exact height margins")
