@@ -19,8 +19,10 @@ for current counts; the older research sections below are historical.
    pole architecture. The [contact-reconstruction theorem](../papers/conditional_few_variables/contact_reconstruction_limits_20261209/README.md)
    shows that a fixed rational or finite algebraic contact formula
    preserving infinitely many canonical inputs must descend to the input
-   and first point. Test an earlier-data supplier or a genuinely different
-   point construction; later point roles cannot supply such a formula.
+   and first point. Earlier-data substitution must also overcome the
+   [deterministic-anchor reduction-order obstruction](../negative_results/papers/elliptic_divisibility/deterministic_anchor_obstruction_20261125.md).
+   A different point construction or a changed supplier remains necessary
+   in the obstructed class; a better radical bound alone is insufficient.
    The [arbitrary-precision paired tests](../papers/conditional_few_variables/arbitrary_precision_pair_20261209/README.md)
    now give any fixed precision divisible by four and remove the old input
    multiplier and shared scalar guard without another ordinary coordinate.
@@ -34,6 +36,11 @@ for current counts; the older research sections below are historical.
    arbitrary finite preparation. Neither obstruction places its scalar
    on the canonical integer witnesses. Concentrate on that actual
    image instead of assuming local conditions supply rational points.
+   The [new effective-Mordell obstruction](../papers/conditional_few_variables/ico_mordell_obstruction_20261209/README.md)
+   excludes the particular seven- and eight-coordinate small-coefficient
+   ico caps even with one reference selected separately for each integer.
+   With their soundness retained, their entire input projection is finite.
+   This is a restriction on those caps, not a general low-variable bound.
 3. **Use exceptional-set information precisely.** The new
    [rational descent and polar-sharpness proof](../papers/conditional_few_variables/alpoge_new_routes_20261209/README.md)
    simplifies infinite rational branches, but shows that rationality
@@ -52,19 +59,34 @@ for current counts; the older research sections below are historical.
    improves local precision, but does not supply the missing global
    contact estimate or a smaller quartic circuit.
    The [split-quartic choice theorem](../papers/conditional_few_variables/alpoge_new_routes_20261209/low_degree_sections.md)
-   now removes rational sum sections and bisections for a suitably chosen
-   pair. Its terminating algebraic selection is not yet evaluated. Resolve
-   the remaining exceptional curves and the complete revised witness order.
+   removes rational sum sections and bisections for a suitably chosen
+   pair. Its terminating algebraic selection is not yet evaluated. The
+   [all-degrees Vojta choice theorem](../papers/conditional_few_variables/universal_low_pole_contacts_20261209/README.md)
+   now excludes all rational contact curves with at most two poles and
+   supplies the stronger logarithmic pole ratio at least one half.
+   The [fixed-orbit contact-mass theorem](../papers/conditional_few_variables/alpoge_new_routes_20261209/fixed_curve_contact_mass.md)
+   is uniform in the integer shift. The [high-anchor lemma](../papers/conditional_few_variables/alpoge_new_routes_20261209/high_anchor_free_input.md)
+   also handles the finite source-index fibers with freely varying input
+   when the even exponent exceeds each contact degree divided by its
+   logarithmic degree. The rational exceptions permit exponent four;
+   positive-genus exceptions and the final comparison precision still
+   need a known budget compatible with a smaller quartic circuit.
    The [authenticated primary archive](audits/alpoge_source_recovery_20261209.md)
    now permits direct relative-abc and Vojta source checks; rational-pair
    injection supplies no algebraic decoding of the original witnesses.
 4. **Compile a complete quartic.** The
    [two-linear local cancellation](../computation/conditional_quartic_reduction_20261209/README.md)
    occurs on actual elliptic chart points at infinitely many primes and
-   cannot be removed by a finite exceptional set. Seek a different
-   receiver or carrier with every rational lift, guard and zero case
-   specified. A smaller sextic or an uncompiled residual system is not
-   a quartic record.
+   cannot be removed by a finite exceptional set. The new
+   [square-ratio contact](../papers/conditional_few_variables/square_ratio_contacts_20261209/README.md)
+   replaces eight contact coordinates by six, with complete lift and
+   projection, the existing nonzero guard, exact odd-radical identity
+   and ordered integer preparation. Its 45- and 46-coordinate quartics
+   are integer-complete candidates; global soundness at those counts is
+   open. Prove a sufficient numerical height/precision margin or compile
+   the full costs of the higher-exponent transfer before promoting a
+   record. Continue smaller-carrier and actual-image pole routes for
+   the more substantial 9- and 19-variable targets.
 5. **Checkpoint and review.** Keep completed proofs and exact checkers
    in dated packages, independently review decisive steps, and update
    main's records after checked integration. Coordinate scoped ownership

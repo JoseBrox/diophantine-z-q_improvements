@@ -335,3 +335,194 @@ independent verification of the inherited global arithmetic. Numerical
 evaluation of a sufficient anchor and expansion of the defining
 determinant remain outstanding. The new proof is pinned in the
 following record-index checkpoint after independent review.
+
+## Fifth checkpoint: shorter contacts and the exceptional-curve height steps
+
+The continuation from
+`aaa7199bc4eeb506a84cd0b67eb24c9681a5b378` integrates five reviewed
+results. The defining-polynomial record remains **11 unrestricted
+variables at degree at most 26,369, 47 quartic variables and 35 sextic
+variables**, conditional on Alpöge's and the retained arithmetic inputs.
+The ordinary-abc and no-added-conjecture rows are unchanged. In
+particular the new 45- and 46-coordinate systems below are not record
+rows.
+
+### A uniform logarithmic ratio on rational contact curves
+
+The [universal pole-choice theorem](../../papers/conditional_few_variables/universal_low_pole_contacts_20261209/README.md)
+works on one fixed logarithmic fourfold over the pole-parameter surface.
+The two explicit blowups give `K_V+D=rho^*N` on the good parameter
+open, where N is nef and big. The global discrepancy is supported over
+bad parameter fibers and has bounded height on each fixed good fiber.
+Kodaira's lemma supplies a fixed comparison with an ample divisor.
+
+The supplied all-degrees Vojta clause fixes its proper exceptional set
+before both the extension field and the finite set of places. This
+order was checked in the recovered primary statement. On the
+normalization of any rational contact curve outside that exceptional
+set, move one of its q punctures to infinity and take ordinary positive
+integer parameters. The exact norm-product argument bounds the
+truncated count by `(q-1)h(n)+O(1)`. With the fixed choice of epsilon in
+Section 6 of the proof, Vojta gives `q-1>=3 ell/4`, where ell is the
+total polar degree. The distinction `e=deg M<=ell` is retained.
+
+After shrinking the parameter surface, positive-genus exceptional
+families have no rational fibers. Rational families on the fixed K3
+surface have constant curve image; otherwise they would make it
+uniruled. There are finitely many such images. Moving poles away from
+their finite branch and intersection conditions makes all their poles
+simple and disjoint. Nonisogeny of the fixed elliptic factors gives
+projection degrees at least two. The dense cyclic parameter orbit then
+supplies rational pole parameters, and a common scaling makes both
+quartics monic with distinct integer roots. Thus every rational
+contact curve has
+
+    e>=4,             (q-2)/e>=1/2.
+
+Both the height-route and unrestricted agents independently accepted
+the final strengthened Section 6, including the field normalization,
+fixed-denominator norm estimate, uniform exceptional-set quantifiers,
+specialization, and ell/e distinction. The lead independently derived
+the same inequalities. This is a conditional existence theorem, not an
+evaluated quartic pair or a new effectivity claim. Moving
+positive-genus contact exceptions still require their own estimates.
+
+### Uniform mass and the freely varying input
+
+The [fixed-curve mass theorem](../../papers/conditional_few_variables/alpoge_new_routes_20261209/fixed_curve_contact_mass.md)
+proves `h(mu(Q))+n^2 << R+1` uniformly in the positive integer
+translation B, outside a finite forbidden set of B-values, along a
+fixed nonconstant function on a dense abelian orbit. The logarithmic
+line-bundle injection is checked on a resolution, including divisors
+where pole cancellation occurs. Its decisive identity is
+
+    omega_S wedge dmu = omega_S wedge d(mu-8g).
+
+The resulting effective difference of log-canonical divisors supplies
+the positive curve-height contribution. Equal-degree curve heights
+are not incorrectly identified up to O(1); the proof uses a strict
+positive-degree comparison.
+
+The fixed exceptional-cover analysis uses Kawamata's product
+decomposition after a finite etale cover and the bounded-degree
+Chevalley--Weil discriminant estimate. The lead reopened the primary
+papers and checked the normality, finiteness, ramification, and field
+normalizations. All covers and exception menus are chosen before B.
+Nonconstant etale branches have finitely many integral values along
+the dense orbit under Vojta; constant branches give finitely many
+forbidden translations. The conclusion excludes the case of a
+constant source function from its claimed n-squared bound.
+
+The separate [high-anchor theorem](../../papers/conditional_few_variables/alpoge_new_routes_20261209/high_anchor_free_input.md)
+handles finite source-index fibers where X remains free. If
+`delta=2g(C)-2+q_mu>0`, `e=deg mu`, and an even `k>=4` satisfies
+`k>e/delta`, then
+
+    mu(Q)=B+8(X^k+r_0 X^2),       r_0>=0,
+
+together with the bounded-degree discriminant estimate implies
+`h(mu(Q))+h(X) << R+1`, uniformly in B. Away from a fixed set of
+primes the truncated pole count is at most
+`log rad Den(X)<=h(X)`. Positivity gives
+`h(mu(Q))>=k h(X)-O(1)` and `h(mu(Q))>=log B`, so curve Vojta
+absorbs the input term with a strict positive margin. The finite curve
+exception has bounded height and causes no missing case.
+
+The order is contact menu, then anchor exponent, then source covers
+and finite carrier indices, then comparison precision, and finally B.
+This avoids selecting the exponent using an exceptional set that
+depends on the later translation. For the rational curves above,
+`delta/e>=1/2` allows k=4. The positive-genus ratios and the
+fixed-orbit mass constants have not been quantified sufficiently to
+certify a small comparison circuit. The explicit counterexample to
+an arbitrary fixed exponent has `e=2k+1, delta=1`, and correctly
+falls outside the high-anchor theorem. The lead and unrestricted
+agent independently reviewed both complete mass proofs.
+
+### Six contact coordinates and literal candidate systems
+
+The [square-ratio package](../../papers/conditional_few_variables/square_ratio_contacts_20261209/README.md)
+uses
+
+    c=(A(x)-B(y))^2/(A(x)B(y)).
+
+Its six contact coordinates satisfy five quadratic equations, with
+the inherited nonzero scalar guard. The only zero-denominator
+fibers have both A and B zero and hence bounded anchor; the large
+positive anchor excludes them. The original zero-input witness chart
+is retained separately. The negative odd valuation primes of c are
+exactly the odd valuation primes of A(x)B(y), while positive odd
+valuations of c do not occur. This includes denominator primes.
+
+The ordered witness proof fixes the contact center before invoking
+the inherited finite-list supplier. Its eight distinct quadratic
+contacts, deep dyadic and 7-adic preparation, real smallness,
+normalizer refinement, and final BB step are checked in that order.
+The existing supplier is a retained arithmetic input, not a new
+unproved existence inference from a height estimate.
+
+Replacing the eight-coordinate contact block gives a literal
+**45-coordinate, 35-quadric candidate**. Adding one register for the
+eighth-power anchor gives a **46-coordinate, 36-quadric candidate**.
+Both admit witnesses for every integer. The coefficient generator
+bundles the exact 47-coordinate parent system from
+`2b6030a9d58e9f1e6ec63a0914a709f4e29245e3`, with SHA-256
+`1e4f38193e2bdd1801b2c6413a3088ebf735d37caf499000b0d4920df7e70586`;
+it therefore also runs in a shallow checkout without Git history.
+
+The lead replayed the final checker and independently confirmed the
+parent hash. It verifies both complete coordinate/quadric ledgers,
+two exact squared-sum expansions, degree four and primitive content
+one, 481 rational contact lifts, 4,607 valuation fixtures, eight
+simple contacts, 30 prepared-place fixtures, and the leading and
+prime-packet identities. The height agent independently accepted the
+scalar proof and ordered integer transfer. These are exact checks of
+the stated algebra and local cases; they do not prove global
+soundness, the conjectures, or the inherited supplier. The candidates
+cannot be promoted until the chosen exponent and precision have a
+complete soundness transfer and a compatible literal variable count.
+
+### Effective Mordell closes the old small ico caps
+
+The [ico-cap obstruction](../../papers/conditional_few_variables/ico_mordell_obstruction_20261209/README.md)
+uses the authenticated effective-Mordell statement, including its
+actual fixed-degree constants and plane-curve hypotheses. The
+Fan--von Kanel result applies to every geometric component of the
+specified nondegenerate ico fibers, including singular or reducible
+fibers. The proof gives the required coefficient-height bound for
+rational factors by Kronecker substitution and Mahler measure;
+non-geometrically-integral factors are handled through their singular
+locus and nonzero resultants, without varying-field discriminants.
+
+On the guarded birational chart, effective Mordell bounds the output
+height linearly by the small coefficient-height budget. The true
+orbit height grows like `m^2 r^2`, so those particular seven- and
+eight-coordinate caps bound m even if a different reference r is
+selected for every integer. With their prior soundness hypotheses
+retained, the input projection is finite. This rules out those caps,
+not all constructions with seven or eight coordinates. The lead and
+height agent independently checked the primary component-genus
+hypothesis and the complete proof.
+
+### Verification and remaining acceptance gates
+
+The degree-26,369 proof head
+`1d4becd81628a1e3348c7d16cf0182f4f76f9a5e` passed both exact-head CI
+runs 48294970678 and 48294966390. Its record-index head
+`aaa7199bc4eeb506a84cd0b67eb24c9681a5b378` passed runs 48295803008
+and 48295797886. The subsequent candidate is checked separately;
+those successes are not substituted for its own full verification
+and exact-head CI. No PDF source changed in this checkpoint.
+
+Local full verification, README/inventory validation, the final
+square-ratio checker and the whitespace gate passed. The manifest
+contains 3,595 publication files. The actual integration candidate is
+replayed after these metadata and manifest updates; the exact remote
+head and CI disposition are recorded in the research mailbox.
+
+The next mathematical gate is a sharp positive-genus contact margin
+and a compatible comparison-precision budget, or a smaller complete
+carrier/pole architecture. The requested nine-variable unrestricted
+and nineteen-variable quartic bounds remain unproved. Completed
+conditional lemmas and explicit failures are integrated without
+promoting the incomplete defining systems.
