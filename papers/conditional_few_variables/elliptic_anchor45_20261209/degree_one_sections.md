@@ -1,5 +1,7 @@
 # Function-field degree-one sections of the fourth-power sum pencil
 
+**Followup:** [Section 4 of the two-anchor theorem](../two_elliptic_anchors45_20261209/README.md#4-the-decisive-degree-one-obstruction-over-abelian-bases) removes the remaining projected degrees >=3 over an etale abelian carrier with nonconstant r. The fixed-r assertions here remain scoped to their stated degrees and pole signatures.
+
 This is an unconditional geometric reduction, not a new
 defining-polynomial record. Work over an algebraically
 closed characteristic-zero field K, including the algebraic

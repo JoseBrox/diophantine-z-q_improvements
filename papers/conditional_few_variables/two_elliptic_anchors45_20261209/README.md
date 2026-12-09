@@ -233,7 +233,7 @@ fixed BEFORE k. The discriminant of the actual contact
 lift over the fixed splitting field is <=R/2+O(1), R
 the logarithm of the consumed-prime product. This is
 the same square-ratio parity and normalized quadratic
-discriminant calculation as in the 46 proof.
+discriminant calculation as in the 46 proof. The consumed-prime product and detector exclusions are the original fixed ones: neither the moving shift's nor the moving anchor's denominator primes are discarded from R. Only fixed model/preparation primes enter the Vojta additive terms.
 With eta=1/1000 in (A) and k>=10000, Vojta therefore gives
 
     R/2 >= (23/100)H+(198/100)U-O_k(1)                (C)
@@ -399,6 +399,8 @@ zero divisor of r-2aY(T) in J over K(T) gives an
 odd divisorial valuation. It cannot be the divisor
 of a square. This contradiction proves (E).
 
+For the genus-one argument the dual isogeny is taken after identifying D_T with an elliptic curve over K(T) using the image of the identity. Its map to the constant factor is over K(T), not over a varying algebraic extension of that field; hence it does induce the forbidden rational map of the rational total surface.
+
 The proof only needs nonconstant r on J. This is why the
 shift c_l is a varying independent elliptic coordinate
 until after all exceptional-fibre analysis. In particular,
@@ -468,7 +470,7 @@ lifts of fixed-field rational points have bounded degree
 and discriminant; Vojta with big canonical divisor and
 Northcott makes their image non-dense on the factor.
 The inverse image is proper and the finite maps to the
-abelian base preserve properness. This is not a weak Lang
+abelian base preserve properness. For the precise structure theorem see Corvaja--Demeio--Javanpeykar--Lombardo--Zannier, *On the distribution of rational points on ramified covers of abelian varieties*, Compositio Math. 158 (2022), 2109--2155, introduction. This is not a weak Lang
 assertion about arbitrary bounded-degree points with
 unbounded discriminant. The argument applies to
 dimension four as well as two or three. It puts the
@@ -638,9 +640,8 @@ X^2-X_2 is unchanged, and no other residual contains
 X. Thus the sum of squares is an integer polynomial
 of exact degree four with coefficient of X^4 equal
 to one, hence primitive. It has exactly 45 total
-variables including the input. The companion checker
-constructs this specialization and independently
-expands fixture coefficients. The coefficient fixtures
+variables including the input. The [companion checker](check.py)
+constructs this specialization and expands fixture coefficients by both ordered and unordered convolution. Run it from the repository root with `python -B papers/conditional_few_variables/two_elliptic_anchors45_20261209/check.py`; use --write with chosen coefficient arguments to emit the quadrics. The coefficient fixtures
 are not asserted to be defining members.
 
 ## 9. Scope and verification

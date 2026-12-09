@@ -1,5 +1,7 @@
 # A square-ratio contact with six quadratic coordinates
 
+**Latest followup:** [Two independent elliptic coefficients](../two_elliptic_anchors45_20261209/README.md) prove existence of a defining fourth-power 45-coordinate member conditional on Alpöge's and the retained inputs. The original single-parameter fourth-power candidate below is a historical partial construction; the new member changes the coefficient of X^2 as well as the anchor.
+
 **Followup (9 December 2026):** the [46-variable eighth-power theorem](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e4f0ee5459e155b2e9e44858bee93d13973c6074/papers/conditional_few_variables/ramified_contact46_20261209/README.md) supplies global conditional soundness for that member with an ineffective pole and anchor choice. This earlier package proves the algebra and ordered witnesses; its numerical fixtures are not defining polynomials. The [effective followup](../effective_moving_contacts_20261209/README.md) specifies the 46-variable member. The 45-variable fourth-power member remains open globally, but its [polar-surplus proof](../effective_moving_contacts_20261209/fourth_power_surplus.md) now eliminates false tuples off the fixed contact curves, including the source exceptions.
 
 **Completed local and algebraic result; global soundness remains open.**

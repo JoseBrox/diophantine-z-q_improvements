@@ -1,5 +1,7 @@
 # An independent elliptic anchor for the remaining fourth-power contact families
 
+**Followup:** The [two-anchor completion](../two_elliptic_anchors45_20261209/README.md) removes the degree-one families that remain in this historical partial proof, by an independently selected coefficient of X^2. The single-anchor argument below is retained as a separate intermediate theorem.
+
 **Partial result toward 45, conditional on Alpöge's and retained arithmetic inputs.**
 This package changes the *fixed coefficient* B from an integer to a
 suitably chosen rational number. No new quantified coordinate is added.
@@ -9,8 +11,7 @@ witnesses are unchanged in their order of choice.
 
 The new anchor reduces the dominating exceptional families on each
 normalized contact curve to degree-one sections over the anchor line.
-All branches of degree at least two are eliminated, including their
-ramified specializations at fixed carrier indices. In the remaining
+All branches of degree at least two are eliminated, including fixed-carrier specializations that still have degree at least two; degree-one specializations are part of the stated remainder. In the remaining
 degree-one case, the projected contact normalization must be rational;
 the separate [section theorem](degree_one_sections.md) excludes
 projected sum degrees two, polynomial degree three, and a wide class
