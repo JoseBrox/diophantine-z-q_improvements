@@ -11,7 +11,7 @@ bundle-dependent results **conditional on Alpöge's**. The
 for current counts; the older research sections below are historical.
 
 1. **Reduce independent coordinates.** The current conditional counts
-   are 11 unrestricted, 47 quartic and 35 sextic. The new
+   are 11 unrestricted, 46 quartic and 35 sextic (specified quartic 47). The new
    [denominator-prime discard](../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
    lowers the unrestricted degree ceiling to 26,369 with the same eleven
    variables. A further count reduction needs a smaller carrier, a
@@ -59,7 +59,7 @@ for current counts; the older research sections below are historical.
    The [reduced-pole continuation](../papers/conditional_few_variables/alpoge_new_routes_20261209/contact_followup.md)
    now supplies a different positive margin through \(p-q\ge2d\)
    and a four-by-four estimate off the contact exceptional set.
-   Removing that exceptional set is a substantive remaining step:
+   Removing that exceptional set required a new argument:
    an [explicit degree-one section](../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md)
    exists for some split quartics with geometrically nonisogenous
    elliptic factors. The [comparison modulo p to the fourth power](../papers/conditional_few_variables/reduction_under10_20261209/fourth_order_pair.md)
@@ -75,15 +75,18 @@ for current counts; the older research sections below are historical.
    is uniform in the integer shift. The [high-anchor lemma](../papers/conditional_few_variables/alpoge_new_routes_20261209/high_anchor_free_input.md)
    also handles the finite source-index fibers with freely varying input
    when the even exponent exceeds each contact degree divided by its
-   logarithmic degree. The rational exceptions permit exponent four;
-   positive-genus exceptions and the final comparison precision still
-   need a known budget compatible with a smaller quartic circuit.
+   logarithmic degree. The rational exceptions permit exponent four. For the eighth-power
+   anchor the quantitative transfer below supplies a full budget.
    The [positive-genus refinement](../papers/conditional_few_variables/alpoge_new_routes_20261209/positive_genus_contact_gap.md)
    proves the one-half ratio for unramified or disconnected abelian
    lifts. Rational projected coordinates reduce infinite remaining
-   branches to rational or elliptic image curves. Focus on connected
-   ramified lifts in these cases. A moving tangency example shows why
-   generic pole choice alone does not make every moving family transverse.
+   branches to rational or elliptic image curves. The new
+   [46-variable theorem](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e4f0ee5459e155b2e9e44858bee93d13973c6074/papers/conditional_few_variables/ramified_contact46_20261209/README.md)
+   handles the connected ramified case for the actual finite exceptional
+   menu: contraction of the moving K3 form gives a one-third bound,
+   the gcd blowup charges shared trace poles, and the two-fiber
+   high-power anchor removes projected etale exceptions. The stronger
+   one-half bound for all positive-genus curves is not asserted.
    The [authenticated primary archive](audits/alpoge_source_recovery_20261209.md)
    now permits direct relative-abc and Vojta source checks; rational-pair
    injection supplies no algebraic decoding of the original witnesses.
@@ -94,12 +97,12 @@ for current counts; the older research sections below are historical.
    [square-ratio contact](../papers/conditional_few_variables/square_ratio_contacts_20261209/README.md)
    replaces eight contact coordinates by six, with complete lift and
    projection, the existing nonzero guard, exact odd-radical identity
-   and ordered integer preparation. Its 45- and 46-coordinate quartics
-   are integer-complete candidates; global soundness at those counts is
-   open. Prove a sufficient numerical height/precision margin or compile
-   the full costs of the higher-exponent transfer before promoting a
-   record. Continue smaller-carrier and actual-image pole routes for
-   the more substantial 9- and 19-variable targets.
+   and ordered integer preparation. Its 46-coordinate eighth-power
+   member now has a full conditional existence proof with the original
+   p² comparison and margin 11/200; its 45-coordinate fourth-power
+   member remains open. Make the 46-variable parameter choice effective,
+   seek a stronger margin or new detector for 45, and continue the
+   smaller-carrier and actual-image pole routes for the 9 and 19 targets.
    The [five-field-coordinate Kummer pair](../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_pair_obstruction.md)
    admits explicit guarded points on varying twists and excludes the
    original canonical odd-input pairs. It cannot replace the physical
@@ -110,7 +113,7 @@ for current counts; the older research sections below are historical.
    main's records after checked integration. Coordinate scoped ownership
    and exact SHAs in the permanent mailbox. Preserve Carbon's branch
    and credit its accepted inputs. The
-   [latest lead audit](audits/conditional_dimension_20261209.md) records
+   [latest lead audit](audits/ramified_contact46_review_20261209.md) records
    the completed work, inherited assumptions and verification limits.
 
 ## Earlier research notes

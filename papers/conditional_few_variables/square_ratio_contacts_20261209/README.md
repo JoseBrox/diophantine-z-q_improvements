@@ -1,5 +1,7 @@
 # A square-ratio contact with six quadratic coordinates
 
+**Followup (9 December 2026):** the [46-variable eighth-power theorem](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e4f0ee5459e155b2e9e44858bee93d13973c6074/papers/conditional_few_variables/ramified_contact46_20261209/README.md) supplies global conditional soundness for that member with an ineffective pole and anchor choice. This earlier package proves the algebra and ordered witnesses; its numerical fixtures are not defining polynomials. The 45-variable fourth-power member remains open.
+
 **Completed local and algebraic result; global soundness remains open.**
 Let A and B be fixed monic quartics with distinct integer roots. There is
 a six-coordinate quadratic contact chart for
@@ -241,7 +243,7 @@ its scalar. A complete proof must establish enough positive radical
 mass on the entire new contact variety, including its exceptional
 curves, with constants uniform in the anchor. The local arithmetic,
 integer realization and smaller quadratic circuit above do not by
-themselves establish that step. The current record stays at 47.
+themselves establish that step. At this checkpoint the record stayed at 47; the separate eighth-power followup now gives 46 conditionally.
 
 ## Reproduction
 

@@ -2,7 +2,8 @@
 
 **Conditional theorem (conditional on Alpöge's and the retained arithmetic inputs).**
 There are two fixed monic quartics A,B with four distinct integer roots each,
-and a sufficiently large fixed integer B_anchor congruent to 1 modulo 8,
+and a sufficiently large fixed integer B_anchor congruent to 1 modulo 8
+on a suitable fixed high-power progression,
 for which the eighth-power member of the
 [six-coordinate square-ratio chart](../square_ratio_contacts_20261209/README.md)
 defines the rational integers by a single polynomial of exact degree four
@@ -614,8 +615,8 @@ Run from the root:
 
 The second checker reuses the authenticated source and independently
 counts the 46-coordinate squared sum; verifies the rational absorption
-margins, the finite cancellation-order relaxation, and the local
-differential identity. Exact fixtures are not a numerical pole choice,
+margins, the finite cancellation-order relaxation, and the numerical
+pole profiles used in the local differential argument. Exact fixtures are not a numerical pole choice,
 nor do they verify the geometric conjectures or the inherited suppliers.
 The earlier 46 candidate's soundness gap is addressed by the proofs
 in Sections 1--5; no smaller unrestricted or 45-coordinate result
