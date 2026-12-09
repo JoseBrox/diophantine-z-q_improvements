@@ -1,8 +1,58 @@
+# Research directions
+
+## Active conditional plan: 9 December 2026
+
+The owner's current targets are **at most nine rational variables in
+unrestricted degree and at most nineteen in degree four**, including the
+input. Work under ordinary rational abc where sufficient, and label
+bundle-dependent results **conditional on Alpöge's**. The
+[root README](../README.md) and
+[record inventory](../data/record_frontier_20261203.json) are authoritative
+for current counts; the older research sections below are historical.
+
+1. **Reduce independent coordinates.** The current conditional counts
+   are 11 unrestricted, 47 quartic and 35 sextic. The new
+   [three-term paired detector](../papers/conditional_few_variables/reduction_under10_20261209/three_term_pair.md)
+   lowers the unrestricted degree ceiling to 30,465 with the same eleven
+   variables. A further count reduction needs a smaller carrier, a
+   shared coordinate with a complete rational lifting proof, or a new
+   pole architecture.
+2. **Prove realization on the actual detector image.** A fixed finite
+   menu of nonsplit quadratic norm tests cannot handle all deeply
+   prepared inputs, by the new
+   [scaled norm-menu theorem](../papers/conditional_few_variables/reduction_under10_20261209/README.md).
+   Existing everywhere-local two-square counterexamples also survive
+   arbitrary finite preparation. Neither obstruction places its scalar
+   on the canonical integer witnesses. Concentrate on that actual
+   image instead of assuming local conditions supply rational points.
+3. **Use exceptional-set information precisely.** The new
+   [rational descent and polar-sharpness proof](../papers/conditional_few_variables/alpoge_new_routes_20261209/README.md)
+   simplifies infinite rational branches, but shows that rationality
+   alone cannot improve the factor-three polar bound enough for the
+   proposed uniform contraction at 2/7. A shorter contact system needs
+   a sharper statement on its actual exceptional branches or a
+   different height argument. Apply relative abc and effective Mordell
+   only after checking their actual hypotheses.
+4. **Compile a complete quartic.** The
+   [two-linear local cancellation](../computation/conditional_quartic_reduction_20261209/README.md)
+   occurs on actual elliptic chart points at infinitely many primes and
+   cannot be removed by a finite exceptional set. Seek a different
+   receiver or carrier with every rational lift, guard and zero case
+   specified. A smaller sextic or an uncompiled residual system is not
+   a quartic record.
+5. **Checkpoint and review.** Keep completed proofs and exact checkers
+   in dated packages, independently review decisive steps, and update
+   main's records after checked integration. Coordinate scoped ownership
+   and exact SHAs in the permanent mailbox. Preserve Carbon's branch
+   and credit its accepted inputs. The
+   [latest lead audit](audits/conditional_dimension_20261209.md) records
+   the completed work, inherited assumptions and verification limits.
+
+## Earlier research notes
+
 ## Priorities after the Bhargava–Burungale v2 audit
 
 The [v88 continuation](results_20261123_v88.md) integrates a product pole into all five few-variable routes and lowers their degrees. The remaining numerical variable counts are unchanged. The next tasks are a complete rational-coordinate compilation of the improved BB quadratic index model; global rational realization at actual detector functions, possibly after proving a common input-squareclass condition; and new quadratic charts or row combinations beyond the now excluded two-unit Laurent deletion of the shared R² register. The [full route status](bb_all_route_status_20261123_v88.md) records the exact hypotheses and unresolved conditions.
-
-# Research directions
 
 The [v82 continuation](results_20261120_v82.md) proves general quartics in **163 and 179 total variables**, retaining the source arithmetic premises. The partial-trace scalar and a scaled point chart remove two field components; a positive weighted trace removes another rational coordinate from the ineffective family. The ordered global witness construction, zero-coordinate branches, full quadratic maps, and coefficient expansions are supplied. The fixed 179-variable member retains an effective unweighted height argument. Contributions originating in **notes of Gabe Conant with Astra 6.2** remain distinguished from the subsequent project work.
 

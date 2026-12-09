@@ -4,9 +4,11 @@ All widths count every rational variable, including the input. The constructions
 
 | Restriction | Ordinary rational abc and retained inputs | Conditional on Alpöge's and retained inputs |
 |---|---|---|
-| Unrestricted | 11 variables, degree ≤63,745 | 11 variables, degree ≤30,977 |
+| Unrestricted | 11 variables, degree ≤63,745 | 11 variables, degree ≤30,465 |
 | Quartic | 49 variables | 47 variables |
 | Sextic | 37 variables | 35 variables |
+
+The [three-term paired-detector continuation](../../papers/conditional_few_variables/reduction_under10_20261209/three_term_pair.md) improves the signed unrestricted degree ceiling from 30,977 to 30,465. The parent separator note and its checker retain their earlier, valid upper bound.
 
 The [signed quadratic height anchor](signed_anchor.md), [two free contact positions](two_contacts.md), [ordinary fourth-power anchor and comparison modulo p³](ordinary_fourth_powers.md), and [separator at 23](separator_23.md) give the unrestricted coefficient prescriptions. The signed anchor gives a terminating choice of coefficients under the explicit hypotheses. The ordinary-abc threshold remains ineffective. The determinant has not been expanded.
 
