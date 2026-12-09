@@ -11,7 +11,9 @@ bundle-dependent results **conditional on Alpöge's**. The
 for current counts; the older research sections below are historical.
 
 1. **Reduce independent coordinates.** The current conditional counts
-   are 11 unrestricted, 45 quartic and 35 sextic (specified quartic 46). The new
+   are 11 unrestricted, 45 quartic and 35 sextic (specified quartic 45). The [effective grid proof](../papers/conditional_few_variables/effective_grid45_20261209/README.md)
+   specifies the 45-variable construction under the explicit assumptions.
+   No numerical defining coefficients have been evaluated. The new
    [denominator-prime discard](../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
    lowers the unrestricted degree ceiling to 26,369 with the same eleven
    variables. A further count reduction needs a smaller carrier, a

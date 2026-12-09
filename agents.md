@@ -38,7 +38,7 @@ ChatGPT uses the same issue and existing GitHub connector. Both identify themsel
 The owner's active priority, renewed on 9 December, is **at most nine
 unrestricted variables and at most nineteen quartic variables**, using
 ordinary abc and the supplied Alpöge statements with their precise
-hypotheses. The current existence counts are 11 and 45 (specified quartic: 46). The
+hypotheses. The current existence counts are 11 and 45 (specified quartic: 45). The
 [current conditional plan](docs/research_directions.md#active-conditional-plan-9-december-2026)
 and [latest lead audit](docs/audits/two_elliptic_anchors45_review_20261209.md)
 take precedence over the historical ordering below. Preserve the
