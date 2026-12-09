@@ -41,6 +41,13 @@ for current counts; the older research sections below are historical.
    ico caps even with one reference selected separately for each integer.
    With their soundness retained, their entire input projection is finite.
    This is a restriction on those caps, not a general low-variable bound.
+   The [fixed curve-family extension](../papers/conditional_few_variables/ico_mordell_obstruction_20261209/curve_family_caps.md)
+   closes the remaining nonisotrivial genus-at-least-two cap case over
+   the input/reference base. The six-coordinate quotient route now
+   needs a genuinely different coupled surface, local extractor, or
+   pole realization within its remaining three-coordinate budget.
+   A product-Kummer condition that splits by the already rational
+   elliptic ordinate does not provide that coupling.
 3. **Use exceptional-set information precisely.** The new
    [rational descent and polar-sharpness proof](../papers/conditional_few_variables/alpoge_new_routes_20261209/README.md)
    simplifies infinite rational branches, but shows that rationality
@@ -71,6 +78,12 @@ for current counts; the older research sections below are historical.
    logarithmic degree. The rational exceptions permit exponent four;
    positive-genus exceptions and the final comparison precision still
    need a known budget compatible with a smaller quartic circuit.
+   The [positive-genus refinement](../papers/conditional_few_variables/alpoge_new_routes_20261209/positive_genus_contact_gap.md)
+   proves the one-half ratio for unramified or disconnected abelian
+   lifts. Rational projected coordinates reduce infinite remaining
+   branches to rational or elliptic image curves. Focus on connected
+   ramified lifts in these cases. A moving tangency example shows why
+   generic pole choice alone does not make every moving family transverse.
    The [authenticated primary archive](audits/alpoge_source_recovery_20261209.md)
    now permits direct relative-abc and Vojta source checks; rational-pair
    injection supplies no algebraic decoding of the original witnesses.
@@ -87,6 +100,11 @@ for current counts; the older research sections below are historical.
    the full costs of the higher-exponent transfer before promoting a
    record. Continue smaller-carrier and actual-image pole routes for
    the more substantial 9- and 19-variable targets.
+   The [five-field-coordinate Kummer pair](../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_pair_obstruction.md)
+   admits explicit guarded points on varying twists and excludes the
+   original canonical odd-input pairs. It cannot replace the physical
+   elliptic point block without a new descent and squareclass-compatibility
+   proof; its five field coordinates are not five rational coordinates.
 5. **Checkpoint and review.** Keep completed proofs and exact checkers
    in dated packages, independently review decisive steps, and update
    main's records after checked integration. Coordinate scoped ownership

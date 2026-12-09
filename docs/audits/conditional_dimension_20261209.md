@@ -1,6 +1,21 @@
 # Conditional dimension research: lead audit, 9 December 2026
 
-## Accepted result and current limits
+## Current result and limits
+
+The completed continuation lowers the eleven-variable degree ceiling
+from 30,977 to **26,369**, conditional on Alpöge's and the retained
+arithmetic inputs. The current counts remain **11 unrestricted,
+47 quartic and 35 sextic**, including the input. The new 45- and
+46-coordinate quartic systems have integer completeness, but their
+global soundness is open. The requested nine-variable unrestricted
+and nineteen-variable quartic bounds have not been established.
+
+The sections below preserve the chronological checkpoints, proofs,
+independent reviews and exact verification scope. The fourth checkpoint
+proves the current degree record; the fifth and sixth contain the
+contact-height results, candidate systems and final route restrictions.
+
+## First checkpoint: degree 30,465
 
 The new three-term paired detector lowers the degree ceiling of the
 eleven-variable literal definition from 30,977 to **30,465**, conditional
@@ -526,3 +541,98 @@ carrier/pole architecture. The requested nine-variable unrestricted
 and nineteen-variable quartic bounds remain unproved. Completed
 conditional lemmas and explicit failures are integrated without
 promoting the incomplete defining systems.
+
+## Sixth checkpoint: close the curve-cap route and isolate the ramified gap
+
+This final scoped pass starts from
+`fa2a76c26c1d4429da6df6de0c393a7b67e2e27b`. Both of that exact
+head's CI runs passed: 48301199119 and 48301193230. The current
+record counts and degree bounds are unchanged by the following
+three additional results.
+
+1. The [fixed curve-family theorem](../../papers/conditional_few_variables/ico_mordell_obstruction_20261209/curve_family_caps.md)
+   extends the effective-Mordell obstruction beyond the ico sections.
+   A fixed smooth projective genus-at-least-two family over the
+   input/reference base admits a finite birational plane projection
+   of bounded degree after one base restriction. The plane coefficients
+   have height bounded linearly by the base height. The authenticated
+   plane-Mordell statement on all three affine charts, followed by
+   finite-map height comparison, therefore bounds every fixed rational
+   function on every rational fiber point linearly in that same height.
+   At true multiplication witnesses the physical numerator height grows
+   as `q m^2 h^2`, whereas the available base budget is
+   `O(1+log(1+|m|)+q h^2)`. This bounds the integer multiplier m.
+   The conic-charge version uses its retained ordinary-abc lower bound
+   and has the same conclusion. Proper exceptional base curves carry
+   only finitely many integer inputs by the original height anchor and
+   Siegel, so choosing only one reference per integer does not evade
+   the obstruction. The lead and quartic agent independently accepted
+   the complete proof and checked the exact effective-Mordell statement.
+   Its product-Kummer example is explicitly restricted to rational
+   base/numerator/charge guards, with no added condition on the terminal
+   BB witnesses. Higher-dimensional coupled fibers and genuinely new
+   pole predicates remain outside the theorem.
+2. The [Kummer-pair obstruction](../../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_pair_obstruction.md)
+   disproves the proposed replacement by
+   `r_e^2=(x-e)(y-e)`, for `e=0,d,-d`. It gives an infinite
+   off-diagonal family with both abscissas square and all displayed
+   nonzero guards, while the elliptic ordinate squareclass is nontrivial.
+   The decisive norm is
+   `n^4((n^4-11)^2-72)`: for every integer `n>=3`, its remaining
+   factor lies strictly between consecutive squares. The exact
+   `n=3` example also avoids the fixed-reference secant denominators.
+   Separately, the original full-point source at
+   `4c0436948d502f0290e9f2ed1018366a61a9d905` uses the step
+   `R_0=(1+rho,2rho)`. Its canonical pair has squareclass
+   `[x(U)x(V)]=[1+rho]^n`, so the proposed first row rejects every
+   odd input. This conclusion is not transferred to the older doubled
+   step. The lead read the pinned source and independently verified
+   the three identities with a separate symbolic implementation,
+   the exact quadratic-field values, and the norm inequality. The
+   height agent independently reviewed the full proof. The final
+   standard-library checker passes the identities and 17 nonzero
+   fixture guards. This is a chart obstruction, not a false input for
+   the complete detector or a general variable lower bound. Five
+   coordinates over the quadratic field are ten ordinary rational
+   coordinates before further justified sharing.
+3. The [positive-genus contact analysis](../../papers/conditional_few_variables/alpoge_new_routes_20261209/positive_genus_contact_gap.md)
+   proves an additional positive case: unramified or disconnected
+   lifts to the abelian product satisfy `delta/e>=1/2`.
+   For a connected lift with branch count r, the exact inequalities
+   are `e-q<=4g-4+r` and `2 delta>=e+1-r`.
+   The remaining possible loss is thereby identified. A generic
+   smooth elliptic family on the fixed Kummer surface has one persistent
+   double pole, with `e=6`, `q=5`, and `delta/e=5/6`.
+   It shows that shrinking the parameter surface does not automatically
+   make every moving family transverse, while providing no counterexample
+   to a useful small ratio. Actual rational projected coordinates also
+   give a sieve: infinitely many image points require a rational or
+   positive-rank elliptic normalization. The split-cover squareclass
+   descent and the ramified double-cover formula are proved explicitly.
+   The lead and unrestricted agent independently rederived all these
+   statements, including the branch normalization and the smoothness
+   calculation at infinity. The lead reopened Faltings's primary
+   finiteness theorem and its erratum. The supplied all-degrees Vojta
+   error has an uncontrolled discriminant coefficient depending on
+   field degree; it cannot be replaced by coefficient one in a proposed
+   arithmetic covering argument.
+
+The final source notes are frozen after independent review. The Kummer
+checker is included in CI; full local verification, README/inventory
+parity, the manifest and whitespace gates are run on the integration
+candidate. No PDF source changed. Exact final-head CI is tracked
+separately from the preceding successful checkpoint in the mailbox.
+
+The final local full-verification replay, README/inventory checker,
+Kummer checker and whitespace gate passed. The manifest now records
+3,599 publication files. The candidate is replayed after recording
+these results and regenerating the manifest; the exact published
+commit and CI runs are given in the final mailbox handoff.
+
+The next positive targets are the connected ramified contact cases over
+rational or elliptic image curves, with a precise exponent/precision
+budget, and a genuinely new small carrier or actual-image pole
+realization for the nine-variable route. The 45- and 46-coordinate
+quartics remain integer-complete candidates only. Neither requested
+threshold, fewer than ten unrestricted variables or fewer than twenty
+quartic variables, has been proved in this continuation.
