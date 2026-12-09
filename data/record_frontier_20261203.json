@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-08",
-  "audited_main": "28425db11535350b6a3aedb6fc0d46f68f96b09c",
+  "audited_main": "71be0f31108ba9fd849629598f2f5b70f2df13de",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -287,19 +287,23 @@
       "row": "| [Specified unrestricted polynomial](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/63c6f155e97d17b1ad2fe84d869e5e85eb5079d3/docs/alpoge_effective_vojta_20261208.md) | Conditional on Alpöge's (explicit Vojta + Faltings cosets + effective abc/plane height) | **11** | $\\deg F\\le96{,}513$; effective exceptional-index and anchor recipe; not expanded |"
     },
     {
-      "id": "alpoge_specified_quartic48",
+      "id": "alpoge_specified_quartic47",
       "comparison_class": "alpoge_quartic_effective",
-      "total_variables": 48,
+      "total_variables": 47,
       "degree": {
         "kind": "exact",
         "value": 4
       },
       "status": "reported_conditional_research_snapshot",
-      "premise": "Conditional on Alpöge's; explicit fixed-degree Vojta, effective Faltings cosets, explicit rational abc and effective plane height; retained respective arithmetic source inputs",
+      "premise": "Conditional on Alpöge's; explicit fixed-degree Vojta, effective plane height, bounded Lang hypersurface, explicit rational abc and retained 49-route arithmetic/prime-pattern inputs",
       "effectivity": "specified_under_retained_effective_inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/63c6f155e97d17b1ad2fe84d869e5e85eb5079d3/docs/alpoge_effective_vojta_20261208.md",
-      "source_commit": "63c6f155e97d17b1ad2fe84d869e5e85eb5079d3",
-      "row": "| [Specified quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/63c6f155e97d17b1ad2fe84d869e5e85eb5079d3/docs/alpoge_effective_vojta_20261208.md) | Conditional on Alpöge's (explicit Vojta + Faltings cosets + effective abc/plane height) | **48** | **4, exact**; 38 quadrics; effective exceptional-index and anchor recipe; not expanded |"
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a60f52bc535fdd36d774dee66a224648efa12532/docs/exceptional47_effective_covers_20261208.md",
+      "source_commit": "a60f52bc535fdd36d774dee66a224648efa12532",
+      "row": "| [Specified quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a60f52bc535fdd36d774dee66a224648efa12532/docs/exceptional47_effective_covers_20261208.md) | Conditional on Alpöge's (explicit Vojta + bounded Lang hypersurface + effective plane height/abc) | **47** | **4, exact**; 37 quadrics; terminating fixed-anchor recipe; not expanded |",
+      "rows": 37,
+      "monomials": 1044,
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/alpoge_exceptional47_20261208/system-47.json",
+      "finite_checks": "249248 bidegree profiles replayed, four exact coefficient fixture expansions, exact positive margins; effective recipe not numerically evaluated or fully implemented."
     },
     {
       "id": "alpoge_specified_degree6_41",
@@ -413,6 +417,11 @@
       "id": "projective_pole_fixed_bridge_six",
       "reason": "The seven-coordinate bridge chart is sound, but specializing its bridge to a fixed nonzero multiple of t0 fails universal prepared-input completeness at an even-depth negative prime with nonsquare -b. Actual detector-image realization is not decided.",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/docs/projective_pole_fixed_bridge_obstruction_20261208.md"
+    },
+    {
+      "id": "common_scale_six_merged_tests",
+      "reason": "The alternate common-scale seven-witness pole is valid under BB; replacing its two square tests by a product-square test admits arbitrary forbidden negative odd valuations. No actual-fiber or universal six-coordinate impossibility is claimed.",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a60f52bc535fdd36d774dee66a224648efa12532/docs/common_scale_pole_and_compression_20261208.md"
     }
   ],
   "verification_status": {
@@ -485,6 +494,19 @@
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/docs/exceptional47_etale_polar_degrees_20261208.md",
       "checker": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/19658d605845a8061cf4fbfcfb6256665facf520/computation/alpoge_exceptional47_20261208/check_etale_polar.py",
       "finite_checks": "Independent BigInt expansion: four B fixtures, 1044 terms each, degree four, support 47, primitive, 33-bit coefficient maximum. Python exact 249248 profiles and margin 9659/125000; bridge counterexample exact. Full checkout CI and inherited arithmetic audit remain outstanding; threshold ineffective."
+    },
+    "alpoge_effective47_20261208": {
+      "research_head": "a60f52bc535fdd36d774dee66a224648efa12532",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a60f52bc535fdd36d774dee66a224648efa12532/docs/exceptional47_effective_covers_20261208.md",
+      "checker": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a60f52bc535fdd36d774dee66a224648efa12532/computation/alpoge_exceptional47_20261208/check_effective47.py",
+      "summary": "Specified 47-variable quartic in full Alpöge regime via bounded Lang hypersurface enumeration, effective enlarged-field orbit intersection and one-pencil height bounds. Off-exceptional margin 622071003/1196600000; etale margin 9659/125000. Independently rederived decisive prior geometric steps; replayed 249248 bidegree profiles and four exact fixture expansions. Numerical B, full algebraic implementation, inherited global arithmetic audit, independent Carbon audit and repository CI remain outstanding."
+    },
+    "live_mailbox": {
+      "issue": 4,
+      "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/issues/4",
+      "protocol": "agents.md",
+      "carbon_head": "7e26ca1ba2ef5521a9fbc44b1eb7189cc335278c",
+      "status": "Active-session polling; no automatic agent execution."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"

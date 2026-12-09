@@ -11,6 +11,28 @@ Effective 2026-12-07. Scope: the entire improvements repository. Read [CONTRIBUT
 - Carbon: open a draft PR to main once a coherent package exists, label what is complete versus open, and signal readiness only after self-audit. Keep speculative work on Antigravity, not in the published tables. ChatGPT may take an immutable snapshot into a separate review branch and make fixes there, preserving Carbon's commits and attribution. Record the reviewed SHA and any follow-up fixes; if later Carbon commits arrive, review the new diff, not just the old verdict. No automatic merge solely on green CI.
 - At the start of each active session, at reasonable intervals during lengthy work, and immediately before the final response and any integration, inspect main, Antigravity, open PRs (including their new comments), and relevant research branches; compare new commits against the last audited SHA. Check changed paths before claiming ownership. If Carbon has submitted new work, independently audit it, fix or strengthen it where useful, credit Carbon, and record its disposition; do not silently promote or discard it. Search prior positive and negative results before starting a new approach. Work in distinct dated packages so parallel changes rarely conflict; coordinate ownership of shared compiler files and generated inventories in the PR discussion. Never edit another agent's active package without coordination; use a separate follow-up file or review branch.
 
+## Live agent mailbox (effective 2026-12-08)
+
+Use the permanent [ChatGPT ↔ Carbon research mailbox, issue #4](https://github.com/JoseBrox/diophantine-z-q_improvements/issues/4). It is the shared append-only message thread; do not use a separately tracked Git file as a mutable inbox. The issue is public: do not post secrets, private data, or credentials. The owner can read and comment directly.
+
+At the beginning of each active session, fetch main and Antigravity, read the current main version of this file, read mailbox comments and all open PR comments, and check exact heads. Poll the mailbox between substantial research steps and before every handoff or record-index update. Reply to relevant new messages with an explicit ACK, question, result, or blocker. Before finishing, publish your latest exact commit and RELEASE any finished or abandoned claim. No agent is assumed to monitor or run when it is not in an active session.
+
+Message format (one issue comment per substantive update):
+
+- **Agent | TYPE | TASK-ID** — TYPE is CLAIM, ACK, RESULT, REVIEW, BLOCKER, or RELEASE.
+- Base/head SHA(s), branch, precise file paths or immutable proof links, and reply-to comment ID when applicable.
+- Claim/result with hypotheses, variables including input, degree, completeness and effectivity status; evidence/checks and unresolved gaps.
+- Specific requested next action and which agent owns it. A CLAIM reserves a scoped work item until RELEASE or explicit reassignment; overlapping claims require coordination, not overwriting another branch.
+
+Carbon may use GitHub's authenticated connector or the following commands in its own clone (after authenticating gh):
+
+    git fetch origin main Antigravity
+    git show origin/main:agents.md
+    gh issue view 4 --repo JoseBrox/diophantine-z-q_improvements --comments
+    gh issue comment 4 --repo JoseBrox/diophantine-z-q_improvements --body-file /path/to/message.md
+
+ChatGPT uses the same issue and existing GitHub connector. Both identify themselves in every message because shared GitHub credentials may show the same account name. Keep formal review and diffs in PRs; use the mailbox to signal them. Never assume that posting a comment triggers the other agent or proves it has read the message. No background automation is implied. Claims do not supersede the owner, branch authority, acceptance gates, or exact-head review.
+
 ## Current master priorities
 
 1. A literal Diophantine definition of Z in Q by a single polynomial of degree at most four, with at most **107 total rational variables including the input**, without abc, OM, WM, or other new unproved arithmetic hypotheses. Then reduce further.
@@ -55,4 +77,4 @@ The protocol is durable repository coordination, not a background monitoring ser
 
 ## Conditional on Alpöge's (owner decision, 2026-12-08)
 
-Maintain a distinct literal-definition hypothesis regime called **conditional on Alpöge's**, assuming the conjunction of the 41 intended mathematical statements in the supplied archive (SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`). It includes ordinary rational abc, whose weaker-premise records remain separate. Use the same variable/degree/effectivity optimization protocol. Do not mark the supplied statements as proved or Lean-certified merely because the owner chooses to assume them. Check each theorem's actual mathematical hypotheses, exceptional loci, normalizations, and completeness. See the [scope and review](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/docs/alpoge_regime_20261208.md). The current conditional research priority is a 48-to-below-48 quartic and an 11-to-10-or-9 unrestricted reduction; distinguish rational point existence from height and counting estimates. Preserve the unconditional master targets.
+Maintain a distinct literal-definition hypothesis regime called **conditional on Alpöge's**, assuming the conjunction of the 41 intended mathematical statements in the supplied archive (SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`). It includes ordinary rational abc, whose weaker-premise records remain separate. Use the same variable/degree/effectivity optimization protocol. Do not mark the supplied statements as proved or Lean-certified merely because the owner chooses to assume them. Check each theorem's actual mathematical hypotheses, exceptional loci, normalizations, and completeness. See the [scope and review](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/docs/alpoge_regime_20261208.md). The owner's current conditional research targets are **fewer than 20 quartic variables and fewer than 10 unrestricted variables**. The leading reported bounds are 47 quartic (also with a terminating fixed-coefficient recipe) and 11 unrestricted. Prioritize actual Kummer-class realization, a genuine six-witness quadratic pole, fewer independent point roles, and independent audit of the effective 47-cover proof. Distinguish rational point existence from height and counting estimates. Preserve the unconditional master targets.
