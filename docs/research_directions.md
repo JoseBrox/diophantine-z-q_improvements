@@ -11,7 +11,7 @@ bundle-dependent results **conditional on Alpöge's**. The
 for current counts; the older research sections below are historical.
 
 1. **Reduce independent coordinates.** The current conditional counts
-   are 11 unrestricted, 46 quartic and 35 sextic (specified quartic 47). The new
+   are 11 unrestricted, 46 quartic and 35 sextic (specified quartic 46). The new
    [denominator-prime discard](../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
    lowers the unrestricted degree ceiling to 26,369 with the same eleven
    variables. A further count reduction needs a smaller carrier, a
@@ -100,7 +100,7 @@ for current counts; the older research sections below are historical.
    and ordered integer preparation. Its 46-coordinate eighth-power
    member now has a full conditional existence proof with the original
    p² comparison and margin 11/200; its 45-coordinate fourth-power
-   member remains open. Make the 46-variable parameter choice effective,
+   member remains open. The [effective 46 transfer](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/README.md) has made the parameter choice computable. The [carrier polar-surplus result](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/fourth_power_surplus.md) settles fourth-power soundness off the fixed contact curves, including source exceptional branches. The [direct product log lemma](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/direct_log_product.md) supplies a strict margin on the curve branches off a new higher-dimensional exceptional family. Eliminate those dominating exceptional families and evaluate the specified 46 coefficients if feasible,
    seek a stronger margin or new detector for 45, and continue the
    smaller-carrier and actual-image pole routes for the 9 and 19 targets.
    The [five-field-coordinate Kummer pair](../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_pair_obstruction.md)

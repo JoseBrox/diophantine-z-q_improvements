@@ -1,5 +1,7 @@
 # A 46-variable quartic: moving contact curves, gcd charge and a high-power anchor
 
+**Followup:** the [effective moving-contact transfer](../effective_moving_contacts_20261209/README.md) specifies the same 46-variable system by a terminating coefficient recipe under the explicit assumptions. See also its [fourth-power surplus](../effective_moving_contacts_20261209/fourth_power_surplus.md) and [direct log-product](../effective_moving_contacts_20261209/direct_log_product.md) partial results. The historical proof below uses only the qualitative statements.
+
 **Conditional theorem (conditional on Alpöge's and the retained arithmetic inputs).**
 There are two fixed monic quartics A,B with four distinct integer roots each,
 and a sufficiently large fixed integer B_anchor congruent to 1 modulo 8
