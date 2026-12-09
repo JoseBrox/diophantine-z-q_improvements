@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-09",
-  "audited_main": "b09bf83f462563bada9354b10cf592636a28e9fe",
+  "audited_main": "c247d4592f1df1a240748042c52933c338ae2a72",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -86,15 +86,15 @@
       "total_variables": 11,
       "degree": {
         "kind": "upper_bound",
-        "value": 137729
+        "value": 63745
       },
-      "status": "research_snapshot",
-      "premise": "Ordinary rational abc and retained paired-slope inputs; signed linear slope height",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/papers/conditional_few_variables/six_test_sum_20261125/linear_slope_anchor_20261208.md",
-      "row": "| [Few-variable family under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/papers/conditional_few_variables/six_test_sum_20261125/linear_slope_anchor_20261208.md) | Ordinary rational abc | **11** | **≤ 137,729** | Signed linear slope anchor; six-by-six contacts, paired comparisons and reciprocal gate; sufficiently large positive $B\\equiv0\\pmod8$, ineffective; snapshot | Not expanded |",
-      "source_commit": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "status": "reported_conditional_research_snapshot",
+      "premise": "Ordinary rational abc and retained paired-slope inputs. Fourth-power height anchor and comparison modulo p^3.",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/separator_23.md",
+      "row": "| [Few-variable family under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/separator_23.md) | Ordinary rational abc | **11** | **≤ 63,745** | Fourth-power anchor and comparison modulo $p^3$. Ineffective anchor | Not expanded |",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
       "effectivity": "ineffective",
-      "finite_checks": "Exact margin 1435058/2994003, degree ledger, 32 actual slope valuations and 160 dyadic-square fixtures passed."
+      "finite_checks": "64 valuation-box vertices per anchor, exact translated determinant ledger, 21,148 finite valuation profiles, 75 elliptic logarithmic-ratio fixtures. Neither the determinant nor the sufficient anchor was evaluated."
     },
     {
       "id": "abc_quartic49",
@@ -104,35 +104,37 @@
         "kind": "exact",
         "value": 4
       },
-      "status": "research_snapshot",
+      "status": "reported_conditional_research_snapshot",
       "premise": "Ordinary rational abc and same 50-route inputs; projective pole transfer",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/README.md",
-      "row": "| [Fewest quartic variables under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/README.md) | Ordinary rational abc; same 50-route inputs | **49** | **4, exact** | Snapshot; 39 quadrics, 1,030 monomials at tested $B$; sufficiently large $B\\equiv1\\pmod8$, ineffective | [Quadratic system](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/quadrics.json); not expanded |",
-      "source_commit": "1d39d9c48805e02d64073c06376a94c7af0ad939",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/README.md",
+      "row": "| [Fewest quartic variables under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/README.md) | Ordinary rational abc; same 50-route inputs | **49** | **4, exact** | Maximum coefficient 4,225 T⁴ at B=T⁴−16 for sufficiently large odd T. Ineffective anchor | [Quadratic system](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/system-49.json) |",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
       "effectivity": "ineffective",
-      "monomials": 1030,
+      "monomials": 1021,
       "rows": 39,
-      "expanded_kind": "coefficient_fixture_B1_B9_B65",
-      "finite_checks": "Two exact independent expansions agree parametrically and at B=1,9,65."
+      "expanded_kind": "exact_parameter_polynomials_and_four_specializations",
+      "finite_checks": "Exact parameter-polynomial expansion and coefficientwise dominance on the whole admissible ray. Two expansion orders, nine independent row pullbacks and four bit-length fixtures. 1021 monomials at each fixture. No sufficient anchor evaluated.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/system-49.json",
+      "coefficient_height": "4,225 T⁴, B=T^4-16 (odd T >= 5)"
     },
     {
-      "id": "abc_degree6_42",
-      "total_variables": 42,
+      "id": "abc_degree6_37",
+      "total_variables": 37,
       "comparison_class": "ordinary_abc_degree6_ineffective",
       "degree": {
         "kind": "exact",
         "value": 6
       },
-      "status": "research_snapshot",
+      "status": "reported_conditional_research_snapshot",
       "premise": "Ordinary rational abc and retained 47-route inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/README.md",
-      "row": "| [Degree-six tradeoff under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/README.md) | Ordinary rational abc; same 47-route inputs | **42** | **6, exact** | 22 quadratic and 10 cubic residuals; 1,127 fixture monomials; ineffective sufficient $B$ | [Coefficient system](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/system-42.json); not expanded |",
-      "source_commit": "0c05a15b68a615a2e01435e334f586a35a4d588d",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/README.md",
+      "row": "| [Degree-six tradeoff under abc](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/README.md) | Ordinary rational abc; same 47-route inputs | **37** | **6, exact** | 10 quadratic and 17 cubic residuals. Ineffective anchor | [Coefficient system](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/system-37.json) |",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
       "effectivity": "ineffective",
-      "rows": 32,
-      "monomials": 1127,
-      "finite_checks": "Two exact expansion algorithms agree at B=1,9,65,257; unchanged positive margin 9489463/23987988; no numerical defining B evaluated.",
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/system-42.json"
+      "rows": 27,
+      "monomials": 4168,
+      "finite_checks": "Primitive exact sextic. 4,168 monomials and 25-bit fixture height at B=1,9,65,257. Two full expansions and ten independent rational pullback fixtures. No sufficient anchor evaluated.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/system-37.json"
     }
   ],
   "additional_hypothesis_rows": [
@@ -226,14 +228,15 @@
       "total_variables": 11,
       "degree": {
         "kind": "upper_bound",
-        "value": 96513
+        "value": 30977
       },
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained paired-slope inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/papers/conditional_few_variables/six_test_sum_20261125/alpoge_denominator_anchor_20261208.md",
-      "row": "| [Few-variable family](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/c117791329f07140dc2502f62b3ed51244c0e660/papers/conditional_few_variables/six_test_sum_20261125/alpoge_denominator_anchor_20261208.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **11** | $\\deg F\\le96{,}513$; ineffective shift; signed slope denominator bound |",
-      "source_commit": "c117791329f07140dc2502f62b3ed51244c0e660",
-      "effectivity": "ineffective"
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/separator_23.md",
+      "row": "| [Few-variable family](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/separator_23.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **11** | $\\deg F\\le 30{,}977$, Two free contact positions and separation at 23. Ineffective anchor |",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
+      "effectivity": "ineffective",
+      "finite_checks": "64 valuation-box vertices per anchor, exact translated determinant ledger, 21,148 finite valuation profiles, 75 elliptic logarithmic-ratio fixtures. Neither the determinant nor the sufficient anchor was evaluated."
     },
     {
       "id": "alpoge_quartic47",
@@ -245,33 +248,34 @@
       },
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained 49-route arithmetic/prime-pattern inputs (separate weak Lang follows by the big canonical divisor argument)",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/docs/exceptional47_triple_polar_20261209.md",
-      "row": "| [Trace-compressed quartic: triple polar bound](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/docs/exceptional47_triple_polar_20261209.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **47** | **4, exact**; 37 quadrics; ineffective shift |",
-      "source_commit": "0c05a15b68a615a2e01435e334f586a35a4d588d",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/README.md",
+      "row": "| [Quartic with linear coefficient growth](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/README.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **47** | **4, exact**. Maximum coefficient 19,208 T⁴ + 8 T² at B=T⁴−16 for sufficiently large odd T. Ineffective anchor |",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
       "effectivity": "ineffective",
       "rows": 37,
-      "monomials": 1044,
-      "finite_checks": "Previously checked 37 quadrics/1044 monomials at four fixtures; 420276 relaxed triple-polar degree profiles; exact etale margin 629823/1000000; no defining B evaluated.",
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/alpoge_exceptional47_20261208/system-47.json"
+      "monomials": 1041,
+      "finite_checks": "Exact parameter-polynomial expansion and coefficientwise dominance on the whole admissible ray. Two expansion orders, nine independent row pullbacks and four bit-length fixtures. 1041 monomials at each fixture. No sufficient anchor evaluated.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/system-47.json",
+      "coefficient_height": "19,208 T⁴ + 8 T², B=T^4-16 (odd T >= 3)"
     },
     {
-      "id": "alpoge_degree6_40",
+      "id": "alpoge_degree6_35",
       "comparison_class": "alpoge_degree6_ineffective",
-      "total_variables": 40,
+      "total_variables": 35,
       "degree": {
         "kind": "exact",
         "value": 6
       },
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's; ordinary abc, fixed-degree Vojta and retained 42-route inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/README.md",
-      "row": "| [Common-scale sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/README.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **40** | **6, exact**; 30 residuals; ineffective shift |",
-      "source_commit": "0c05a15b68a615a2e01435e334f586a35a4d588d",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/README.md",
+      "row": "| [Common-scale sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/README.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **35** | **6, exact**. 8 quadratic and 17 cubic residuals. Ineffective anchor |",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
       "effectivity": "ineffective",
-      "rows": 30,
-      "monomials": 1125,
-      "finite_checks": "Two exact expansion algorithms agree at B=1,9,65,257; unchanged positive margin 2396389/7931964; no numerical defining B evaluated.",
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/system-40.json"
+      "rows": 25,
+      "monomials": 4168,
+      "finite_checks": "Primitive exact sextic. 4,168 monomials and 25-bit fixture height at B=1,9,65,257. Two full expansions and ten independent rational pullback fixtures. No sufficient anchor evaluated.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/system-35.json"
     },
     {
       "id": "alpoge_specified_unrestricted11",
@@ -279,14 +283,15 @@
       "total_variables": 11,
       "degree": {
         "kind": "upper_bound",
-        "value": 96513
+        "value": 30977
       },
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's; explicit fixed-degree Vojta, effective Faltings cosets, explicit rational abc and effective plane height; retained respective arithmetic source inputs",
       "effectivity": "specified_under_retained_effective_inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/63c6f155e97d17b1ad2fe84d869e5e85eb5079d3/docs/alpoge_effective_vojta_20261208.md",
-      "source_commit": "63c6f155e97d17b1ad2fe84d869e5e85eb5079d3",
-      "row": "| [Specified unrestricted polynomial](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/63c6f155e97d17b1ad2fe84d869e5e85eb5079d3/docs/alpoge_effective_vojta_20261208.md) | conditional on Alpöge's (explicit Vojta + Faltings cosets + effective abc/plane height) | **11** | $\\deg F\\le96{,}513$; effective exceptional-index and anchor recipe; not expanded |"
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/separator_23.md",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
+      "row": "| [Specified unrestricted polynomial](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/separator_23.md) | conditional on Alpöge's (explicit Vojta + Faltings cosets + effective abc/plane height) | **11** | $\\deg F\\le 30{,}977$, Two free contact positions and separation at 23. Terminating fixed-anchor recipe |",
+      "finite_checks": "64 valuation-box vertices per anchor, exact translated determinant ledger, 21,148 finite valuation profiles, 75 elliptic logarithmic-ratio fixtures. Neither the determinant nor the sufficient anchor was evaluated."
     },
     {
       "id": "alpoge_specified_quartic47",
@@ -299,18 +304,19 @@
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's; explicit fixed-degree Vojta, effective plane height, explicit rational abc and retained 49-route arithmetic/prime-pattern inputs; bounded Lang hypersurface no longer needed",
       "effectivity": "specified_under_retained_effective_inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/docs/audits/carbon_effective47_20261209.md",
-      "source_commit": "0c05a15b68a615a2e01435e334f586a35a4d588d",
-      "row": "| [Specified quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/docs/audits/carbon_effective47_20261209.md) | conditional on Alpöge's (explicit Vojta + effective plane height/abc) | **47** | **4, exact**; 37 quadrics; terminating fixed-anchor recipe; not expanded |",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/README.md",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
+      "row": "| [Specified quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/README.md) | conditional on Alpöge's (explicit Vojta + effective plane height/abc) | **47** | **4, exact**. Maximum coefficient 19,208 T⁴ + 8 T² at B=T⁴−16 for sufficiently large odd T. Terminating recipe |",
       "rows": 37,
-      "monomials": 1044,
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/alpoge_exceptional47_20261208/system-47.json",
-      "finite_checks": "Carbon independently reviewed effective 47 and fixture expansions; lead review repairs cofinal-coupling argument; 420276 relaxed polar profiles, exact margins; numerical B and full implementation outstanding."
+      "monomials": 1041,
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/quartics/system-47.json",
+      "finite_checks": "Exact parameter-polynomial expansion and coefficientwise dominance on the whole admissible ray. Two expansion orders, nine independent row pullbacks and four bit-length fixtures. 1041 monomials at each fixture. No sufficient anchor evaluated.",
+      "coefficient_height": "19,208 T⁴ + 8 T², B=T^4-16 (odd T >= 3)"
     },
     {
-      "id": "alpoge_specified_degree6_40",
+      "id": "alpoge_specified_degree6_35",
       "comparison_class": "alpoge_degree6_effective",
-      "total_variables": 40,
+      "total_variables": 35,
       "degree": {
         "kind": "exact",
         "value": 6
@@ -318,13 +324,13 @@
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's; explicit fixed-degree Vojta, explicit rational abc and effective plane height; retained respective arithmetic source inputs",
       "effectivity": "specified_under_retained_effective_inputs",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/README.md",
-      "source_commit": "0c05a15b68a615a2e01435e334f586a35a4d588d",
-      "row": "| [Specified sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/README.md) | conditional on Alpöge's (explicit Vojta + effective abc/plane height) | **40** | **6, exact**; 20 quadratic + 10 cubic residuals; fixed anchor recipe; not expanded |",
-      "rows": 30,
-      "monomials": 1125,
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/computation/common_scale_sextics_20261209/system-40.json",
-      "finite_checks": "Two exact expansion algorithms agree at B=1,9,65,257; same terminating anchor recipe; no numerical defining B evaluated."
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/README.md",
+      "source_commit": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
+      "row": "| [Specified sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/README.md) | conditional on Alpöge's (explicit Vojta + effective abc/plane height) | **35** | **6, exact**. 8 quadratic and 17 cubic residuals. Terminating fixed-anchor recipe |",
+      "rows": 25,
+      "monomials": 4168,
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/59edc07239d0aa0e7f0267c2995eec3b719f3f44/computation/affine_contact_width_20261209/sextics/system-35.json",
+      "finite_checks": "Primitive exact sextic. 4,168 monomials and 25-bit fixture height at B=1,9,65,257. Two full expansions and ten independent rational pullback fixtures. No sufficient anchor evaluated."
     }
   ],
   "undecidability_ledger": "undecidability/frontier_20261202_mixed_poles.json",
@@ -519,6 +525,12 @@
       "audit": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/docs/audits/carbon_effective47_20261209.md",
       "carbon_head": "e889273c9a097f172772469d3e4bd5ac1185d40d",
       "summary": "42 ordinary-abc and 40 conditional-on-Alpöge sextics, five-witness cubic pole; 8 exact coefficient expansion fixtures, full support and primitive. Triple polar factor 3, 420276 finite relaxed profiles, exact pencil and height margins; effective Vojta replaces separate Lang premise. Carbon independent effective-47 audit accepted with corrected coupled-slope radical proof/scope. No new quartic or unrestricted width; numerical defining B, full algebraic implementation, inherited global arithmetic audit, independent new-proof review and repository CI outstanding."
+    },
+    "affine_contact_width_20261209": {
+      "source": "59edc07239d0aa0e7f0267c2995eec3b719f3f44",
+      "obstructions": "ad70d9067508d0dee6ae21c486421c0952a74485",
+      "literal_table_rows": 19,
+      "checked": "Pinned input hashes, both degree ledgers, all coefficient expansions, rational pullbacks, and local/global obstruction certificates. Root README verifier and full legacy Python verification passed; neither is an independent proof of the retained arithmetic or conjectures."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
