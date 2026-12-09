@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-09",
-  "audited_main": "e6686e82c5ec4292dd9b36657158d66c937cc5fb",
+  "audited_main": "d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -447,12 +447,18 @@
       "id": "rational_branch_uniform_two_sevenths_20261209",
       "reason": "Explicit rational branches on etale pullbacks approach polar ratio three from above. Rational descent alone cannot justify a uniform height contraction at most 2/7. Membership of these examples in the actual exceptional locus or receiver is not established.",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7f75841c147df5b5a7acd1f0a879231fc6868a3c/papers/conditional_few_variables/alpoge_new_routes_20261209/README.md"
+    },
+    {
+      "id": "four_by_four_contact_exceptional_curves_20261209",
+      "reason": "Positive reduced-polar absorption and Vojta estimate hold off the contact exceptional set. A degree-one rational section exists even for some geometrically nonisogenous split quartic factors and covers every rational center M>4. No elimination of all actual exceptional tuples or complete revised witness construction has been proved.",
+      "proof": "papers/conditional_few_variables/alpoge_new_routes_20261209/contact_followup.md",
+      "counterexample": "papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md"
     }
   ],
   "verification_status": {
-    "main_latest_run": 47941982445,
-    "main_readme_checker": "passed on 8b3e2f6",
-    "main_full_CI": "v81 passed; legacy v80 two-row assertion failed. v80 selector updated to use the live comparison classes while preserving historical checks; replay pending.",
+    "main_latest_run": 48284445345,
+    "main_readme_checker": "PASS on d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e; follow-up candidate also passed locally",
+    "main_full_CI": "PASS on the recorded exact head in both runs 48284445345 and 48284438850, including the formerly failing v80 gate; consult GitHub Actions for subsequent heads.",
     "sun_li_branch_run": 46930711976,
     "folded_finite_checks": "passed",
     "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py",
@@ -556,8 +562,34 @@
       "readme_verification": "PASS after record synchronization: 19 current record rows and the model/interpretation/undecidability ledgers",
       "new_finite_checks": "12 quadratic-field fixtures; 3240 exact valuation fixtures; 64 separator vertices;10 scaled norm obstructions and 2 progression members; two independent prime enumerations, 10 torsion-stratum counts and exact five-torsion identities; 200 elliptic local lifts at four split primes",
       "scope": "Degree ceiling 30,465 in the same 11 variables conditional on Alpöge's. Counts 47 quartic and 35 sextic unchanged. Three scoped obstructions and rational descent accepted. Full inherited arithmetic audit, numerical sufficient anchor and determinant expansion remain outstanding.",
-      "exact_head_ci": "Pending for the forthcoming main record integration; no new CI success claimed"
-    }
+      "exact_head_ci": {
+        "commit": "d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e",
+        "runs": [
+          48284445345,
+          48284438850
+        ],
+        "conclusion": "success"
+      }
+    },
+    "conditional_dimension_followup_20261209": {
+      "base_main": "d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e",
+      "audit": "docs/audits/conditional_dimension_20261209.md",
+      "proofs": [
+        "papers/conditional_few_variables/reduction_under10_20261209/fourth_order_pair.md",
+        "papers/conditional_few_variables/alpoge_new_routes_20261209/contact_followup.md",
+        "papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md"
+      ],
+      "finite_checks": "23590 mixed profiles, 720 formal profiles, 27 exact elliptic fixtures; 237731 pole profiles, 235265 degree triples, 5 blowup identities, 19655 rational fixtures; Laurent section identities and two independent point counts for each of two curves",
+      "scope": "Proved p^4 local comparison, geometric reduced-pole surplus p-q>=2d, uniform denominator transfer and off-exceptional fixed-degree-Vojta contact estimate. Explicit degree-one Kummer section disproves a nonisogeny-only exception argument. Counts and record degrees unchanged; actual contact exceptional curves and ordered realization remain open.",
+      "exact_head_ci": "Not started when this commit was prepared; query GitHub Actions for this exact head. The preceding integration passed both runs.",
+      "local_full_verification": "PASS: scripts/verify.py --full and all three new exact checkers"
+    },
+    "superseded_main_ci_before_20261209": {
+      "run": 47941982445,
+      "readme": "passed on 8b3e2f6",
+      "status": "v81 passed; legacy v80 two-row assertion failed. v80 selector updated to use the live comparison classes while preserving historical checks; replay pending."
+    },
+    "main_verified_sha": "d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e"
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
 }

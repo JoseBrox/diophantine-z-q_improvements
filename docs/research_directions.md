@@ -33,6 +33,15 @@ for current counts; the older research sections below are historical.
    a sharper statement on its actual exceptional branches or a
    different height argument. Apply relative abc and effective Mordell
    only after checking their actual hypotheses.
+   The [reduced-pole continuation](../papers/conditional_few_variables/alpoge_new_routes_20261209/contact_followup.md)
+   now supplies a different positive margin through \(p-q\ge2d\)
+   and a four-by-four estimate off the contact exceptional set.
+   Removing that exceptional set is a substantive remaining step:
+   an [explicit degree-one section](../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md)
+   exists for some split quartics with geometrically nonisogenous
+   elliptic factors. The [comparison modulo p to the fourth power](../papers/conditional_few_variables/reduction_under10_20261209/fourth_order_pair.md)
+   improves local precision, but does not supply the missing global
+   contact estimate or a smaller quartic circuit.
 4. **Compile a complete quartic.** The
    [two-linear local cancellation](../computation/conditional_quartic_reduction_20261209/README.md)
    occurs on actual elliptic chart points at infinitely many primes and

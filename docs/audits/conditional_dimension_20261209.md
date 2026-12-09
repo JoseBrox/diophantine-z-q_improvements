@@ -120,3 +120,76 @@ fiber. A different contact construction must also control its actual
 exceptional branches; the sharpness examples cannot simply be declared
 absent. Preserve the separate ordinary-abc and no-added-conjecture
 tracks while pursuing those changes.
+
+## Second checkpoint: stronger estimates and the remaining contact gap
+
+The continuation after main
+`d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e` adds three completed
+results. The variable counts and the degree-30,465 record are unchanged.
+
+1. The [fourth-order paired comparison](../../papers/conditional_few_variables/reduction_under10_20261209/fourth_order_pair.md)
+   replaces the error test by
+   \((XS_U-S_H)^2x(H)x(U)\). Its all-depth argument handles
+   arbitrary input valuation, mixed formal and two-torsion reductions,
+   zero errors and reference indices divisible by the consumed prime.
+   It gives \(X-m\in p^4\mathbf Z_p\), with the original
+   ordered preparation and no additional ordinary coordinate. Its
+   quartic compilation is a separate problem; the direct proposed
+   lift adds registers, so no quartic saving is claimed.
+2. The [reduced-polar theorem](../../papers/conditional_few_variables/alpoge_new_routes_20261209/contact_followup.md)
+   proves \(p-q\ge2d\) for \(g=f^4+f^2r\), where
+   \(d\) is the total polar bidegree of \(f\), \(p\) the
+   polar bidegree of \(g\), and \(q\) its reduced-pole
+   bidegree. Together with \(2Q_g\le D_g+D_f\), this yields
+   \(2(p-q)-(5/2)d\ge(3/10)p\). The denominator radical of
+   \(B+8g\) is bounded by the fixed reduced-pole height,
+   uniformly in positive integral \(B\). The actual positive
+   scalar supplies the required uniform lower height bound. A
+   resolved four-by-four Kummer contact calculation gives the desired
+   radical estimate **off its proper Vojta exceptional set**, with
+   a uniform positive absorption margin. Its exceptional curves and
+   the revised ordered witness construction are still unresolved.
+3. The [explicit Kummer section](../../papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md)
+   shows why nonisogeny alone cannot remove those exceptions. The
+   split quartics \((x^2-1)(x^2-64)\) and
+   \((y^2-961)(y^2-1024)\) agree on
+   \(x=t-240/t,\ y=t+240/t\). Thus their product is a square
+   and their normalized sum is \(t-16\), covering every
+   rational center greater than four on the nonzero contact open.
+   Both associated elliptic curves have good ordinary reduction at
+   13, with counts 8 and 16 and different geometric endomorphism
+   fields. This proves geometric nonisogeny. It is not a full false
+   witness for any defining polynomial, and it does not exclude
+   every choice of quartics.
+
+The lead independently checked the decisive local cases, divisor counts,
+both blowups at each sum-pencil base point, positivity and denominator
+normalizations, the Laurent section identity and the two finite-field
+counts. The unrestricted agent independently reviewed the reduced-polar
+and Kummer contact argument. Both the quartic and height-route agents
+independently reviewed the fourth-order comparison, including the
+nonunit-input and index-divisibility cases. The finite-field endomorphism statements in
+Sutherland's cited lecture were reopened and checked, including the
+distinction between the base-field and geometric endomorphism algebras.
+
+Additional exact checks pass: 23,590 mixed local profiles, 720 formal
+profiles and 27 rational elliptic fixtures for the comparison; 237,731
+pole profiles, 235,265 degree triples, five blowup identities and 19,655
+rational height fixtures for the contact estimates; and independent
+enumerations of both finite-field point counts for the section. These
+checks supplement the proofs and have their precise scope printed in
+their outputs.
+
+The six-coordinate rational quotient source was also re-examined. Its
+existing CRT theorem gives actual false inputs with arbitrarily large
+quotient indices. A complete growth constraint costing at most three
+additional ordinary coordinates would reach nine, but no such relation
+has been obtained. Effective height bounds cannot replace its missing
+rational-realization proof. The basic eight-by-four simple-contact
+inequalities likewise do not provide the new four-by-four estimate on
+all slopes. Neither shortcut is promoted to a record.
+
+Both GitHub Actions runs on the first integration head passed, including
+the new mathematical checks and the repository's existing gates. Exact
+run IDs are 48284445345 and 48284438850. Subsequent-head verification is
+recorded separately; this success is not a claim about a later commit.
