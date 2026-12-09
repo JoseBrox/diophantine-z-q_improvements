@@ -2,6 +2,8 @@
 
 For each odd integer T≥3 put B=T⁴−16. At this anchor the integer quartics in this directory have exactly the input projections of the [47-variable parent](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2b6030a9d58e9f1e6ec63a0914a709f4e29245e3/computation/alpoge_exceptional47_20261208/system-47.json) and the [49-variable parent](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d39d9c48805e02d64073c06376a94c7af0ad939/computation/abc_projective49_20261208/README.md), respectively. Both new coefficient heights are at most **518,401(B+16)**. In each original polynomial the constant coefficient alone is at least B², and the maximum is O(B²). Thus the leading asymptotic bit cost per log₂B is reduced from two to one. The 47 conclusion inherits the [conditional 47-variable theorem and updated fixed-parameter audit](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0c05a15b68a615a2e01435e334f586a35a4d588d/docs/audits/carbon_effective47_20261209.md). The 49 conclusion inherits the ordinary-abc theorem and its retained inputs. No conjecture is needed for either algebraic transfer.
 
+The [additional diagonal normalization](linear_height/README.md) gives exact height 9B+151 in both widths on explicit arithmetic progressions of these same anchors.
+
 ## Coordinate identities
 
 Use the original A=M+16 and contact coordinates x=A−z, y=A+z. Write x=x′−4 and y=y′+4. Their inverse gives M=(x′+y′)/2−16 and z=(y′−x′+8)/2. At either contact with root t=−4 or 4, write r_old=r+16 and s_old=k+65r+256. The square and fourth-power equations become

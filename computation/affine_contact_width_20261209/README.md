@@ -10,7 +10,7 @@ All widths count every rational variable, including the input. The constructions
 
 The [signed quadratic height anchor](signed_anchor.md), [two free contact positions](two_contacts.md), [ordinary fourth-power anchor and comparison modulo p³](ordinary_fourth_powers.md), and [separator at 23](separator_23.md) give the unrestricted coefficient prescriptions. The signed anchor gives a terminating choice of coefficients under the explicit hypotheses. The ordinary-abc threshold remains ineffective. The determinant has not been expanded.
 
-The [quartic coefficient systems](quartics/README.md) give exact maximum coefficients 19,208 T⁴+8 T² and 4,225 T⁴ at B=T⁴−16 for odd T≥5. The old maximum grows quadratically at the same anchor. The [sextic coefficient systems](sextics/README.md) eliminate five coordinates from each parent and preserve every rational fiber at its original anchor. The 47- and 35-variable fixed-anchor recipes inherit their parents' explicit inputs. No numerical defining threshold was computed.
+The [quartic coefficient systems](quartics/linear_height/README.md) at widths 47 and 49 both have exact maximum coefficient 9B+151 for B=T⁴−16, with T=63S and T=9S respectively and odd S≥3. The original maxima grow quadratically at the same anchors. The [sextic coefficient systems](sextics/README.md) eliminate five coordinates from each parent and preserve every rational fiber at its original anchor. The 47- and 35-variable fixed-anchor recipes inherit their parents' explicit inputs. No numerical defining threshold was computed.
 
 ## What prevents a nine-variable conclusion here
 
