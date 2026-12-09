@@ -43,4 +43,7 @@ The two replay algorithms collect identical parameter-polynomial coefficients. A
 
 ## Returning to degree four
 
-The [height of the leading cubic ideal](leading_cubics/README.md) is exactly ten in both systems. The [height-ten components](leading_cubics/eleven_helpers.md) show that reproducing each residual by a quadratic polynomial using auxiliary coordinates that are quadratic polynomials in the old coordinates costs at least eleven such coordinates. The lower bounds of 46 and 48 total variables apply only to this direct conversion.
+The [height of the leading cubic ideal](leading_cubics/README.md) is exactly ten in both systems. The [component and syzygy argument](leading_cubics/twelve_helpers.md) shows that reproducing each residual by a quadratic polynomial using auxiliary coordinates that are quadratic polynomials in the old coordinates costs at least twelve such coordinates. The lower bounds of 47 and 49 total variables apply only to this direct conversion.
+
+
+Even if the individual rows may change, a [quartic expression reproducing the entire sextic polynomial](leading_cubics/ambient_quartic.md) using quadratic auxiliary coordinates needs at least ten such coordinates. A rational ten-dimensional linear section whose reduction modulo five is smooth gives the bound.
