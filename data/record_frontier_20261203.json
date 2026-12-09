@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-09",
-  "audited_main": "d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e",
+  "audited_main": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -452,13 +452,15 @@
       "id": "four_by_four_contact_exceptional_curves_20261209",
       "reason": "Positive reduced-polar absorption and Vojta estimate hold off the contact exceptional set. A degree-one rational section exists even for some geometrically nonisogenous split quartic factors and covers every rational center M>4. No elimination of all actual exceptional tuples or complete revised witness construction has been proved.",
       "proof": "papers/conditional_few_variables/alpoge_new_routes_20261209/contact_followup.md",
-      "counterexample": "papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md"
+      "counterexample": "papers/conditional_few_variables/alpoge_new_routes_20261209/kummer_section_counterexample.md",
+      "positive_followup": "papers/conditional_few_variables/alpoge_new_routes_20261209/low_degree_sections.md",
+      "remaining_gap": "Rational sections and bisections can be excluded for selected split quartics. Other exceptional curves, the complete contact scalar, and ordered real/dyadic/foreign-prime/pole realization remain unresolved."
     }
   ],
   "verification_status": {
-    "main_latest_run": 48284445345,
-    "main_readme_checker": "PASS on d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e; follow-up candidate also passed locally",
-    "main_full_CI": "PASS on the recorded exact head in both runs 48284445345 and 48284438850, including the formerly failing v80 gate; consult GitHub Actions for subsequent heads.",
+    "main_latest_run": 48289185884,
+    "main_readme_checker": "PASS on 7d4cd8f33c1399a671d3aef551c8e9d833d43cce; later candidates checked separately",
+    "main_full_CI": "PASS on the recorded exact head in both runs 48289185884 and 48289181425; consult GitHub Actions for subsequent heads.",
     "sun_li_branch_run": 46930711976,
     "folded_finite_checks": "passed",
     "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py",
@@ -536,7 +538,7 @@
       "issue": 4,
       "url": "https://github.com/JoseBrox/diophantine-z-q_improvements/issues/4",
       "protocol": "agents.md",
-      "carbon_head": "7e26ca1ba2ef5521a9fbc44b1eb7189cc335278c",
+      "carbon_head": "e889273c9a097f172772469d3e4bd5ac1185d40d",
       "status": "Active-session polling; no automatic agent execution."
     },
     "common_scale_triple_polar_20261209": {
@@ -581,7 +583,14 @@
       ],
       "finite_checks": "23590 mixed profiles, 720 formal profiles, 27 exact elliptic fixtures; 237731 pole profiles, 235265 degree triples, 5 blowup identities, 19655 rational fixtures; Laurent section identities and two independent point counts for each of two curves",
       "scope": "Proved p^4 local comparison, geometric reduced-pole surplus p-q>=2d, uniform denominator transfer and off-exceptional fixed-degree-Vojta contact estimate. Explicit degree-one Kummer section disproves a nonisogeny-only exception argument. Counts and record degrees unchanged; actual contact exceptional curves and ordered realization remain open.",
-      "exact_head_ci": "Not started when this commit was prepared; query GitHub Actions for this exact head. The preceding integration passed both runs.",
+      "exact_head_ci": {
+        "commit": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
+        "runs": [
+          48289185884,
+          48289181425
+        ],
+        "conclusion": "success"
+      },
       "local_full_verification": "PASS: scripts/verify.py --full and all three new exact checkers"
     },
     "superseded_main_ci_before_20261209": {
@@ -589,7 +598,31 @@
       "readme": "passed on 8b3e2f6",
       "status": "v81 passed; legacy v80 two-row assertion failed. v80 selector updated to use the live comparison classes while preserving historical checks; replay pending."
     },
-    "main_verified_sha": "d73b1992ed1a1d2c769fdd395fdc11141fc6dd7e"
+    "main_verified_sha": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
+    "conditional_dimension_completion_20261209": {
+      "base_main": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
+      "proofs": [
+        "papers/conditional_few_variables/alpoge_new_routes_20261209/low_degree_sections.md",
+        "papers/conditional_few_variables/contact_reconstruction_limits_20261209/README.md",
+        "docs/audits/alpoge_source_recovery_20261209.md",
+        "papers/conditional_few_variables/arbitrary_precision_pair_20261209/README.md"
+      ],
+      "scope": "Proved existence and terminating selection of split quartics without nonboundary rational sum sections or bisections. Proved earlier-data descent for rational and finite algebraic contact reconstructions on infinitely many canonical inputs. Primary archive recovered with exact authorized SHA256; relative abc, Vojta, and rational-pair injection directly reviewed. No variable-count reduction or complete new contact receiver claimed. Arbitrary fixed p^(4N+4) comparison precision and deletion of the input multiplier and shared scalar guard in the same 11 ordinary variables; no improved degree or quartic compilation claimed.",
+      "checks": "Tan intersection ledger; exact elliptic doubles and short-model transforms; two independent counts at23; Laurent quartic transformations; independent proof audits. Local full verification and exact-head CI recorded at integration. Jet identities N=0..8; 540 finite tail fixtures;5808 parity fixtures,618 passing;2880 depth profiles;60 exact elliptic fixtures with signed multipliers. Infinite-tail bound and ordered realization independently reviewed.",
+      "exact_head_ci": "Not started when this commit was prepared; query Actions for this exact head. Both preceding-head runs passed.",
+      "local_full_verification": "PASS: scripts/verify.py --full, README/inventory validation and all new exact checkers on the proof integration candidate."
+    },
+    "denominator_discard_degree_20261209": {
+      "base_main": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
+      "proof": "papers/conditional_few_variables/denominator_discard_degree_20261209/README.md",
+      "checker": "papers/conditional_few_variables/denominator_discard_degree_20261209/check.py",
+      "scope": "Degree at most 26,369 in 11 total variables, conditional on Alpöge's and retained inputs. Discarding primes dividing the input denominator costs at most h(X), leaving a strict signed-height margin 1/10. Same effective fixed-anchor convention and ordered integer completeness; no new existence hypothesis. Quartic and sextic counts, and ordinary-abc degree, unchanged.",
+      "finite_checks": "12 exact quadratic-field clearings including zero errors; 13670 mixed profiles; 3456 trace-gate fixtures with 1074 passing; complete weighted ledger and all 64 separator vertices. Lead independently rederived the strict margin and vertex bounds.",
+      "independent_review": "ACCEPTED by the height-route agent after full proof and parent-source review and exact checker replay; lead separately rederived the decisive height, local, clearing and separator steps.",
+      "local_full_verification": "PASS: scripts/verify.py --full, README/inventory validation, git diff --check and all three new exact checkers on the proof integration candidate.",
+      "exact_head_ci": "Not started when this commit was prepared; query Actions for this exact head.",
+      "limits": "No numerical sufficient anchor or determinant expansion; no variable-count reduction. Retained arithmetic inputs and conjectures remain assumptions."
+    }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
 }

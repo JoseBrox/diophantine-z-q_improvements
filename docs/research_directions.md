@@ -16,7 +16,16 @@ for current counts; the older research sections below are historical.
    lowers the unrestricted degree ceiling to 30,465 with the same eleven
    variables. A further count reduction needs a smaller carrier, a
    shared coordinate with a complete rational lifting proof, or a new
-   pole architecture.
+   pole architecture. The [contact-reconstruction theorem](../papers/conditional_few_variables/contact_reconstruction_limits_20261209/README.md)
+   shows that a fixed rational or finite algebraic contact formula
+   preserving infinitely many canonical inputs must descend to the input
+   and first point. Test an earlier-data supplier or a genuinely different
+   point construction; later point roles cannot supply such a formula.
+   The [arbitrary-precision paired tests](../papers/conditional_few_variables/arbitrary_precision_pair_20261209/README.md)
+   now give any fixed precision divisible by four and remove the old input
+   multiplier and shared scalar guard without another ordinary coordinate.
+   Use that extra precision only after proving a positive contact lower
+   bound; it cannot overcome an unbounded family with zero odd radical.
 2. **Prove realization on the actual detector image.** A fixed finite
    menu of nonsplit quadratic norm tests cannot handle all deeply
    prepared inputs, by the new
@@ -42,6 +51,13 @@ for current counts; the older research sections below are historical.
    elliptic factors. The [comparison modulo p to the fourth power](../papers/conditional_few_variables/reduction_under10_20261209/fourth_order_pair.md)
    improves local precision, but does not supply the missing global
    contact estimate or a smaller quartic circuit.
+   The [split-quartic choice theorem](../papers/conditional_few_variables/alpoge_new_routes_20261209/low_degree_sections.md)
+   now removes rational sum sections and bisections for a suitably chosen
+   pair. Its terminating algebraic selection is not yet evaluated. Resolve
+   the remaining exceptional curves and the complete revised witness order.
+   The [authenticated primary archive](audits/alpoge_source_recovery_20261209.md)
+   now permits direct relative-abc and Vojta source checks; rational-pair
+   injection supplies no algebraic decoding of the original witnesses.
 4. **Compile a complete quartic.** The
    [two-linear local cancellation](../computation/conditional_quartic_reduction_20261209/README.md)
    occurs on actual elliptic chart points at infinitely many primes and

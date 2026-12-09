@@ -193,3 +193,145 @@ Both GitHub Actions runs on the first integration head passed, including
 the new mathematical checks and the repository's existing gates. Exact
 run IDs are 48284445345 and 48284438850. Subsequent-head verification is
 recorded separately; this success is not a claim about a later commit.
+
+## Third checkpoint: a better contact choice and arbitrary precision
+
+The continuation after main
+`7d4cd8f33c1399a671d3aef551c8e9d833d43cce` adds two positive
+construction lemmas, a precise reconstruction restriction, and a
+primary-source audit. Counts remain 11 unrestricted, 47 quartic and
+35 sextic, conditional on Alpöge's and the retained inputs. The
+unrestricted degree record remains 30,465.
+
+1. The [split-quartic choice theorem](../../papers/conditional_few_variables/alpoge_new_routes_20261209/low_degree_sections.md)
+   supplies monic quartics with distinct integer roots for which the
+   Kummer sum map has no nonboundary rational section or bisection.
+   The proof resolves the genus-three pencil, checks relative
+   minimality and at most seventeen singular fibers, and applies
+   Tan's classical function-field height theorem to bound the relevant
+   rational curves by polar degree 473. On one fixed Kummer surface
+   these curves form a finite union. Moving both pairs of poles along
+   a dense cyclic subgroup avoids it. Explicit nonisogenous elliptic
+   factors with rational nontorsion points make the selection rational;
+   a finite polynomial-system test gives a terminating search. No
+   successful multiple or numerical contact pair was computed. Other
+   contact exceptional curves and the revised ordered realization
+   remain open.
+2. The [arbitrary-precision paired construction](../../papers/conditional_few_variables/arbitrary_precision_pair_20261209/README.md)
+   replaces the slope by a rational jet for the reciprocal formal
+   logarithm. For each fixed integer \(N\ge0\), after a fixed
+   finite enlargement of excluded primes, every consumed prime gives
+   \(X-m\in p^{4N+4}\mathbf Z_p\). The individual formality
+   factor \(1+cF_H+c^2F_U^2\) also deletes the input multiplier
+   \(((1+X^2)/X)^2\) and shared scalar guard. The normalizer is
+   simply \(1+c\operatorname{Tr}W/(\operatorname{Nm}W+1)\).
+   The infinite-tail denominator bound, arbitrary-input extraction,
+   index subtraction without division, selected-prime and foreign-prime
+   preparation, and homogeneous exclusion of zero normalizer are
+   proved. All expressions use the same ordinary coordinates. A new
+   degree or quartic ledger is not asserted.
+3. The [contact-reconstruction theorem](../../papers/conditional_few_variables/contact_reconstruction_limits_20261209/README.md)
+   proves that any fixed rational reconstruction, or relevant
+   irreducible finite polynomial relation, preserving canonical
+   witnesses for infinitely many distinct integers must descend to
+   \(\mathbf Q(X,A)\). The contact height is already negligible
+   relative to the reference-index height for every successful selected
+   family; two moving-curve applications and regular function-field
+   descent give the conclusion. This includes sparse one-per-input
+   choices. Earlier-data contacts, coupling to free pole data and
+   noncanonical architectures remain outside the restriction.
+4. The [primary-source recovery](alpoge_source_recovery_20261209.md)
+   authenticated the original public archive against its authorized
+   SHA-256. Relative abc, fixed-degree Vojta and rational-pair injection
+   were directly reread. The latter is a statement about rational
+   pairs; the audit refines the earlier packing summary and proves why
+   it does not supply rational or finite algebraic decoding of the two
+   original coordinates. The archive still consists of assumed
+   statements with `sorry`, not certified proofs.
+
+The lead independently checked the decisive steps of all four results.
+The unrestricted agent independently reviewed the full contact choice
+and terminating selection. The height agent reviewed the jet and its
+guard-free normalizer. Both the quartic and height agents reviewed the
+contact descent; the quartic agent checked the recovered primary
+statements and the pairing argument. Tan's theorem and Sutherland's
+Nagell--Lutz and finite-field theorems were reopened in primary sources.
+
+Exact checks pass for the intersection ledger, both elliptic doubles,
+integral short-model transforms, independent point counts at 23 and
+Laurent quartic conversions. The jet checker verifies orders zero
+through eight, 540 finite tail fixtures, 5,808 parity fixtures with 618
+passing formality cases, 2,880 depth profiles and 60 exact elliptic
+fixtures with positive and negative multipliers. Uniform analytic and
+geometric statements follow from the proofs, not these finite counts.
+
+The quartic review found that the current 47-variable circuit already
+has neither the old input multiplier nor its shared scalar guard.
+Their deletion in the unrestricted receiver therefore saves no variable
+there. The direct new quadratic lift is more expensive, and no smaller
+complete quartic is promoted. The next acceptance gates remain a
+complete contact exceptional-set argument, an ordered supplier and pole
+realization, and the final literal coordinate ledger.
+
+Both CI runs on the second checkpoint passed: 48289185884 and
+48289181425. The final candidate's local checks and exact-head CI are
+tracked separately in the inventory and the research mailbox.
+
+## Fourth checkpoint: discard denominator primes and lower the degree
+
+The [denominator-discard theorem](../../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
+lowers the unrestricted ceiling to **26,369 in the same eleven total
+rational variables**, conditional on Alpöge's and the retained inputs.
+It uses the original slope comparison and precision modulo the square
+of each consumed prime. The higher logarithm jets are not required for
+this degree improvement. The ordinary-abc degree 63,745 and the 47- and
+35-variable quartic and sextic counts are unchanged.
+
+The new receiver replaces the old input multiplier by \(X^{-2}\) and
+deletes the shared scalar guard. At a consumed prime where the input is
+integral, the paired formality and comparison proof still gives
+\(X-m\in p^2\mathbf Z_p\). Discarding all other consumed primes costs
+at most \(h(X)\) in logarithmic radical. The signed-anchor estimate
+
+\[
+ R\ge\frac{6621}{48500}H+\frac85h(X)-C
+\]
+
+therefore leaves a positive comparison set independently of the
+terminal equation. A false input would also satisfy
+\(R\le\frac32h(X)+\frac12\log(1+|m|)+O(1)\). Their difference retains
+the positive coefficient \(1/10\) of \(h(X)\); the old quadratic
+index-height bound contradicts a sufficiently large fixed anchor.
+The same effective threshold construction applies after taking common
+upper bounds for the fixed constants. No additional rational-point
+existence premise is used.
+
+The canonical prime supplier already avoids the prime divisors of each
+nonzero integer input. Every selected prime is therefore retained.
+The trace quotient is a unit at those primes, integral at all foreign
+positive-odd scalar places, and tends to one at the prepared places.
+The zero normalizer is excluded by odd valuation of the cleared first
+terminal factor before dividing; zero terminal roots otherwise remain
+allowed. These facts give the unchanged ordered BB realization.
+
+The polynomial-clearing weights are \(82,78,164,178,412\) for the
+numerator, denominator, norm sum, normalizer numerator and terminal
+polynomial. The terminal-root weight is 206. All 64 vertices of the
+separator box give residual weight at most 190, so the separating
+element uses \(D_*E_{190}T_*+23^kq\). Rank 128 then gives
+\(1+128\cdot206=26,369\). All original point and contact guards remain.
+
+The lead independently rederived the radical loss, strict height
+margin, homogeneous terminal clearing, and all 64 separator vertices.
+The height-route agent independently accepted the complete transfer
+after rereading the signed-anchor and separator proofs and replaying
+the checker, including mixed local cases, the zero normalizer,
+primitive index subtraction and selected/foreign-prime completeness.
+The exact checker passes 12 quadratic-field clearing fixtures,
+13,670 mixed valuation profiles, 3,456 trace-gate fixtures (1,074
+passing), the complete degree ledger and all separator vertices.
+These are reproducible finite checks supporting the proof, not an
+independent verification of the inherited global arithmetic. Numerical
+evaluation of a sufficient anchor and expansion of the defining
+determinant remain outstanding. The new proof is pinned in the
+following record-index checkpoint after independent review.
