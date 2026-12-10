@@ -240,7 +240,7 @@ This statement does not cover extra algebraic equations restricting
 
 ## 5. Polynomial compiler and degree
 
-This is a partial relation, not a literal record. The ordinary coordinates
+This is a partial relation, not a literal record. For the sign-forgotten abscissa projection the ordinary coordinates
 are \(X,a,b,v,w_0,Y\), where the last coordinate is the finite-character
 selector. The two ordinates and the BB square root are finite roots,
 not ordinary coordinates. Work over \(\mathbb Q[X,a,b,v,w_0]\) with
@@ -325,7 +325,36 @@ Indeed \(\deg\Delta_l\le28M\); the degree of \(C_l\) is at most
 of the characteristic determinant. The displayed coarse bound
 counts every branch and the guard; it is not an optimized expansion.
 
-## 6. Next step
+## 6. Signed slope compiler
+
+To retain the exact signed relation on \(H,U\), not just an
+existential choice of signs for their abscissae, use the
+[localized trace selector](../../pole_parameters/localized_trace_selector_20261210/README.md).
+Replace the two ordinary abscissae by slopes \(u_H,u_U=y/x\),
+and adjoin the monic cubics \(a^3-u_H^2a^2-4=0\),
+\(b^3-u_U^2b^2-4=0\); substitute \(\eta=u_Ha,\theta=u_Ub\).
+Each slope determines at most one rational point, including its sign.
+The previous polynomial clearing identities continue to hold.
+Weight the two abscissae by 2 and the ordinates by 3.
+Doubling the preceding weight bounds is sufficient, giving
+terminal root weight \(M'=240N+128\) and a free algebra of rank 18
+(two monic cubics and the terminal quadratic).
+Use the guard \(\prod_{k=1}^{h_0}(a-x([k]G))\) as an algebra element,
+of weight at most \(2h_0\). No whole-character norm of the radicand
+is needed. At a rational character every denominator is nonzero
+by the actual point equations and the positive real gate.
+The localized trace selector recognizes precisely a rational
+character on this guard even if the other roots are complex
+or the terminal root is repeated.
+The six ordinary coordinates are now \(X,u_H,u_U,v,w_0,Y\).
+A degree bound is the selector formula of that note with
+\(D=18,\ s=3,\ G_0=2h_0,\ W_g=M',\ W_b=M'+8\), multiplied by
+the finite coefficient menu size \(J\).
+This is a full polynomial prescription for the signed partial
+relation. It still has the exact semilocal and all-rational
+projections of §4.
+
+## 7. Next step
 
 A full bridge within the remaining three ordinary coordinates
 must break the exact semilocal projection above, e.g. by a genuinely
