@@ -120,6 +120,13 @@ for current counts; the older research sections below are historical.
    [latest lead audit](audits/two_elliptic_anchors45_review_20261209.md) records
    the completed work, inherited assumptions and verification limits.
 
+### 10 December continuation: change the architecture, not just the finite encoding
+
+- The [fast-orbit theorem](../papers/conditional_few_variables/fast_ramified_pole_obstruction_20261210/README.md) rules out the direct zero-free-pole nine-variable strategy on the retained canonical source and its old local parity implication. This works even for sparse selected witnesses. The next viable reduction needs a genuinely positive-dimensional nonconstant-Jacobian pole family plus another coordinate elimination, or a new source architecture/global soundness mechanism.
+- The [double-square surface theorem](../papers/pole_parameters/generic_kummer_image_20261210/README.md) identifies geometric generic rank zero, constrains rank after base change and isolates the new specialization class. Do not equate everywhere-local realization, generic sections, or positive rank with that class.
+- The [uniform intrinsic 3-isogeny subrelation](../papers/elliptic_divisibility/nonreal_kernel_20261210/README.md) removes the reference-choice restriction for exact divisibility and needs no new prime supplier. Pursue a growth mechanism or a different index extractor with this smaller rational carrier; neither the input-label equality nor a full 18/19-variable quartic has been established.
+- Keep the 11/45/35 conditional literal-definition counts and the specified 45 row; independent review of the new geometric proof and the inherited arithmetic remains outstanding.
+
 ## Earlier research notes
 
 ## Priorities after the Bhargava–Burungale v2 audit
