@@ -134,6 +134,12 @@ for current counts; the older research sections below are historical.
 - The [localized trace selector](../papers/pole_parameters/localized_trace_selector_20261210/README.md) gives a reusable single-coordinate compiler without requiring nonvanishing at every geometric character. Use it for genuinely finite parts of coupled families, not as a substitute for rational-point existence on a positive-dimensional fiber.
 - See the [lead audit](audits/intrinsic_quotient_and_eisenstein_20261210.md) for precise hypotheses, exact finite verification and unresolved obligations. The 11/45/35 literal frontier is unchanged; neither a one-parameter pole replacement nor the nine/nineteen target has been proved.
 
+### 10 December continuation: core rescaling and aligned BB realization
+
+- The [ratio secant chart and unequal-weight two-linear detector](../papers/conditional_few_variables/core_recharts_20261210/README.md) remove the old equal-weight cancellation mechanism and preserve ordered completeness with direct-product contacts. They do not yet remove a quadratic register. Seek joint carrier/comparison rescaling, not additional contact factors; every u-power and norm helper must be counted.
+- The [aligned BB pole](../papers/pole_parameters/aligned_bb_pole_20261210/README.md) provides simultaneous plus/minus square classes from the actual BB descent proof and an alternate seven-witness pole. Its extra square root consumes the register saved by the linear ratio. Identify it with an existing quantity only with a full rational lifting proof.
+- The [relative general-type theorem](../papers/conditional_few_variables/relative_general_type_poles_20261210/README.md) lowers relative witness dimension under Vojta and a fast/slow height hierarchy; relative dimension one with canonical-big fast total space is incompatible with the retained parity soundness and infinite canonical completeness. The augmented BB surface is not of that type. Seek a genuinely realized non-general-type family or a changed canonical source. The precise hypotheses, finite checks, and record decision are in the [lead audit](audits/core_compression_20261210.md). No width improvement is claimed; the current frontier is 11/44/35.
+
 ## Earlier research notes
 
 ## Priorities after the Bhargava–Burungale v2 audit
