@@ -15,8 +15,8 @@ No new independent prime-selection assumption is used.
 
 ## 1. Carrier and intrinsic pole
 
-Use E: y^2=x^3-4 and G=(2,2). The Cremona tables identify E as 432b1
-(LMFDB 432.d1), rank one, torsion zero and generator G:
+Use E: y^2=x^3-4 and G=(2,2). The Cremona tables identify E as 432b1,
+rank one, trivial torsion and generator G:
 [allcurves](https://raw.githubusercontent.com/JohnCremona/ecdata/master/allcurves/allcurves.00000-09999)
 and [allgens](https://raw.githubusercontent.com/JohnCremona/ecdata/master/allgens/allgens.00000-09999),
 row 432 b 1. This is the external certified-group input; we do not
@@ -250,7 +250,7 @@ nor does it combine the eight branches into a single quartic.
 
 ## 6. Reproduction and limitation
 
-Run node check.mjs in this directory. The exact rational tests
+Run python -B check.py in this directory. The exact rational tests
 check finite multiples on E and E', the isogeny law on them,
 the chosen dyadic classes, all-prime square reduced denominators
 for finite divisible pairs, and the arithmetic margin. They
