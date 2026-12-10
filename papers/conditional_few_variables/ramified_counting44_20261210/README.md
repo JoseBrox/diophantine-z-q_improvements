@@ -13,7 +13,7 @@ and its [specified transfer](../effective_grid45_20261209/README.md), at
 f9157735a7d41a349498bdd9154c3bc48b59d354 and
 220df41949d7e55cfa086e91e5e2b0eb463fa0e0 respectively.
 Retain precisely their carrier, prime-pattern, BB-pole, fixed-degree Vojta
-and effective hypotheses. We use the usual absolute normalized truncated
+and effective hypotheses. The transfer uses the usual absolute normalized truncated
 count in that Vojta statement:
 \[
 N_D^{(1)}(P)=\frac{1}{[F:\mathbf Q]}
@@ -450,7 +450,7 @@ numerical defining polynomial.
 
 ## 7. Scope and verification
 
-Run the companion check.py from the repository root. It builds
+Run `node papers/conditional_few_variables/ramified_counting44_20261210/check.mjs` from the repository root. It builds
 the actual 44-coordinate row table, independently expands the
 sum of squares, checks the exact contact lifts, parity and
 local normalized counting bounds in finite fixtures, and
