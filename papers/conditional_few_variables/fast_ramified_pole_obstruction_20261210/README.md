@@ -68,8 +68,7 @@ of the finite etale cover and the finite map from an abelian
 variety to S is etale). See Kawamata, *Characterization of
 abelian varieties*, Compositio Math. 43 (1981), 253--276,
 Theorem 13. A precise statement of the product form appears
-as Theorem 1.43 of Jiang's habilitation manuscript
-[Les varietes projectives et les fibrations](https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/jiang.pdf).
+as Theorem 1.43 of [Jiang's habilitation manuscript](https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/jiang.pdf).
 For the ramified-cover implication see the introduction of
 [Corvaja--Demeio--Javanpeykar--Lombardo--Zannier, Compositio
 158 (2022), 2109--2155](https://doi.org/10.1112/S0010437X22007746).
@@ -87,7 +86,8 @@ of k: use Poincare reducibility and invariance of the endomorphism
 ring under algebraically closed field extension. Enlarge k by
 one fixed finite extension to define T and the quotient map.
 
-All product decompositions, finite etale maps, factor maps and
+All product decompositions for the finitely many geometric generic
+components, finite etale maps, factor maps and
 the required smooth projective models are defined over some
 finite extension of k(B). Denote a fixed projective model of
 this extension by B', with a generically finite map to B.
@@ -126,7 +126,9 @@ inequality for a primitive element. One may take an
 additional fixed finite extension of k without changing
 this estimate.
 
-Choose a lift to the finite etale Kawamata cover over a
+After passing to a subsequence, fix the component containing the
+base-changed original lift. Choose a lift to its finite etale
+Kawamata cover over a
 field L_i of uniformly bounded degree. Its absolute
 discriminant is still O(1+h_B(b_i)) on the logarithmic scale,
 as follows. Spread the proper morphism V'->B' and the
@@ -206,7 +208,11 @@ This contradicts the hypothesis. QED.
 The proof needs Vojta only for finitely many fixed
 varieties and a fixed (possibly large) absolute
 degree bound, after the proposed cover has been fixed.
-It does not require uniform Vojta over varying models.
+It does not require uniform Vojta over varying models. The precise
+assumed component is VojtaBothDegrees in VojtaConjecture.lean, with
+its fixed-degree discriminant term and empty boundary, as documented
+in the [authenticated-source audit](../../../docs/audits/alpoge_source_recovery_20261209.md).
+No proof or Lean kernel certification of that statement is claimed.
 
 ## 2. Application to the actual receiver
 
