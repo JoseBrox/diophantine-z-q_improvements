@@ -1,17 +1,17 @@
 # Research directions
 
-## Active conditional plan: 9 December 2026
+## Active conditional plan: 10 December 2026
 
-The owner's current targets are **at most nine rational variables in
-unrestricted degree and at most nineteen in degree four**, including the
-input. Work under ordinary rational abc where sufficient, and label
+The owner's immediate targets are **fewer than eleven rational variables in
+unrestricted degree and at most 38 in degree four**, including the input;
+the longer-term nine/nineteen targets remain in force. Work under ordinary rational abc where sufficient, and label
 bundle-dependent results **conditional on Alpöge's**. The
 [root README](../README.md) and
 [record inventory](../data/record_frontier_20261203.json) are authoritative
 for current counts; the older research sections below are historical.
 
 1. **Reduce independent coordinates.** The current conditional counts
-   are 11 unrestricted, 45 quartic and 35 sextic (specified quartic 45). The [effective grid proof](../papers/conditional_few_variables/effective_grid45_20261209/README.md)
+   are 11 unrestricted, 44 quartic and 35 sextic (specified quartic 44 relative to the retained effective inputs). The [ramification-sensitive proof](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/0217a80ac678f328d7cd086e7531cc5e13903f4c/papers/conditional_few_variables/ramified_counting44_20261210/README.md) saves one contact register with a direct-product chart, counting the normalized truncated and discriminant contributions jointly at ramified denominator primes. Its exact lead replay is complete; independent review and numerical defining specialization remain pending. The [effective grid proof](../papers/conditional_few_variables/effective_grid45_20261209/README.md)
    specifies the 45-variable construction under the explicit assumptions.
    No numerical defining coefficients have been evaluated. The new
    [denominator-prime discard](../papers/conditional_few_variables/denominator_discard_degree_20261209/README.md)
