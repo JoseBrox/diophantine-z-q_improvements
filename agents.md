@@ -40,7 +40,7 @@ unrestricted variables and at most nineteen quartic variables**, using
 ordinary abc and the supplied Alpöge statements with their precise
 hypotheses. The current existence counts are 11 and 45 (specified quartic: 45). The
 [current conditional plan](docs/research_directions.md#active-conditional-plan-9-december-2026)
-and [latest lead audit](docs/audits/fast_orbit_and_intrinsic_20261210.md)
+and [latest lead audit](docs/audits/intrinsic_quotient_and_eisenstein_20261210.md)
 take precedence over the historical ordering below. Preserve the
 no-added-conjecture tracks and their distinct acceptance gates.
 
