@@ -249,7 +249,7 @@ and is in the required deep dyadic class. BB supplies rational
 \(v,w,Z_{\rm BB}\) **for every divisible source pair**, with no
 further choice of a prime progression or a rank-jump conjecture.
 
-## 6. Six ordinary coordinates and exact polynomial clearing
+## 6. Six ordinary coordinates: clearing on the abscissa projection
 
 Use ordinary abscissae \(a,b,d\) of \(H,U,A\), the two free pole
 parameters \(v,w\), and one finite-character selector \(Y\).
@@ -324,9 +324,9 @@ pair forbids at most three \(l\)'s. Use the same power-basis
 determinant \(\Delta_l\) and selector factor
 \(\det(g_0\Delta_l(YI-M_l)-I)\) as in the
 [intrinsic quotient jet](../intrinsic_quotient_jet_20261210/README.md).
-The product over all \(l\) and the 64 coefficient branches has a
-rational solution exactly for the guarded carrier triples with
-\(\alpha\mid\beta\). The guard enforces \(|h|>h_0\);
+The product over all \(l\) and the 64 coefficient branches recognizes
+exactly the guarded abscissa triples for which some choices of ordinate
+signs give \(\alpha\mid\beta\). It is not by itself a signed encoding. The guard enforces \(|h|>h_0\);
 no small-index or zero-label completion is included.
 The selector is the sixth ordinary coordinate, and all other
 intermediate quantities are cleared polynomials or finite roots.
@@ -345,3 +345,31 @@ are accepted. Thus it cannot be substituted for an integer
 multiplication relation without an independent growth bound
 or another index constraint. The construction provides a new
 small-carrier modular relation, not the missing literal input bridge.
+
+
+## 7. Exact signed encoding with six ordinary coordinates
+
+The [localized trace selector](../../pole_parameters/localized_trace_selector_20261210/README.md)
+removes the sign ambiguity without increasing width. Use the three
+ordinary slopes \(u_H,u_U,u_A=y/x\), and adjoin the monic cubics
+\(a^3-u_H^2a^2-4=0,\ b^3-u_U^2b^2-4=0,\ d^3-u_A^2d^2-4=0\).
+Substitute the ordinates \(\eta=u_Ha,\theta=u_Ub,\xi=u_Ad\).
+Each real slope determines exactly one real root of its cubic and
+hence at most one rational signed point. The clearing formulas in §6
+remain valid. Abscissa weight 2 and ordinate weight 3 are handled
+by doubling the earlier weight bounds, so \(R\) has weight at most
+1748 and the terminal root weight is \(M'=874\).
+The three cubics and terminal quadratic make a free algebra of rank 54.
+The only required guard as an algebra element is
+\(\prod_{k=1}^{h_0}(a-x([k]G))\), of weight at most \(2h_0\).
+All denominators are nonzero at rational characters, by §1 and
+the real gate bound. The localized selector admits zero radicands
+at other characters and repeated roots, and so the special
+parameter-avoidance argument in §6 is no longer needed.
+Its degree ledger with \(D=54,\ s=4,\ G_0=2h_0,\ W_g=874,\ W_b=886\),
+multiplied by 64 menu members, bounds the integer polynomial.
+The six ordinary coordinates \(u_H,u_U,u_A,v,w,Y\) thus recognize
+the exact signed modular relation for nonzero labels above the cutoff.
+The free pole parameters are still both retained; their rational
+existence is fully proved, but neither a one-parameter replacement
+nor exact ordinary input linkage follows.
