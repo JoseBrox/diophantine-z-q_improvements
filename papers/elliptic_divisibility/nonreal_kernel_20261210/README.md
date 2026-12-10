@@ -152,8 +152,19 @@ Then the pole equation for any of the eight lambdas is sound
 whenever |h|>h0. No congruence restriction on h is needed. The
 argument works more generally for 1<kappa<48/43. The cutoff is
 ineffective under the ordinary existence formulation of weak abc.
-An explicit abc constant and certified fixed-curve height constants
-would make the cutoff computable; no numerical cutoff is asserted.
+For a precise cutoff, take K_E,K_E' nonnegative constants bounding
+|h(x(P))-2*hat h(P)| on the two curves. If C is the weak abc
+constant, put C_S=sum_{p in S} log p and
+
+    C0=2*log(2)+2*log(4*C)/kappa+C_S,
+    C1=C0+(5/8)*K_E+K_E'/2.
+
+The preceding estimates give q*h^2/2<=C1 for any nondivisible
+solution. Thus any integer h0>=sqrt(2*C1/q) suffices. Explicit
+abc and certified fixed-curve height data make this computable;
+no numerical cutoff is asserted. The coefficient C is the one
+in the stated weak-abc inequality, not a separately assumed
+constant.
 
 ## 4. Five-coordinate finite algebra and all small indices
 
