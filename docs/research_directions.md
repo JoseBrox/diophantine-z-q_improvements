@@ -127,6 +127,13 @@ for current counts; the older research sections below are historical.
 - The [uniform intrinsic 3-isogeny subrelation](../papers/elliptic_divisibility/nonreal_kernel_20261210/README.md) removes the reference-choice restriction for exact divisibility and needs no new prime supplier. Pursue a growth mechanism or a different index extractor with this smaller rational carrier; neither the input-label equality nor a full 18/19-variable quartic has been established.
 - Keep the 11/45/35 conditional literal-definition counts and the specified 45 row; independent review of the new geometric proof and the inherited arithmetic remains outstanding.
 
+### 10 December continuation: intrinsic jets and Eisenstein carrier
+
+- The [intrinsic quotient jet](../papers/elliptic_divisibility/intrinsic_quotient_jet_20261210/README.md) gives exact divisibility and arbitrary fixed local quotient precision on two rational carrier points, with the original BB surface and no independent contact parameter. The six-coordinate relation projects exactly onto a semilocal ring at fixed reference and all of Q when references vary. This is an exact global false-positive result, not a local-only obstruction. Do not spend additional coordinates on higher fixed precision without a growth or input-squareclass mechanism.
+- The [intrinsic Eisenstein relation](../papers/elliptic_divisibility/eisenstein_intrinsic_20261210/README.md) uses three signed rational slopes, two pole parameters and one selector. Under fixed-field relative abc conditional on Alpöge's, a compact CM translate and the Eisenstein gcd argument prove j = hn modulo h²-h+1 for nonzero labels and sufficiently large reference. All divisible pairs have global BB realization without a simultaneous prime supplier. Pursue an exact growth constraint or independent index relation that eliminates the modulus error, then the ordinary input bridge. Do not count this as an exact multiplication relation.
+- The [localized trace selector](../papers/pole_parameters/localized_trace_selector_20261210/README.md) gives a reusable single-coordinate compiler without requiring nonvanishing at every geometric character. Use it for genuinely finite parts of coupled families, not as a substitute for rational-point existence on a positive-dimensional fiber.
+- See the [lead audit](audits/intrinsic_quotient_and_eisenstein_20261210.md) for precise hypotheses, exact finite verification and unresolved obligations. The 11/45/35 literal frontier is unchanged; neither a one-parameter pole replacement nor the nine/nineteen target has been proved.
+
 ## Earlier research notes
 
 ## Priorities after the Bhargava–Burungale v2 audit
