@@ -1,5 +1,7 @@
 # Symmetric five contacts: 49 variables in Vojta dimension two
 
+The [automatic-residue construction](automatic_residue_48.md) further reduces the count to 48.
+
 **Conditional theorem.** With the hypotheses of the [dimension-two construction](README.md), the same conclusion holds with **49 total rational variables and 37 quadratic residuals**. The below substitution does not require any additional arithmetic conjecture. The coefficient selection remains qualitative.
 
 ## Symmetric contact and one fewer register
