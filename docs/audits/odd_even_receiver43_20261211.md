@@ -1,0 +1,29 @@
+# Lead audit: 43-coordinate odd/even receiver, 11 December 2026
+
+Base main `5f7db7ddfafe8aacd76838a6fcdc9617205642e8`; proof/initial compiler `f5efaf924f743ab1c5d8c2d19eb4e70678c5ea18`.
+
+## Decision
+
+Accept as a reported conditional 43-variable quartic, relative to the complete 44-parent's retained assumptions and its dimension-five fixed-degree Vojta applications. The specified recipe transfers only under the parent's explicit and effective inputs. This is not a numerical defining specialization, an independent reproof of the inherited geometry, or a smaller unconditional definition. The root inventory must preserve the separate ordinary-abc and unconditional records.
+
+## Decisive independent algebra checks
+
+The new pair weights are (3,1) and (4,2) on the slope-fourth-power and reciprocal-product valuations respectively. For an odd contact depth the two pairs have opposite parity. An equality inside one pair forces the reciprocal valuation to be 2 modulo 4; the depth lemma then implies strict dominance of that pair's slope error, a contradiction to equality. The negative minimum is unique, including zero errors and the repeated inert slot. Positive error and reciprocal valuations force positive equal formal depths, giving the original comparison modulo p^2. Only unit inputs at consumed primes are required; the inherited height budget charges all remaining prime mass.
+
+At u=0, X nonzero implies genuine carrier points independently of the receiver. The 3-adic valuation of their nonzero reciprocal product is even because the curve coefficient is a unit and 3 is unramified in Q(sqrt(2)). The new equation Q^2=-3 conjugate(K') is impossible. The fixed prime is added to the allowed finite avoidance set. This guard does not presume all witnesses lie on a canonical orbit.
+
+For the projective pole, the scaling from c=1/u and t0 to u and T=u t0 multiplies the square witnesses and the two product witnesses by u. The ratio row is homogeneous in these latter two witnesses. At a consumed prime the two projective sign factors have equal valuation, so the scaled pole forces v(T)<v(u)/2, also excluding T=0. The scaled gate gives v(u+D_s)>v(u)/2. Trace zero is impossible for u nonzero by the field norm row. Thus a successful receiver slot exists. The parent direct-product prime packet provides actual integer completeness: wrong-slot reciprocal products are units at selected primes after the usual finite exclusions; the positive passing error and reciprocal depths then give D_g of positive valuation. At fixed places and in the real preparation the changed detector tends to 1. The physical BB scalar is unchanged by the invertible projective scaling. At X=0 use the parent's explicit zero witness; the soundness argument need not exclude u=0 there.
+
+The 43 ledger includes input, all 18 point components, input square, eight field-receiver components, one scaled gate, seven pole witnesses, norm scalar, contact product, and five contact coordinates. Each row is quadratic. There is no stored inverse c. This removes one coordinate and one residual from the 44 system.
+
+## Verification
+
+The coefficient generator constructs all 33 residuals; two exact squared-sum expansions agree at three rational parameter fixtures and an additional large-integer fixture. In each: 43 variables, degree exactly four, primitive, 1032 monomials, 42,624 pair profiles (2,466 passing), 632 scaled-gate profiles and 1,400 pole-scaling identities. A separate exact evaluator checks 1,600 receiver component evaluations on integer tuples. These are connector BigInt replays. The Node checker, including a pinned source hash and arbitrary-integer parameter-file mode, is wired into the workflow; direct local clone failed with DNS, so the full local verification and Node wrapper are not claimed run. See the receipt in the package. Independent review from Carbon and exact-head CI remain pending at integration.
+
+## Recovered interrupted research and remaining limits
+
+The separate [fixed-shift dimension-four branch](https://github.com/JoseBrox/diophantine-z-q_improvements/commit/bbe3c07d1d917676f963d161123bd0972d4627c8) proposes avoiding moving shift parameters by a finite-bad-shift theorem for degree-one pencil sections. The exact height inequality used for relatively minimal nonisotrivial fibrations of genus at least two was checked directly against Tan, *Height Inequality of Algebraic Points on Curves over Functional Fields*, Theorem A (p. 2, https://archive.mpim-bonn.mpg.de/id/eprint/1000/1/preprint_1994_55.pdf#page=4). The non-semistable formula is the asserted (2g-1)(d+3s)-K_rel^2 upper bound, with d=-2 for rational sections. The branch's genus classification, spreading, choice order and whole arithmetic transfer still require an independent end-to-end audit. It is not promoted to a dimension-four record here. If proved, the shift reduction is compatible with the new receiver because the contact geometry and centre row are unchanged.
+
+The previous 33-variable sextic has degree six, not four; its inherited Vojta dimension budget is five. The contact quadratic lift has absolute degree two before adjoining fixed coefficient fields, and bounded degree over such fields; other finite-cover applications have their own bounded degree. Do not equate polynomial degree, variety dimension, or bounded point degree. The 38 (dimension <=3) and 36 (dimension <=4) benchmarks, the fewer-than-ten unrestricted target, and the fewer-than-twenty quartic target remain open in the audited repository. No one-parameter global rational lift was established. Prioritize a quadratic reformulation of the scalar-norm primary or reduced joint chart, elimination of the moving shift with verified specialization, and rational realization of a smaller pole.
+
+Carbon's branch is unchanged at 5b874ffd2373bf963168b598452e232ed0b0f1c6; mailbox and PR 1–3 comments rechecked. Earlier results/attribution retained; no new submission to review.
