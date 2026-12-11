@@ -35,3 +35,23 @@ for(let a=1;a<=60;a++)for(let b=a;b<=60;b++)for(let s of [0,1]){
   divisibilityCases++;
 }
 console.log({trueCases,finiteCases,falseCases,otherCases,divisibilityCases});
+
+let packedFalse=0,packedTrue=0;
+for(let b=1;b<=40;b++)for(let r=-30;r<=30;r++)for(let D of [0,2,11]){
+  for(const [x,y] of b===1?[[-3,-3]]:[[-3,15*b-24],[15*b-24,-3]]){
+    const u=x+2*r,w=y+2*r;
+    // At valuation zero, cancellation can give any nonnegative depth.
+    const vx=u===0?D:Math.min(0,u),vy=w===0?D:Math.min(0,w);
+    const f=x+2*(vx-vy),g=3*y;
+    assert(f!==g&&Math.min(f,g)<0&&nmod(Math.min(f,g),2)===1);
+    packedFalse++;
+  }
+}
+for(let y=-2;y>=-100;y-=2){
+  const x=3*y;
+  const r=-100;
+  const f=x+2*(Math.min(0,x+2*r)-Math.min(0,y+2*r));
+  assert(f<3*y&&f===7*y&&nmod(f,2)===0);
+  packedTrue++;
+}
+console.log({packedFalse,packedTrue});
