@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-11",
-  "audited_main": "5f7db7ddfafe8aacd76838a6fcdc9617205642e8",
+  "audited_main": "b2fc7bc14ee11b021c730bd59d11a18100664532",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -247,14 +247,36 @@
         "value": 4
       },
       "status": "reported_conditional_research_snapshot",
-      "premise": "conditional on Alpöge's; ordinary abc, fixed-degree Vojta, and retained arithmetic/prime-pattern/BB inputs; weak Lang for ramified covers follows by fixed-field Vojta on a big canonical divisor; standard normalized truncated counting with the degree-normalized discriminant",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/README.md",
-      "row": "| [Odd/even receiver quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/README.md) | conditional on Alpöge's (abc + fixed-degree Vojta) | **43** | **4, exact**. 33 quadrics; direct-product contact, paired receiver and no stored inverse; ineffective choice. Lead proof, independent review pending |",
-      "source_commit": "8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5",
+      "premise": "conditional on Alpöge's; ordinary abc, fixed-degree Vojta in dimension at most four, retained arithmetic/prime-pattern/BB inputs; normalized discriminant and truncated counting",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/5adb58c06b15ffb7db3578ae35fca6d70fca50df/papers/conditional_few_variables/fixed_shift_dimension_four_20261211/README.md",
+      "row": "| [Fixed-shift quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/5adb58c06b15ffb7db3578ae35fca6d70fca50df/papers/conditional_few_variables/fixed_shift_dimension_four_20261211/README.md) | conditional on Alpöge's (abc + Vojta in dimension ≤4) | **43** | **4, exact**. 33 quadrics; finite bad-shift theorem; qualitative anchor choice. Lead proof, independent review pending |",
+      "source_commit": "5adb58c06b15ffb7db3578ae35fca6d70fca50df",
       "effectivity": "ineffective",
       "rows": 33,
-      "finite_checks": "Three rational parameter and one large-integer BigInt fixture compilations; 43 variables, 33 quadrics, 1032 monomials, content one, exact degree four; each 42,624 pair profiles (2,466 passing), 632 gate profiles and 1,400 pole scalings; 1,600 independent semantic component evaluations. Connector execution; full checkout and independent proof review pending.",
+      "finite_checks": "Reuses the 43-coordinate, 33-quadric exact compiler (base exact-head CI passed). Additional connector replay: 1,764 quartic-invariant fixtures, 9,292 pole/genus profiles, 80 CRT critical-value profiles; exact high-ratio margin 61/2500. Independent proof review and new exact-head CI pending.",
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/check.mjs",
+      "coefficient_height": "Not evaluated for a certified defining member.",
+      "vojta_max_dimension": 4
+    },
+    {
+      "id": "alpoge_quartic44_dim3",
+      "comparison_class": "alpoge_quartic_dim3_ineffective",
+      "total_variables": 44,
+      "degree": {
+        "kind": "exact",
+        "value": 4
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "conditional on Alpöge's; ordinary abc, fixed-degree Vojta in dimension at most three, retained arithmetic/prime-pattern/BB inputs; normalized discriminant and truncated counting",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d5a2cf4530e8ec6deb77407c88802ee3e1f2ffc/papers/conditional_few_variables/one_pole_dimension_three_20261211/README.md",
+      "row": "| [One-moving-pole quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d5a2cf4530e8ec6deb77407c88802ee3e1f2ffc/papers/conditional_few_variables/one_pole_dimension_three_20261211/README.md) | conditional on Alpöge's (abc + Vojta in dimension ≤3) | **44** | **4, exact**. 34 quadrics; eighth-power anchor; qualitative choice. Lead proof, independent review pending |",
+      "source_commit": "1d5a2cf4530e8ec6deb77407c88802ee3e1f2ffc",
+      "effectivity": "ineffective",
+      "vojta_max_dimension": 3,
+      "rows": 34,
+      "monomials": 1035,
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/84bc2a413680902a80a69d71d0af1982f941eeb1/papers/conditional_few_variables/one_pole_dimension_three_20261211/check.mjs",
+      "finite_checks": "Three exact BigInt fixtures: 44 coordinates, 34 quadrics, 1,035 monomials, degree four and content one. All unchanged parent rows compared exactly. Each fixture: 42,624 pair profiles, 632 scaled-gate profiles and 1,400 pole scalings. Additional 35,136 toric, 27,187 rational-curve, 1,489,191 positive-genus, 12,672 local-charge and eight joint profiles; exact margin 3/250. Connector replay passed; independent proof review and exact-head CI pending.",
       "coefficient_height": "Not evaluated for a certified defining member."
     },
     {
@@ -301,15 +323,16 @@
         "value": 4
       },
       "status": "reported_conditional_research_snapshot",
-      "premise": "conditional on Alpöge's; explicit fixed-degree Vojta and retained effective plane height/abc, elliptic, arithmetic, prime-pattern and BB pole inputs; effective two-anchor selection via Ueno quotient recursion; standard normalized truncated counting with the degree-normalized discriminant",
+      "premise": "conditional on Alpöge's; explicit fixed-degree Vojta in dimension at most five and retained effective plane height/abc, elliptic, arithmetic, prime-pattern and BB pole inputs; effective two-anchor selection via Ueno quotient recursion; standard normalized truncated counting with the degree-normalized discriminant",
       "effectivity": "specified_under_retained_effective_inputs",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/README.md",
       "source_commit": "8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5",
-      "row": "| [Specified odd/even receiver quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/README.md) | conditional on Alpöge's (explicit Vojta + retained effective inputs) | **43** | **4, exact**. 33 quadrics; relative terminating coefficient recipe; numerical evaluation pending. Lead proof, independent review pending |",
+      "row": "| [Specified odd/even receiver quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/README.md) | conditional on Alpöge's (explicit Vojta in dimension ≤5 + retained effective inputs) | **43** | **4, exact**. 33 quadrics; relative terminating coefficient recipe; numerical evaluation pending. Lead proof, independent review pending |",
       "rows": 33,
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8eddab9fb1d239e6829fe1cda99f1d06bd55d1c5/papers/conditional_few_variables/odd_even_receiver43_20261211/check.mjs",
       "finite_checks": "Three rational parameter and one large-integer BigInt fixture compilations; 43 variables, 33 quadrics, 1032 monomials, content one, exact degree four; each 42,624 pair profiles (2,466 passing), 632 gate profiles and 1,400 pole scalings; 1,600 independent semantic component evaluations. Connector execution; full checkout and independent proof review pending.",
-      "coefficient_height": "Not evaluated for a certified defining member."
+      "coefficient_height": "Not evaluated for a certified defining member.",
+      "vojta_max_dimension": 5
     },
     {
       "id": "alpoge_specified_degree6_33",
@@ -459,18 +482,12 @@
       "fourth_power_surplus": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/fourth_power_surplus.md",
       "direct_log_product": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/016707aea5dce6361b38c870ce58d75f058d256f/papers/conditional_few_variables/effective_moving_contacts_20261209/direct_log_product.md",
       "completed_two_elliptic_anchors": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/f9157735a7d41a349498bdd9154c3bc48b59d354/papers/conditional_few_variables/two_elliptic_anchors45_20261209/README.md"
-    },
-    {
-      "id": "fixed_shift_dimension_four_20261211",
-      "total_variables": 44,
-      "reason": "Recovered branch proposes replacing moving shift by a fixed one via finite-bad-shift theorem. Tan's inequality checked; whole dimension-four transfer remains under review, not a separately accepted record.",
-      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/bbe3c07d1d917676f963d161123bd0972d4627c8/papers/conditional_few_variables/fixed_shift_dimension_four_20261211/README.md"
     }
   ],
   "verification_status": {
-    "main_latest_run": 48301199119,
-    "main_readme_checker": "PASS on fa2a76c26c1d4429da6df6de0c393a7b67e2e27b; later candidates checked separately",
-    "main_full_CI": "PASS on the recorded exact head in both runs 48301199119 and 48301193230; consult GitHub Actions for subsequent heads.",
+    "main_latest_run": 48698161925,
+    "main_readme_checker": "PASS on b2fc7bc14ee11b021c730bd59d11a18100664532; new candidate checked separately",
+    "main_full_CI": "PASS on b2fc7bc14ee11b021c730bd59d11a18100664532 in both runs 48698161925 and 48698022426. New integration has not yet been replayed.",
     "sun_li_branch_run": 46930711976,
     "folded_finite_checks": "passed",
     "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py",
@@ -608,7 +625,7 @@
       "readme": "passed on 8b3e2f6",
       "status": "v81 passed; legacy v80 two-row assertion failed. v80 selector updated to use the live comparison classes while preserving historical checks; replay pending."
     },
-    "main_verified_sha": "fa2a76c26c1d4429da6df6de0c393a7b67e2e27b",
+    "main_verified_sha": "b2fc7bc14ee11b021c730bd59d11a18100664532",
     "conditional_dimension_completion_20261209": {
       "base_main": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
       "proofs": [
@@ -784,6 +801,26 @@
       "finite_checks": "Three rational parameter and one large-integer BigInt fixture compilations; 43 variables, 33 quadrics, 1032 monomials, content one, exact degree four; each 42,624 pair profiles (2,466 passing), 632 gate profiles and 1,400 pole scalings; 1,600 independent semantic component evaluations. Connector execution; full checkout and independent proof review pending.",
       "local_full_verification": "Not run: GitHub DNS failure. Connector-based exact replay, metadata and manifest checks.",
       "independent_review": "Requested; lead proof, Carbon review pending.",
+      "exact_head_ci": "PASS on b2fc7bc14ee11b021c730bd59d11a18100664532 in both 48698161925 and 48698022426."
+    },
+    "one_pole_dimension_three_20261211": {
+      "base_main": "b2fc7bc14ee11b021c730bd59d11a18100664532",
+      "source_commit": "1d5a2cf4530e8ec6deb77407c88802ee3e1f2ffc",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/1d5a2cf4530e8ec6deb77407c88802ee3e1f2ffc/papers/conditional_few_variables/one_pole_dimension_three_20261211/README.md",
+      "checker": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/84bc2a413680902a80a69d71d0af1982f941eeb1/papers/conditional_few_variables/one_pole_dimension_three_20261211/check.mjs",
+      "scope": "Qualitative relative 44-variable quartic, number-field Vojta dimension at most three; fixed-degree hypothesis. Not an explicit coefficient evaluation.",
+      "finite_checks": "Three exact BigInt fixtures: 44 coordinates, 34 quadrics, 1,035 monomials, degree four and content one. All unchanged parent rows compared exactly. Each fixture: 42,624 pair profiles, 632 scaled-gate profiles and 1,400 pole scalings. Additional 35,136 toric, 27,187 rational-curve, 1,489,191 positive-genus, 12,672 local-charge and eight joint profiles; exact margin 3/250. Connector replay passed; independent proof review and exact-head CI pending.",
+      "independent_review": "Requested; lead proof, independent review pending.",
+      "exact_head_ci": "Pending at integration."
+    },
+    "fixed_shift_dimension_four_20261211": {
+      "base_main": "b2fc7bc14ee11b021c730bd59d11a18100664532",
+      "source_commit": "5adb58c06b15ffb7db3578ae35fca6d70fca50df",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/5adb58c06b15ffb7db3578ae35fca6d70fca50df/papers/conditional_few_variables/fixed_shift_dimension_four_20261211/README.md",
+      "checker": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/8f151e36b445c127e57f672cfcb993a18fdd16b3/papers/conditional_few_variables/fixed_shift_dimension_four_20261211/check.mjs",
+      "scope": "Qualitative relative 43-variable quartic, number-field Vojta dimension at most four; finite bad-shift theorem and fixed integer shift. No lower-width or dimension-four effectivity claim.",
+      "finite_checks": "Reuses the 43-coordinate, 33-quadric exact compiler (base exact-head CI passed). Additional connector replay: 1,764 quartic-invariant fixtures, 9,292 pole/genus profiles, 80 CRT critical-value profiles; exact high-ratio margin 61/2500. Independent proof review and new exact-head CI pending.",
+      "independent_review": "Requested; lead proof, independent review pending.",
       "exact_head_ci": "Pending at integration."
     }
   },
