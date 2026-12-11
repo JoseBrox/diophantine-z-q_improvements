@@ -1,0 +1,25 @@
+# Quadratic low-log-genus curves in a sextic monomial family
+
+Let \(K=k(A)\) be the function field of a smooth projective surface over an algebraically closed field \(k\) of characteristic zero. Suppose \(r\in K^\times\) has a simple zero along a prime divisor, let \(\lambda\in k^\times\), and let \(\ell>0\) be an integer. Let \(X\in K(t)^\times\) and \(W^2=X^6+r-\lambda t^\ell\). Take a smooth complete geometric component of the curve obtained by adjoining \(W\) to \(K(t)\), with the points over \(t=0,\infty\) as boundary. If its logarithmic canonical degree is nonpositive, then
+\[
+ X^6=\lambda t^\ell,\qquad W^2=r .
+\]
+In particular the geometrically connected double cover branched at both ends does not occur.
+
+**Reduction and rigidity.** Nonpositive log degree means genus zero and one point over each end, so the geometric quadratic cover is either split or branched only at \(0,\infty\). The latter case is branched at both by Riemann–Hurwitz. Consequently \(W=\sqrt d\,W_0(t)\) or \(\sqrt{dt}\,W_0(t)\) respectively, with \(d\in K^\times\), \(W_0\in K(t)\). This follows by even valuations off the specified branch locus on the rational line. Neither side function \(X,W\) can be zero: \(\lambda t^\ell-r\) has simple roots over \(\overline K\), and so cannot be a sixth power. If \(X=0\) were allowed, the low-log-degree hypothesis would also fail, since \(r-\lambda t^\ell\) has simple zeros away from the boundary.
+
+Put \(w^{6\ell}=r\), \(\tau=t/w^6\), \(x=X/w^\ell\), \(y=W/w^{3\ell}\). The cover adjoining \(w\) is cyclic of degree \(6\ell\) by the simple zero of \(r\). Now \(y^2=x^6+1-\lambda\tau^\ell\). In the second case also put \(\rho^2=\tau\), so \(x\) is independent of \(\rho\) and \(y\) is odd in \(\rho\). In either case extend the parameter field by \(v^6=1-\lambda\tau^\ell\) (using \(\tau=\rho^2\) in the second case). This extension is cyclic of degree six by the simple roots of its right side. The coordinates \((x/v,y/v^3)\) then define a rational map from a fixed smooth projective model of \(K(w,\sqrt d)\), over the extended parameter field, to the fixed smooth genus-two curve \(Y^2=Z^6+1\).
+
+Any such map that is nonconstant on the surface descends to \(k\). It extends to a morphism: resolving its indeterminacies only introduces rational exceptional curves, all contracted by any map to the genus-two target. A nonconstant morphism \(g\) is isolated in its scheme of morphisms, since \(H^0(g^*T_C)=0\): restrict to general complete-intersection curves on which \(g\) is nonconstant, where the pullback has negative degree. The scheme is locally of finite type, so an isolated point is defined over the algebraically closed constants. But the deck transformation \(v\mapsto\zeta_6 v\) acts nontrivially on the map coordinates, which are nonzero. This is a contradiction. Thus \(x,y\) are independent of the surface point; they are rational functions over \(k\) in \(\tau\) (or in \(\rho\) for \(y\) in the second case).
+
+If \(\sqrt d\) were not in \(K(w)\), its sign involution would negate \(y\) and fix the parameter, which is not possible. The only two possibilities are \(d\) a square or of squareclass \(r\), since the cyclic cover has a unique quadratic subcover. The deck transformation \(w\mapsto\zeta_6 w\) keeping \(t\) fixed keeps \(\tau\) fixed; as \(x\ne0\) this gives \(6\mid\ell\). In the endpoint-branched case \(\rho=\sqrt t/w^3\) changes sign, while \(y\) remains invariant: in the square case its weight is \(\zeta_6^{-3\ell}=1\), and in the \(r\)-class case the factor \(\sqrt r=w^{3\ell}\) cancels. This contradicts oddness of \(y(\rho)\).
+
+**The remaining two squareclasses.** Let \(q=\ell/6\) and \(Y=\tau^{-\ell}\). The full deck action \(w\mapsto\zeta_{6\ell}w\) gives \(x=\tau^q H(Y)\). In the square case \(y=\tau^{\ell/2}J(Y)\), giving \(J^2=H^6+Y-\lambda\). In the \(r\)-class case \(y=J(Y)\), giving \(YJ^2=H^6+Y-\lambda\).
+
+For completeness, if \(H=f/g\) is a nonconstant rational function of \(Z=Y-\lambda\) in lowest terms, of numerator and denominator degrees \(a,b\), the numerator \(N=f^6+Zg^6\) has degree \(\max(6a,6b+1)\). A root at zero is simple. Every nonzero multiple root of order \(m\) contributes at least \(m-1\) to the zero divisor of
+\[
+ 6Z(f'g-fg')-fg
+\]
+by \(6ZH'-H=6(H^6+Z)H'-H(H^6+Z)'\). This polynomial is nonzero (otherwise \(H^6\) is a constant multiple of \(Z\)), and has degree at most \(a+b\). Therefore the number of odd finite zeros is at least \(\deg N-2(a+b)\). If \(a>b\) this is at least \(2a+2\); if \(a\le b\) it is at least \(2b+1\) and the pole at infinity is odd. Hence the squareclass has at least \(2\deg H+2\) branches. The required squareclasses \(1\) and \(Y\) have respectively zero and two, so \(H\) is constant. The square case is then impossible, and the \(r\)-class case forces \(H^6=\lambda\) and \(J=\pm1\). This is the claimed residual identity.
+
+The result controls this nonpositive-log-degree monomial family only. It does not exclude positive-log-genus curves or control how a monomial parametrization is obtained from arithmetic inputs.
