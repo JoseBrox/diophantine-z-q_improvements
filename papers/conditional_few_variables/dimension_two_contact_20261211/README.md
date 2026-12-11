@@ -1,5 +1,7 @@
 # A quartic definition using Vojta only in dimension at most two
 
+The [symmetric contact variant](symmetric_49.md) lowers the count from 50 to 49 under the same hypotheses.
+
 **Conditional theorem.** Assume fixed-degree number-field Vojta in dimension at most two, in the ordinary and reduced-boundary forms used below, and retain the elliptic carrier, trace-index, compatible finite prime-packet, and Bhargava–Burungale rational-realization inputs of the pinned receiver cited below. Then an integer polynomial of exact degree four in **50 total rational variables**, including the input, has rational projection \(\mathbb Z\).
 
 The coefficient choice is qualitative. The result lowers the dimension of Vojta required by the 44-variable three-dimensional construction, not its variable count. It does not evaluate a defining specialization.
