@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+function checker(src,anchor=[41,9],shift=[241,25],left=[-7,-3,1,6],right=[-6,-1,3,7]){
+const ok=(b,m)=>{if(!b)throw Error(m)};
+const mon=(m,n)=>new Map([[m.sort((a,b)=>a-b).join(","),BigInt(n)]]);
+const c=n=>mon([],n),v=i=>mon([i],1),add=(...ps)=>{const a=new Map;for(const p of ps)for(const[k,z]of p)a.set(k,(a.get(k)||0n)+z);return new Map([...a].filter(([k,z])=>z!==0n))},sc=(p,n)=>add(new Map([...p].map(([k,z])=>[k,z*BigInt(n)]))),sub=(p,q)=>add(p,sc(q,-1)),mul=(p,q)=>{let a=new Map;for(const[k,z]of p)for(const[l,w]of q){const m=[...k.split(",").filter(Boolean).map(Number),...l.split(",").filter(Boolean).map(Number)].sort((a,b)=>a-b).join(",");a.set(m,(a.get(m)||0n)+z*w)}return add(a)},sq=p=>mul(p,p);
+const f=(i,j)=>[v(i),v(j)],fc=(a,b=0)=>[c(a),c(b)],fa=(p,q)=>[add(p[0],q[0]),add(p[1],q[1])],fs=(p,q)=>[sub(p[0],q[0]),sub(p[1],q[1])],fm=(p,q)=>[add(mul(p[0],q[0]),sc(mul(p[1],q[1]),2)),add(mul(p[0],q[1]),mul(p[1],q[0]))],fb=p=>[p[0],sc(p[1],-1)],fsc=(p,n)=>p.map(q=>sc(q,n));
+const rows=[];const emit=(name,p)=>rows.push({name,terms:[...p].sort(([a],[b])=>a.localeCompare(b)).map(([k,z])=>({parameterPower:0,monomial:k?k.split(",").map(Number):[],coefficient:String(z)}))});const ef=(name,p)=>p.forEach((q,i)=>emit(name+"."+i,q));
+const source=(name,remap=false)=>{const row=src.residuals.find(x=>x.name===name);ok(row,"missing "+name);ok(row.terms.every(t=>t.parameterPower===0),"parameter");emit(name,add(...row.terms.map(t=>mon(t.monomial.map(i=>remap&&i===39?38:i),t.coefficient))))};
+for(const name of ["reference.product","reference.inverse","joint.firstProduct","joint.secondProduct","joint.secant","joint.scale"])for(let i=0;i<2;i++)source(name+"."+i);
+source("height.betaSquare");
+const S=f(2,3),T=f(4,5),A=f(6,7),s=f(8,9),t=f(10,11),Y=f(12,13),Z=f(14,15),L=f(20,21),P=f(22,23),Q=f(24,25),W=f(27,28),u=v(38),uf=[u,c(0)],D=fc(11,-6),E=fs(fc(-4,2),fa(A,T)),C=fs(s,S),I=fb(fs(t,T));
+ef("receiver.P",fs(fm(uf,P),fm(C,C)));
+ef("receiver.Q",fs(fm(uf,Q),fm(I,I)));
+ef("receiver.L",fs(fm(D,fs(L,fm(P,P))),fm(E,Y)));
+ef("receiver.W",fs(fsc(fs(fs(fs(fm(uf,W),fm(uf,uf)),fm(uf,L)),fm(Q,Q)),49),fsc(fm(D,fb(fm(E,Z))),3)));
+source("sharedD",true);
+emit("scaledGate",sub(mul(sub(v(29),u),add(u,v(37))),u));
+for(const name of ["projective.P","projective.Z","projective.L","projective.UV","projective.ratio"])source(name);
+const x=v(39),y=v(40),xy=v(41),p1=v(42),p2=v(43);
+ok(left.length===4&&right.length===4,"root count");
+const pairs=left.map((a,i)=>add(xy,sc(x,-right[i]),sc(y,-a),c(a*right[i])));
+emit("contact.xy",sub(xy,mul(x,y)));
+emit("contact.pair1",sub(p1,mul(pairs[0],pairs[1])));
+emit("contact.pair2",sub(p2,mul(pairs[2],pairs[3])));
+emit("contact.product",sub(u,mul(p1,p2)));
+const [an,ad]=anchor.map(BigInt),[sn,sd]=shift.map(BigInt);ok(ad>0n&&sd>0n,"denominators");const den=ad*sd;
+const hp=fm(f(16,17),fa(f(16,17),fa(s,t)))[0];
+emit("height.linearTrace",add(sc(add(x,y,c(-32)),den),c(-2n*an*sd),sc(sq(v(26)),-16n*den),sc(v(26),-16n*(6n*sd+sn)*ad),sc(hp,-32n*den)));
+const poly=row=>add(...row.terms.map(t=>mon([...t.monomial],t.coefficient)));
+ok(rows.length===33,"row count");
+ok(rows.every(r=>r.terms.every(t=>t.monomial.length<=2)),"quadratic");
+const f1=add(...rows.map(r=>sq(poly(r))));
+const f2=add(...rows.map(r=>{const a=r.terms;let out=[];for(let i=0;i<a.length;i++)for(let j=i;j<a.length;j++)out.push(mon([...a[i].monomial,...a[j].monomial],BigInt(a[i].coefficient)*BigInt(a[j].coefficient)*BigInt(i===j?1:2)));return add(...out)}));
+ok(f1.size===f2.size&&[...f1].every(([k,z])=>f2.get(k)===z),"independent square expansion");
+ok(f1.get("1,1,1,1")===1n,"primitive");
+const vars=new Set([...f1.keys()].flatMap(k=>k.split(",").filter(Boolean).map(Number)));ok(vars.size===43&&Math.max(...vars)===43,"support");
+let cases=0,passes=0;for(let mu=1;mu<=31;mu+=2)for(let d=0;d<=8;d++)for(let e=0;e<=8;e++)for(const a of [-1,1])for(const b of [-1,1]){const r=2*(a*d+b*e);const es=d!==e?[-Math.max(d,e)]:Array.from({length:25+d},(_,i)=>i-d);for(const q of es)for(const [k,l]of [[3,1],[4,2]]){if(r%4!==0)ok(4*q<=-Math.abs(r)-2,"elliptic inequality");ok(4*q-k*mu!==r-l*mu,"no same-pair tie");if(4*q-k*mu>-mu/2&&r-l*mu>-mu/2){ok(d===e&&d>0&&a===1&&b===1,"formal pair");passes++}cases++}}
+let scaleCases=0;for(let m=1;m<=31;m+=2)for(let j=-31;j<=31;j++){if(2*j<m){ok(m-j>m/2,"scaled gate bound");scaleCases++}}
+return {system:{variables:43,input:1,parameter:null,regime:"Alpoge",status:"conditional transfer from 44-variable theorem; numerical coefficients illustrative",residuals:rows},stats:{variables:vars.size,quadrics:rows.length,degree:Math.max(...[...f1.keys()].map(k=>k?k.split(",").length:0)),monomials:f1.size,primitive:true,pairProfiles:cases,passingPairProfiles:passes,scaledGateProfiles:scaleCases}};
+}
+const raw=fs.readFileSync(new URL('../square_ratio_contacts_20261209/source-system-47.json',import.meta.url));
+if(crypto.createHash('sha256').update(raw).digest('hex')!=='1e4f38193e2bdd1801b2c6413a3088ebf735d37caf499000b0d4920df7e70586')throw Error('parent hash');
+const src=JSON.parse(raw); const results=[[[41,9],[241,25]],[[1,1],[0,1]],[[123,17],[-31,11]]].map(([a,s])=>checker(src,a,s));
+console.log(JSON.stringify(results.map(x=>x.stats),null,2));
+if(process.argv.includes('--write-fixture'))fs.writeFileSync(new URL('example-system-43.json',import.meta.url),JSON.stringify(results[0].system,null,2)+'\n');
