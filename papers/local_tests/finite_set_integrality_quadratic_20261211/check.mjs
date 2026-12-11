@@ -64,3 +64,45 @@ for(const p of [2n,3n,5n,13n]){
  }
 }
 console.log({quarticCases});
+
+const m8=x=>((x%8)+8)%8, O=[0,0,0], I=[1,0,0], t=[0,1,0];
+const add=(a,b)=>a.map((x,i)=>m8(x+b[i]));
+const neg=a=>a.map(x=>m8(-x));
+const mul=(a,b)=>{
+ const r=[0,0,0,0,0];
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i+j]+=a[i]*b[j];
+ for(let i=4;i>=3;i--){r[i-2]-=r[i];r[i-3]-=r[i];}
+ return r.slice(0,3).map(m8);
+};
+const same=(a,b)=>a.every((x,i)=>x===b[i]);
+let root;
+for(let a=0;a<8;a+=2)for(let b=0;b<8;b+=2)for(let c=1;c<8;c+=2){
+ const r=[a,b,c];
+ if(same(add(add(mul(mul(r,r),r),r),I),O))root=r;
+}
+assert(root);
+const sigma=x=>add(add([x[0],0,0],mul([x[1],0,0],root)),mul([x[2],0,0],mul(root,root)));
+assert(same(sigma(sigma(sigma(t))),t));
+function matDet(s){
+ let plus=O,minus=O;
+ for(let j=0;j<3;j++){
+   plus=add(plus,mul(mul(s[0][j],s[1][(j+1)%3]),s[2][(j+2)%3]));
+   minus=add(minus,mul(mul(s[0][j],s[1][(j+2)%3]),s[2][(j+1)%3]));
+ }
+ return add(plus,neg(minus));
+}
+let cyclicNormCases=0;
+for(let mask=1;mask<512;mask++){
+ const elt=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>(mask>>(3*i+j))&1));
+ const q=Array.from({length:3},()=>Array.from({length:3},()=>O));
+ for(let j=0;j<3;j++)for(let i=0;i<3;i++){
+   let c=elt[i];for(let z=0;z<(3-j)%3;z++)c=sigma(c);
+   if(i+j>=3)c=mul(c,[2,0,0]);
+   q[(i+j)%3][j]=c;
+ }
+ const M=matDet(q),rank=elt.findIndex(v=>!same(v,O));
+ assert(M[1]===0&&M[2]===0);
+ assert(M[0]%(2**rank)===0&&M[0]%(2**(rank+1))!==0);
+ cyclicNormCases++;
+}
+console.log({cyclicNormCases});
