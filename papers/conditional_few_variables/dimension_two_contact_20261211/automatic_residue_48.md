@@ -1,5 +1,7 @@
 # Automatic source residue: 48 variables in Vojta dimension two
 
+The [weighted-trace construction](weighted_trace_47.md) removes one further coordinate. The finite-residue packet below is also stated in [Sun, v5, Proposition 10.2](https://arxiv.org/html/2610.20691v5#S10).
+
 **Conditional theorem.** Under the same fixed-degree Vojta and retained elliptic and BB inputs as in the [50-variable construction](README.md), there is a defining polynomial for \(\mathbb Z\) in \(\mathbb Q\) with **48 total rational variables and exact degree four**. The polynomial is a sum of 36 squares of integral quadrics. The parameter choice is qualitative.
 
 This construction uses the finite-residue version of the prime packet proved in §4 below. It does not assume that a residue condition is part of the statement of Sun's Theorem 4.1.
