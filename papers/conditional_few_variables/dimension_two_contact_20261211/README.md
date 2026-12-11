@@ -1,5 +1,6 @@
 # A quartic definition using Vojta only in dimension at most two
 
+The [binary-norm guard](binary_norm_guard_46.md) lowers the count to 46.
 The [weighted-trace construction](weighted_trace_47.md) uses 47 variables under the same Vojta dimension.
 The [automatic-residue construction](automatic_residue_48.md) uses 48 variables under the same Vojta dimension.
 The [symmetric contact variant](symmetric_49.md) lowers the count from 50 to 49 under the same hypotheses.

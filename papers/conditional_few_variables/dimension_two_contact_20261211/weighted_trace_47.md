@@ -1,5 +1,7 @@
 # A weighted trace removes the source clamp: 47 variables
 
+The [binary-norm guard](binary_norm_guard_46.md) removes one guard witness under the same Vojta dimension.
+
 **Conditional theorem.** Under the hypotheses of the [48-variable dimension-two construction](automatic_residue_48.md), a sum of 35 squares of integral quadrics in **47 total rational variables** has rational input projection \(\mathbb Z\). The degree is exactly four. The coefficient selection is qualitative.
 
 Use the same five-root surface, canonical height comparison and affine exceptional reduction point as in the 48-variable proof. Choose its good prime \(q>11\) to split in \(K=\mathbb Q(\sqrt2)\), avoiding the finitely many denominators in the separately specified zero-input chart. There are arbitrarily large such primes. The contact geometry and its Vojta exceptional set are fixed before this choice. We replace the source square clamp by a local choice of weights in the elliptic trace.
