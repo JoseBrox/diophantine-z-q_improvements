@@ -18,7 +18,7 @@ source("sharedD",true);
 emit("scaledGate",sub(mul(sub(v(29),u),add(u,v(37))),u));
 for(const name of ["projective.P","projective.Z","projective.L","projective.UV","projective.ratio"])source(name);
 const x=v(39),y=v(40),xy=v(41),p1=v(42),p2=v(43);
-ok(left.length===4&&right.length===4,"root count");
+left=left.map(BigInt);right=right.map(BigInt);ok(left.length===4&&right.length===4&&new Set(left).size===4&&new Set(right).size===4,"distinct roots");
 const pairs=left.map((a,i)=>add(xy,sc(x,-right[i]),sc(y,-a),c(a*right[i])));
 emit("contact.xy",sub(xy,mul(x,y)));
 emit("contact.pair1",sub(p1,mul(pairs[0],pairs[1])));
@@ -37,10 +37,18 @@ ok(f1.get("1,1,1,1")===1n,"primitive");
 const vars=new Set([...f1.keys()].flatMap(k=>k.split(",").filter(Boolean).map(Number)));ok(vars.size===43&&Math.max(...vars)===43,"support");
 let cases=0,passes=0;for(let mu=1;mu<=31;mu+=2)for(let d=0;d<=8;d++)for(let e=0;e<=8;e++)for(const a of [-1,1])for(const b of [-1,1]){const r=2*(a*d+b*e);const es=d!==e?[-Math.max(d,e)]:Array.from({length:25+d},(_,i)=>i-d);for(const q of es)for(const [k,l]of [[3,1],[4,2]]){if(r%4!==0)ok(4*q<=-Math.abs(r)-2,"elliptic inequality");ok(4*q-k*mu!==r-l*mu,"no same-pair tie");if(4*q-k*mu>-mu/2&&r-l*mu>-mu/2){ok(d===e&&d>0&&a===1&&b===1,"formal pair");passes++}cases++}}
 let scaleCases=0;for(let m=1;m<=31;m+=2)for(let j=-31;j<=31;j++){if(2*j<m){ok(m-j>m/2,"scaled gate bound");scaleCases++}}
-return {system:{variables:43,input:1,parameter:null,regime:"Alpoge",status:"conditional transfer from 44-variable theorem; numerical coefficients illustrative",residuals:rows},stats:{variables:vars.size,quadrics:rows.length,degree:Math.max(...[...f1.keys()].map(k=>k?k.split(",").length:0)),monomials:f1.size,primitive:true,pairProfiles:cases,passingPairProfiles:passes,scaledGateProfiles:scaleCases}};
+ok((11n*11n-2n*6n*6n)%3n!==0n&&[0,1,2].every(j=>(j*j-2)%3!==0),"guard prime unramified inert and D unit");
+let poleScalings=0;for(let u0=-4n;u0<=4n;u0++){if(u0===0n)continue;for(let t0=-3n;t0<=3n;t0++)for(let p0=-2n;p0<=2n;p0++)for(let q0=-2n;q0<=2n;q0++){const P0=2n,Q0=3n,U0=p0,V0=q0;const T=u0*t0;ok(u0*((u0*p0)**2n-7n*u0*P0)===u0**3n*p0**2n-7n*u0**2n*P0,"scaled first pole row");ok(u0*((u0*q0)**2n-7n*u0*Q0)===u0**3n*q0**2n-7n*u0**2n*Q0,"scaled second pole row");ok(u0*((u0*U0)*(u0*V0)-T*T+7n*u0)===u0**3n*(U0*V0-t0*t0)+7n*u0**2n,"scaled product");poleScalings++}}
+return {system:{variables:43,input:1,parameter:null,regime:"Alpoge",status:"conditional transfer from 44-variable theorem; numerical coefficients illustrative",residuals:rows},stats:{variables:vars.size,quadrics:rows.length,degree:Math.max(...[...f1.keys()].map(k=>k?k.split(",").length:0)),monomials:f1.size,primitive:true,pairProfiles:cases,passingPairProfiles:passes,scaledGateProfiles:scaleCases,poleScalings}};
 }
 const raw=fs.readFileSync(new URL('../square_ratio_contacts_20261209/source-system-47.json',import.meta.url));
 if(crypto.createHash('sha256').update(raw).digest('hex')!=='1e4f38193e2bdd1801b2c6413a3088ebf735d37caf499000b0d4920df7e70586')throw Error('parent hash');
 const src=JSON.parse(raw); const results=[[[41,9],[241,25]],[[1,1],[0,1]],[[123,17],[-31,11]]].map(([a,s])=>checker(src,a,s));
 console.log(JSON.stringify(results.map(x=>x.stats),null,2));
 if(process.argv.includes('--write-fixture'))fs.writeFileSync(new URL('example-system-43.json',import.meta.url),JSON.stringify(results[0].system,null,2)+'\n');
+
+// A parameter file contains anchor and shift (numerator, denominator), and
+// left and right root lists. Use decimal strings for arbitrary-size integers.
+// This evaluates a chosen coefficient tuple; it does not certify the choice.
+const pos=process.argv.indexOf('--parameters');
+if(pos>=0){const input=JSON.parse(fs.readFileSync(process.argv[pos+1],'utf8'));const out=checker(src,input.anchor,input.shift,input.left,input.right);fs.writeFileSync(process.argv[pos+2],JSON.stringify(out.system,null,2)+'\n');}
