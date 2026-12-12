@@ -2,10 +2,7 @@
 
 For distinct odd primes \(p,q\), put \([q/p]=0\) or \(1\) according as \(q\) is a square or nonsquare modulo \(p\). For a finite prime set \(J\), write \(A_J\) for the matrix with these off-diagonal entries (row \(p\), column \(q\)) and with row sums zero, over \(\mathbf F_2\). Use \(A_J^{(r,r)}\) to denote deletion of row and column \(r\).
 
-Let \(j\) be positive squarefree with prime support \(J\) consisting of one prime \(r\equiv7\bmod8\) and any number of primes \(1\bmod8\). Assume
-\[
-  \det A_J^{(r,r)}=1.
-\]
+Let \(j\equiv7\bmod8\) be positive squarefree with prime support \(J\), all of whose primes are \(1\) or \(7\bmod8\). Assume a reduced minor of \(A_J\) is nonsingular, that is, \(\det A_J^{(r,r)}=1\) for some \(r\in J\).
 Let \(k\equiv1\bmod8\) be positive squarefree and coprime to \(j\), with prime support \(K\). Assume \(k\) is a square modulo each prime of \(J\), and \(j\) is a square modulo each prime of \(K\). The empty set \(K\), corresponding to \(k=1\), is allowed. Write \(E_D:y^2=x^3-D^2x\).
 
 **Theorem.**
@@ -35,21 +32,23 @@ for any \(v\mid m\), with \(A^{(v)}\) deleting column \(v\). In particular \(\ga
 
 ## The twist \(E_j\) itself
 
-The symmetric matrix \(A_J\) has kernel the constant vectors, and \(z=0\), \(y_r=1\) with all other \(y_p=0\). Sum the first equations in (1) to obtain \(b_r=0\). Then \(A_Jb=0\) gives \(b=0\), and \(A_Ja=0\) gives \(a=0\) or the constant \(1\). Since \(\gamma(j)=1\), the class group of \(\mathbf Q(\sqrt{-j})\) has no element of exact order four. Apply [Tian–Yuan–Zhang, Corollary 1.6](https://web.math.princeton.edu/~shouwu/publications/cn.pdf#page=4), case \(j\equiv7\bmod8\), \(A_1\) (also \(B_0\)). The proof via their Theorem 1.4 gives nonzero central derivative: the genus sum is the odd \(\gamma(j)\), since any additional \(1\bmod8\) factor has zero contribution. Thus there is positive rank and the only possible nonzero normalized rational class is \((a,b)=(\mathbf1,0)\). This yields the first assertion using the three-factor equation for \(E_j\).
+On \(J\), \(z=0\) and \(\sum_J y=1\). Quadratic reciprocity gives \(A_J+A_J^{\mathsf T}=D_y+yy^{\mathsf T}\); both row and column sums of \(A_J\) are zero. The minor hypothesis implies that both kernels are the constant vectors. Also
+\[
+ A_J+D_y=A_J^{\mathsf T}+yy^{\mathsf T}
+\]
+is invertible: in its kernel, summing the equations gives \(y^{\mathsf T}u=0\), hence \(A_J^{\mathsf T}u=0\), and a constant vector orthogonal to \(y\) is zero. For \(D=j\), the second equation of (1) now forces \(b=0\); the first gives constant \(a\).
 
-## The auxiliary prime and a genus-sum coefficient
+Since \(\gamma(j)=1\), the class group of \(\mathbf Q(\sqrt{-j})\) has no element of exact order four. Apply [Tian–Yuan–Zhang, Corollary 1.6](https://web.math.princeton.edu/~shouwu/publications/cn.pdf#page=4), case \(j\equiv7\bmod8\), \(B_0\). The proof via their Theorem 1.4 gives nonzero central derivative: the genus sum is the odd \(\gamma(j)\), since any additional \(1\bmod8\) factor has zero contribution by \(z=0\). Thus there is positive rank and the only possible nonzero normalized rational class is \((a,b)=(\mathbf1,0)\). This yields the first assertion using the three-factor equation for \(E_j\).
 
-Choose \(p_0\equiv3\bmod8\) with \([p_0/r]=1\) and \([p_0/q]=0\) for \(q\in J'=J\setminus\{r\}\); thus \([r/p_0]=0\). The bits \(s_p=[p_0/p]\) for \(p\in K\) can be prescribed independently. These conditions give an infinite prime progression by the Chinese remainder theorem and Dirichlet's theorem. We determine a successful choice of the bits using the genus sum (2.4) for \(D=jkp_0\).
+## The auxiliary prime and the bordered determinant
 
-Regard that sum as a Boolean polynomial in the \(s_p\), reducing powers by \(s_p^2=s_p\). Its coefficient of \(\prod_{p\in K}s_p\) can only come from partitions with every prime of \(K\) in the \(p_0\)-factor: no factor missing either endpoint of an edge sees the corresponding bit. In such a partition the \(p_0\)-factor is \(3\bmod8\) if it excludes \(r\), and \(5\bmod8\) if it includes \(r\). The latter is not allowed. The \(7\bmod8\) factor must contain \(r\). Any additional factor uses only \(1\bmod8\) primes from \(J'\), and has zero \(\gamma\).
+Prescribe \(p_0\equiv3\bmod8\) with \([p_0/q]=y_q\) for every \(q\in J\), so \([q/p_0]=0\) by reciprocity. The bits \(s_p=[p_0/p]\) for \(p\in K\) can be prescribed independently. These conditions give an infinite prime progression by the Chinese remainder theorem and Dirichlet's theorem. We determine a single assignment giving both the genus criterion and the required descent class.
 
-Delete \(p_0\) in the Rédei minor for the \(3\bmod8\) factor. Each \(s_p\) occurs only in the diagonal at \(p\). Taking the indicated coefficient therefore deletes all the \(K\)-rows and columns. If a nonempty subset \(I\) of \(J'\) remains in that factor, the matrix left on \(I\) has row sums zero: it is the induced Laplacian, since for \(q\in I\) the aggregate links to \(K\) contribute \([k/q]=0\), and its link to \(p_0\) is zero. Its determinant vanishes. Thus only the partition into \(j,p_0k\) contributes to the coefficient, with value \(\gamma(j)=1\) times the empty determinant. A Boolean polynomial with this nonzero coefficient takes value one at some assignment. For \(D=jp_0\) (the empty \(K\) case) the same argument gives the genus sum one for every such \(p_0\).
-
-This proves the two analytic rank assertions. To identify the rational class, it is essential to relate *this same genus sum* to the normalized descent, not merely to choose \(p_0\) for rank and Selmer dimension separately.
+For \(D=jp_0\), the \(p_0\)-rows in (1) give \(a_0=b_0=0\). On \(J\) the matrix block is \(A_J+D_y\), and the second equation reduces to \(A_J b_J=0\); hence \(b_J\) is constant. The first equation then gives \(a_J=b_J\) by the invertibility just proved, since \((A_J+D_y)\mathbf1=y\). Thus the normalized descent space has dimension one for \(jp_0\).
 
 ## The same choice fixes the Kummer class
 
-For either \(D\), let \(P\) denote its prime support outside \(J\), namely \(K\cup\{p_0\}\) or just \(\{p_0\}\). Let \(\mathcal W\) be the solution space of (1). Quadratic reciprocity gives
+For \(D=jp_0\) or \(jkp_0\), let \(P\) denote its prime support outside \(J\), namely \(K\cup\{p_0\}\) or just \(\{p_0\}\). Let \(\mathcal W\) be the solution space of (1). Quadratic reciprocity gives
 \[
  A+A^{\mathsf T}=D_y+yy^{\mathsf T},\qquad \mathbf1^{\mathsf T}A=y^{\mathsf T},
 \tag{3}
@@ -60,7 +59,7 @@ because the total sum of \(y\) on the support of \(D\) is zero. We also have
  \mathbf1_P^{\mathsf T}y=1,\qquad z|_J=0.
 \tag{4}
 \]
-In fact the internal block on \(P\), made row-sum-zero, has column sums zero by reciprocity: the count of \(3\bmod4\) vertices there is odd. Each \(P\)-row has zero aggregate outward character to \(J\), by the mutual square condition and \([r/p_0]=0\). The other cross sums, over \(P\)-rows at a fixed \(J\)-column, are also zero: over \(K\) use \([k/q]=0\) and reciprocity with the even \(y\)-sum on \(K\), and the \(p_0\)-row has zero \(J\)-links. This proves the first equality of (4), including the cross contributions to the diagonal.
+In fact the internal block on \(P\), made row-sum-zero, has column sums zero by reciprocity: the count of \(3\bmod4\) vertices there is odd. Each \(P\)-row has zero aggregate outward character to \(J\), by the mutual square condition and \([q/p_0]=0\) for \(q\in J\). The other cross sums, over \(P\)-rows at a fixed \(J\)-column, are also zero: over \(K\) use \([k/q]=0\) and reciprocity with the even \(y\)-sum on \(K\), and the \(p_0\)-row has zero \(J\)-links. This proves the first equality of (4), including the cross contributions to the diagonal.
 
 By [Smith, Theorem 2.2, Table 2, row 5(b)](https://arxiv.org/pdf/1603.08479v2#page=7), the genus sum is the determinant over \(\mathbf F_2\) of
 \[
@@ -80,15 +79,15 @@ We identify its kernel with \(\mathcal W\cap\{y^{\mathsf T}a=0\}\). For a kernel
 \]
 Summing globally gives \(z^{\mathsf T}a=0\): \(A\) has row sums zero, and \(\sum y=0\). Summing \(Au=D_za+yc\) over \(P\) and using (4) gives \(c=0\). Then (3) and \(\mathbf1^{\mathsf T}Au=0\) give \(y^{\mathsf T}b=0\). Using (3) again gives \(A b=D_y b+D_z a\), followed by \(A a=D_y b\). Conversely, any solution of (1) with \(y^{\mathsf T}a=0\) has \(y^{\mathsf T}b=0\) by summing the first equation and using (3). The corresponding kernel vector is \((a+b,a,0)\), as is checked by substitution.
 
-The pair \((a,b)=(\mathbf1_J,\mathbf1_J)\) always solves (1): in \(A\mathbf1_J\) the only nonzero entry is at \(r\), by the prescribed root link and mutual square conditions. It has \(y^{\mathsf T}a=1\). Consequently the normalized descent space has dimension one exactly when (5) is nonsingular. The successful genus-sum assignment proved above realizes this, so the positive-rank point must give the unique nontrivial normalized class, of \(x\)-squareclass \(j\). Gross–Zagier and Kolyvagin now give algebraic rank one and finite Tate–Shafarevich group, whose \(2\)-torsion is zero by (1) and the \(2\)-Selmer bound of Bhargava–Burungale, Lemma 2.4.
+The pair \((a,b)=(\mathbf1_J,\mathbf1_J)\) always solves (1): the vector \(A\mathbf1_J\) equals \(y\) on \(J\) and is zero on \(P\), by the prescribed links and mutual square conditions. It has \(y^{\mathsf T}a=1\). Consequently the normalized descent space has dimension one exactly when (5) is nonsingular. In particular the bordered determinant for \(jp_0\) is one. For \(jkp_0\) we now show that it takes the value one for some choice of the bits.
 
 ## Deterministic choice and checks
 
-There is also a direct way to choose the bits without enumerating partitions. Toggling \(s_p\) adds \((e_p+e_0)(e_p+e_0)^{\mathsf T}\) to \(A\), where \(0\) denotes \(p_0\). In (5) this changes only its two transposed off-diagonal blocks. Use the difference coordinates \(u_p+u_0,\ w_p+w_0\) for \(p\in K\), retaining both root coordinates. In the resulting congruence matrix, each bit toggles just one pair of symmetric off-diagonal entries joining its two difference coordinates. In characteristic two only involutions contribute to the determinant of a symmetric matrix, because other permutations cancel with their inverses. Thus on the Boolean cube, taking the coefficient of a bit deletes its two coordinates; the switched entry contributes its square, whose linear coefficient as a Boolean function is one.
+The determinant can be made one without enumerating any partitions. Toggling \(s_p\) adds \((e_p+e_0)(e_p+e_0)^{\mathsf T}\) to \(A\), where \(0\) denotes \(p_0\). In (5) this changes only its two transposed off-diagonal blocks. Use the difference coordinates \(u_p+u_0,\ w_p+w_0\) for \(p\in K\), retaining both root coordinates. In the resulting congruence matrix, each bit toggles just one pair of symmetric off-diagonal entries joining its two difference coordinates. In characteristic two only involutions contribute to the determinant of a symmetric matrix, because other permutations cancel with their inverses. Thus on the Boolean cube, taking the coefficient of a bit deletes its two coordinates; the switched entry contributes its square, whose linear coefficient as a Boolean function is one.
 
-Deleting all those pairs compresses (5) to the matrix for \(jp_0\): the coordinates in each copy of \(K\) are identified with their root coordinates, and their diagonal and border sums use \(\sum_K z=\sum_K y=0\). The compressed \(A\) is the corresponding \(A\) for \(jp_0\) by the aggregate square conditions. Its determinant is one. Fix the bits one by one so that the determinant coefficient of the product of those still unfixed stays one. This coefficient is a principal minor as just described, and its values at the two options sum to the preceding coefficient. This gives a deterministic choice using binary linear algebra before applying the prime progression.
+Deleting all those pairs compresses (5) to the matrix for \(jp_0\): the coordinates in each copy of \(K\) are identified with their root coordinates, and their diagonal and border sums use \(\sum_K z=\sum_K y=0\). The compressed \(A\) is the corresponding \(A\) for \(jp_0\) by the aggregate square conditions. Its determinant is one. Fix the bits one by one so that the determinant coefficient of the product of those still unfixed stays one. This coefficient is a principal minor as just described, and its values at the two options sum to the preceding coefficient. This gives a deterministic choice using binary linear algebra before applying the prime progression. An odd genus sum gives analytic rank one on both curves; the unique normalized nonzero class of (1) is therefore represented by a nontorsion rational point of \(x\)-squareclass \(j\). Gross–Zagier and Kolyvagin give algebraic rank one and finite Tate–Shafarevich group, whose \(2\)-torsion is zero by (1) and the \(2\)-Selmer bound of Bhargava–Burungale, Lemma 2.4.
 
-The accompanying [check.mjs](check.mjs) verifies the genus sum, bordered determinant and kernel-dimension identity under 1,220 assignments in 180 abstract reciprocity-consistent graphs, including 120 graphs with \(3\bmod4\) complement primes. It also checks the empty-complement comparison and a successful assignment for each graph. The script runs with `node check.mjs`. It does not compute elliptic ranks.
+The accompanying [check.mjs](check.mjs) verifies the genus sum, bordered determinant and kernel-dimension identity under 3,660 assignments in 540 abstract reciprocity-consistent graphs. Of these graphs, 360 have \(3\bmod4\) complement primes and 360 have several \(7\bmod8\) contact primes. It also checks the empty-complement comparison and a successful assignment for each graph. The script runs with `node check.mjs`. It does not compute elliptic ranks.
 
 ## Application and limit
 

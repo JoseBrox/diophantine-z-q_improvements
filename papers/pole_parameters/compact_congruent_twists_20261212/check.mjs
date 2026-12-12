@@ -61,24 +61,27 @@ function check(G, R, I, J) {
 }
 let seed = 134237;
 function bit() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed >>> 31; }
-let trials = 0, assignments = 0, nonsymmetric = 0;
+let trials = 0, assignments = 0, nonsymmetric = 0, multipleSeven = 0;
+for (const JR of [[7,1,1],[7,7,7],[7,7,7,1]])
 for (const K of [[],[5,5],[3,3],[7,7],[3,7,5],[3,3,1],[7,7,1],[5,5,1],[3,7,5,1]]) {
   for (let rep = 0; rep < 20; rep++) {
-    const J = 3, kI = range(K.length).map(i => J+i), root = J+K.length;
-    const bad = kI.filter(i => y(K[i-J])), R = [7,1,1,...K,3];
+    const J = JR.length, jI = range(J), kI = range(K.length).map(i => J+i), root = J+K.length;
+    const bad = kI.filter(i => y(K[i-J])), R = [...JR,...K,3];
     const G = R.map(() => R.map(() => 0));
     const set = (i,j,v) => { G[i][j]=v; G[j][i]=v^(y(R[i]) & y(R[j])); };
-    set(0,1,1); set(0,2,1); set(1,2,bit());
-    set(0,root,1);
+    if (JR[1] === 1) { set(0,1,1); set(0,2,1); set(1,2,bit()); }
+    else { set(0,1,1); set(1,2,1); set(2,0,1); if(J===4) set(0,3,1); }
+    for (const q of jI) set(q,root,y(R[q]));
+    if (!nonsing(lap(G,jI).slice(1).map(r=>r.slice(1)))) throw Error("nonzero J cofactor");
     // Each J row has even cross sum. Reverse K rows also have even sum.
-    for (const i of [1,2]) {
+    for (const i of jI.slice(1)) {
       const row = kI.map((_,j) => j+1 < kI.length ? bit() : 0);
       if (row.length) row[row.length-1] = parity(row);
       kI.forEach((j,k) => set(i,j,row[k]));
     }
-    for (const p of kI) set(0,p,y(R[p])^G[1][p]^G[2][p]);
+    for (const p of kI) set(0,p,y(R[p])^parity(jI.slice(1).map(i=>G[i][p])));
     for (const p of kI) for (const q of kI) if (p<q) set(p,q,bit());
-    if (!check(G,R,[0,1,2,root],J)) throw Error("empty complement");
+    if (!check(G,R,[...jI,root],J)) throw Error("empty complement");
     let viable = false;
     for (let a = 0; a < (1<<kI.length); a++) {
       kI.forEach((p,i) => set(p,root,a>>i&1));
@@ -88,7 +91,8 @@ for (const K of [[],[5,5],[3,3],[7,7],[3,7,5],[3,3,1],[7,7,1],[5,5,1],[3,7,5,1]]
     if (!viable) throw Error("no one-prime solution");
     trials++;
     if (bad.length) nonsymmetric++;
+    if (JR[1]===7) multipleSeven++;
   }
 }
 console.log("checked",assignments,"assignments in",trials,"reciprocity graphs;",nonsymmetric,
-  "graphs have 3 mod 4 complement primes; empty-complement comparison also passed");
+  "graphs have 3 mod 4 complement primes and",multipleSeven,"have multiple 7 mod 8 contact primes; empty-complement comparison also passed");
