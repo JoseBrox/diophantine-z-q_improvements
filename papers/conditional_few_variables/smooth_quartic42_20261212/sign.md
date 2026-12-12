@@ -36,7 +36,7 @@ blowup charts one normal parameter remains anti-invariant and
 the ratios of all other normal parameters to it are invariant.
 Thus the resulting smooth model \(U\), with morphism \(p:U\to V\),
 has disjoint smooth divisorial fixed components only, possibly none.
-The quotient \(\pi:U\to W\) is smooth projective. Locally at a
+The quotient variety \(W\) is smooth and projective. The quotient map \(\pi:U\to W\) is finite flat of degree two. Locally at a
 fixed point its completed coordinates replace the one anti-invariant
 parameter by its square. Away from the fixed locus the action is
 free. The reduced branch divisor \(B\) has disjoint smooth geometric

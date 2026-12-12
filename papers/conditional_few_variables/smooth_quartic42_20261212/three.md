@@ -153,8 +153,8 @@ Here are additional details for the present choices.
    All intersections, missing loci and additive constants are
    processed as in the effective procedure. For the source
    threefold use the bound on the **whole** discrepancy from its
-   five blowups, including the first blowup. The new discriminant
-   term is at most \(y+\log 2\). In the source-exception case
+   five blowups, including the first blowup. The sign quotient contributes
+   at most \(y\) plus a computable fixed error. In the source-exception case
    record the fixed trace supports and include their costs in
    the additive constant. Compute an upper bound for
    \(m^2/(1+H+V)\) using the explicit carrier estimate.
@@ -218,7 +218,7 @@ and congruence costs, comparison (1) and (4) give
 This suffices for the stated ranges.
 
 For \(M=2^j\) in the search enumerate \(m^2\le C(1+10(j+1))\)
-and all torsion translates. For each prime test reduced \(a,b\)
+and all torsion translates, omitting the identity before computing the trace. For each prime test reduced \(a,b\)
 with \(\Lambda\mid b,\ |a|^{20}\le\Lambda^{31}\) and
 \(b^{20}\le\Lambda^{41}\). Put \(P=\max(a^2,b^2/\Lambda)\).
 Retain only
