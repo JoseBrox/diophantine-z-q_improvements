@@ -64,6 +64,11 @@ jobs:
           python -B papers/conditional_few_variables/smooth_trace38_20261212/check38.py | diff -u papers/conditional_few_variables/smooth_trace38_20261212/trace38_receipt.jsonl -
           python -B papers/conditional_few_variables/smooth_trace38_20261212/independent38.py --receipt papers/conditional_few_variables/smooth_trace38_20261212/trace38_receipt.jsonl
           python -B papers/conditional_few_variables/smooth_trace38_20261212/padic38.py | diff -u papers/conditional_few_variables/smooth_trace38_20261212/padic38.json -
+          python -B papers/conditional_few_variables/norm37_20261212/check37.py | diff -u papers/conditional_few_variables/norm37_20261212/norm37_receipt.jsonl -
+          python -B papers/conditional_few_variables/norm37_20261212/independent37.py --compare papers/conditional_few_variables/norm37_20261212/norm37_receipt.jsonl | diff -u papers/conditional_few_variables/norm37_20261212/independent37.json -
+          python -B papers/conditional_few_variables/norm37_20261212/padic37.py | diff -u papers/conditional_few_variables/norm37_20261212/padic37.json -
+          python -B papers/conditional_few_variables/norm37_20261212/padic37.py 47 7 6 8 1 | diff -u papers/conditional_few_variables/norm37_20261212/padic37_deep.json -
+          python -B papers/conditional_few_variables/norm37_20261212/rational37.py | diff -u papers/conditional_few_variables/norm37_20261212/rational37.json -
           python -B docs/audits/conditional_fibers_20261212/precision_one.py | diff -u docs/audits/conditional_fibers_20261212/precision_one.json -
           python -B papers/conditional_few_variables/plane25_20261212/jet25_20261212.py | diff -u papers/conditional_few_variables/plane25_20261212/jet25_receipt.txt -
           python -B papers/conditional_few_variables/plane25_20261212/lowconics25_20261212.py | diff -u papers/conditional_few_variables/plane25_20261212/lowconics25_receipt.txt -
