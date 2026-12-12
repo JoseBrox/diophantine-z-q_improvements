@@ -76,6 +76,21 @@ jobs:
           python -B papers/conditional_few_variables/plane36_20261212/graph_sieve36.py | diff -u papers/conditional_few_variables/plane36_20261212/graph_sieve36.txt -
           python -B papers/conditional_few_variables/plane36_20261212/padic36.py | diff -u papers/conditional_few_variables/plane36_20261212/padic36.json -
           python -B papers/conditional_few_variables/plane36_20261212/padic36_deep.py | diff -u papers/conditional_few_variables/plane36_20261212/padic36_deep.json -
+          python -B papers/conditional_few_variables/center35_20261212/check35.py | diff -u papers/conditional_few_variables/center35_20261212/centered_compiler.json -
+          python -B papers/conditional_few_variables/center35_20261212/independent35.py --receipt papers/conditional_few_variables/center35_20261212/centered_compiler.json | diff -u papers/conditional_few_variables/center35_20261212/independent35.jsonl -
+          python -B papers/conditional_few_variables/center35_20261212/check35.py --coefficient-c 13 | diff -u papers/conditional_few_variables/center35_20261212/compiler_c13.json -
+          python -B papers/conditional_few_variables/center35_20261212/independent35.py --coefficient-c 13 --receipt papers/conditional_few_variables/center35_20261212/compiler_c13.json | diff -u papers/conditional_few_variables/center35_20261212/coefficients_c13.jsonl -
+          python -B papers/conditional_few_variables/center35_20261212/rational35.py | diff -u papers/conditional_few_variables/center35_20261212/rational35.json -
+          python -B papers/conditional_few_variables/center35_20261212/centered_check.py | diff -u papers/conditional_few_variables/center35_20261212/centered_receipt.json -
+          python -B papers/conditional_few_variables/center35_20261212/odd_carrier.py | diff -u papers/conditional_few_variables/center35_20261212/odd_carrier.json -
+          python -B papers/conditional_few_variables/center35_20261212/center_carrier.py | diff -u papers/conditional_few_variables/center35_20261212/center_carrier.json -
+          python -B papers/conditional_few_variables/center35_20261212/odd_gate_padic.py | diff -u papers/conditional_few_variables/center35_20261212/odd_gate_padic.json -
+          python -B papers/conditional_few_variables/center35_20261212/center_padic.py | diff -u papers/conditional_few_variables/center35_20261212/center_padic_final.json -
+          python -B papers/conditional_few_variables/center35_20261212/center_padic.py --compiler-fixture | diff -u papers/conditional_few_variables/center35_20261212/center_padic_227.json -
+          python -B papers/conditional_few_variables/center35_20261212/locks35.py | diff -u papers/conditional_few_variables/center35_20261212/locks35.json -
+          python -B papers/conditional_few_variables/center35_20261212/plane35.py | diff -u papers/conditional_few_variables/center35_20261212/plane35.txt -
+          python -B papers/conditional_few_variables/center35_20261212/check_split.py | diff -u papers/conditional_few_variables/center35_20261212/check_split.txt -
+          python -B papers/conditional_few_variables/center35_20261212/split_lock.py | diff -u papers/conditional_few_variables/center35_20261212/split_lock.json -
           python -B docs/audits/conditional_fibers_20261212/auxiliary_20261212/replay.py > /tmp/auxiliary_20261212.json
           python -B docs/audits/conditional_fibers_20261212/precision_one.py | diff -u docs/audits/conditional_fibers_20261212/precision_one.json -
           python -B papers/conditional_few_variables/plane25_20261212/jet25_20261212.py | diff -u papers/conditional_few_variables/plane25_20261212/jet25_receipt.txt -
