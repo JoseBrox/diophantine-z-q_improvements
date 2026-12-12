@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
   "date": "2026-12-12",
-  "audited_main": "051b191c60c9d8ef25e550dfa71f5014c26de73b",
+  "audited_main": "9bdc6dca0880afefcdd8ebae1839296d2ecb078d",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -242,8 +242,29 @@
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/2a081f9fa690585085e7a03ae8881f6154245596/papers/conditional_few_variables/eight_lines_20261212/README.md"
     },
     {
-      "id": "alpoge_quartic43",
+      "id": "alpoge_quartic42",
       "comparison_class": "alpoge_quartic_ineffective",
+      "total_variables": 42,
+      "degree": {
+        "kind": "exact",
+        "value": 4
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "conditional on Alpöge's using fixed-field Vojta in dimension ≤5, Kawamata's structure theorem, Mordell–Lang, Sun v5 Theorem 7.1 and BB v2 Lemma 2.2",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/README.md",
+      "row": "| [Smooth contact quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/README.md) | conditional on Alpöge's (fixed-field Vojta in dimension ≤5) | **42** | **4, exact**. [32 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/check.py). Qualitative parameters. [Exceptional curves](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/log.md) and [specialization](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/no_section.md). Retains Sun and BB |",
+      "source_commit": "e96b042c151f3718ea7d632ffd60f8e02f2584ad",
+      "effectivity": "ineffective",
+      "rows": 32,
+      "finite_checks": "Two exact expansions of three illustrative fixtures. Four projective patches, 24 zero assignments, 75 modular evaluations and 8405 source, 13120 inert and 420 ordinary profiles. No numerical defining specialization.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/check.py",
+      "coefficient_height": "Not evaluated for a certified defining member.",
+      "vojta_max_dimension": 5,
+      "monomials": 1165
+    },
+    {
+      "id": "alpoge_quartic43",
+      "comparison_class": "alpoge_quartic_dim3_ineffective",
       "total_variables": 43,
       "degree": {
         "kind": "exact",
@@ -513,9 +534,9 @@
     }
   ],
   "verification_status": {
-    "main_latest_run": "48754364699",
-    "main_readme_checker": "PASS on 051b191c60c9d8ef25e550dfa71f5014c26de73b",
-    "main_full_CI": "PASS on 051b191c60c9d8ef25e550dfa71f5014c26de73b in runs 48754364699 and 48754330097. See the candidate commit for its separate checks.",
+    "main_latest_run": "48971559952",
+    "main_readme_checker": "PASS on 9bdc6dca0880afefcdd8ebae1839296d2ecb078d",
+    "main_full_CI": "PASS on the integrated 9bdc6dca0880afefcdd8ebae1839296d2ecb078d in run 48971559952. See the candidate commit for its separate checks.",
     "sun_li_branch_run": 46930711976,
     "folded_finite_checks": "passed",
     "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py",
@@ -653,7 +674,7 @@
       "readme": "passed on 8b3e2f6",
       "status": "v81 passed; legacy v80 two-row assertion failed. v80 selector updated to use the live comparison classes while preserving historical checks; replay pending."
     },
-    "main_verified_sha": "051b191c60c9d8ef25e550dfa71f5014c26de73b",
+    "main_verified_sha": "9bdc6dca0880afefcdd8ebae1839296d2ecb078d",
     "conditional_dimension_completion_20261209": {
       "base_main": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
       "proofs": [
@@ -858,6 +879,13 @@
       "review_scope": "Selective compact quartic import, independent arithmetic review through the stated external inputs, simple-contact and effective continuations. Original branch run 48960321914 failed a separate manifest entry. The 48-coordinate ordinary-abc result uses the new weighted order sieve. Distinct from the older degree-eight homogeneous proposal.",
       "verification": "Python 3.12.14 with SymPy 1.14.0, PassageMath PARI 10.8.14 and Node.js 24.22.3. See the pinned proof directories for exact checks. Inherited analytic and realization results have not been independently proved. No numerical threshold was evaluated.",
       "cross_track": "No change to the model, interpretation, undecidability or number-field ledgers. No new compiled transfer is claimed."
+    },
+    "smooth_quartic42_20261212": {
+      "source_commit": "e96b042c151f3718ea7d632ffd60f8e02f2584ad",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e96b042c151f3718ea7d632ffd60f8e02f2584ad/papers/conditional_few_variables/smooth_quartic42_20261212/README.md",
+      "scope": "Lead conditional proof and separate checks of the smooth contact, source and isogeny arguments. Retains the rank-one carrier, Sun and Bhargava–Burungale. No independent proof of those arithmetic inputs or numerical coefficient selection.",
+      "regimes": "Five-dimensional fixed-field Vojta for the qualitative 42. The 43 and 44 proofs in dimensions three and two remain separate, including specified versions under the explicit hypotheses.",
+      "cross_track": "The identity domain also has the new conditional relative width. No strict ambient arithmetic graph or compiled undecidability transfer is inferred."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
