@@ -88,11 +88,15 @@ for row in wanted:
         assert row["total_variables"] == 1 + row["source_existential_unknowns"]
     if "_quartic_" in row["comparison_class"]:
         assert row["degree"] == {"kind": "exact", "value": 4}
+    if "_degree6_" in row["comparison_class"]:
+        assert row["degree"] == {"kind": "exact", "value": 6}
     if "_degree8_" in row["comparison_class"]:
         assert row["degree"] == {"kind": "exact", "value": 8}
     if row["comparison_class"].startswith(("WM_", "OM_", "weak_abc_")):
         assert "conditional" in row["status"]
 # Counts may improve: do not pin historic record numbers in the checker.
+assert "general_degree6_effective" in classes
+assert "general_degree6_ineffective" in classes
 assert "general_quartic_effective" in classes
 assert "general_quartic_ineffective" in classes
 assert "general_unrestricted_effective" in classes
