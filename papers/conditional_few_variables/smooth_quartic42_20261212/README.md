@@ -1,5 +1,7 @@
 # An integer-defining quartic in 42 rational variables
 
+The [prime-coefficient version](three.md) also gives 42 variables through dimension three using only rational-point Vojta over the rationals, with a terminating prescription under explicit Vojta. This page presents the fixed-field version.
+
 **Theorem, conditional on Alpöge's.** There is an integer polynomial of
 exact degree four in **42 rational variables including the input** whose
 first-coordinate projection over \(\mathbf Q\) is exactly \(\mathbf Z\).
