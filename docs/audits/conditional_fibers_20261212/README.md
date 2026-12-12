@@ -4,6 +4,8 @@ The Sol 6.2 auxiliary verifier reviewed the [quartic](../../../papers/conditiona
 
 The [follow-up audit](trace39.md) checks the shifted trace gate and the 39-variable quartic.
 
+The [smooth contact audit](smooth38.md) covers the 38-variable construction on the isogenous curve and its explicit procedure.
+
 ## Shared ordered packet
 
 - Both conjugate curves have good reduction outside 2 and 7. The inverse images of the two sections under multiplication by 64 are finite étale there. Each section extends by properness. Their joint splitting field over the quadratic field, composited with the Gaussian ray field of modulus `16·7`, is Galois over the rationals and has ramification only at 2 and 7. At a prime split in the quadratic field, Frobenius having a fixed point in each set is equivalent to divisibility by 64 in both residue-field groups. The condition survives conjugation, which may exchange the two sets.
