@@ -27,7 +27,16 @@ for current counts; the older research sections below are historical.
    multiplier and shared scalar guard without another ordinary coordinate.
    Use that extra precision only after proving a positive contact lower
    bound; it cannot overcome an unbounded family with zero odd radical.
-2. **Prove realization on the actual detector image.** A fixed finite
+2. **Prove realization on the actual detector image.** The
+   [curve-image theorem](../papers/conditional_few_variables/bb_curve_images_20261212/README.md)
+   rules out defining the integers by a receiver accepting any rational
+   image of either full BB surface of relative dimension at most one
+   over the eight-line or compact quartic base. Such a receiver accepts
+   every rational input outside a finite
+   set, even if it abandons the old local implication. Seek a genuinely
+   new curve, a subfamily with an independent lifting argument, or fewer
+   point variables. The [five sign quotients](../papers/conditional_few_variables/bb_curve_images_20261212/sign_quotients.md)
+   remain two-dimensional. A fixed finite
    menu of nonsplit quadratic norm tests cannot handle all deeply
    prepared inputs, by the new
    [scaled norm-menu theorem](../papers/conditional_few_variables/reduction_under10_20261209/README.md).
