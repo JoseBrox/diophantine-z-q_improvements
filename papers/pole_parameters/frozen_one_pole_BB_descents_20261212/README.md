@@ -40,3 +40,5 @@ For \(C_+\) the quartic is this equation with \(k=k_+\), \(N=N_+\). For \(C_-\) 
 \]
 
 A finite menu of the two projective quartics uses just one ordinary pole coordinate plus a finite square-root choice (the infinity charts are separate finite branches). Thus the menu would remove an ordinary coordinate from a prepared construction if one could prove that its actual scalars always meet at least one of the displayed global conditions, or arrange the canonical witnesses to do so. Local solubility, or a positive rank assertion for either twist without control of the \(x\)-class, does not establish that conclusion. In particular this is a criterion for a possible one-variable saving, not a verified smaller defining polynomial.
+
+The global condition is not automatic: [an elementary counterexample](double_counterexample.md) rules out both choices, and [a second certificate](cassels_counterexample.md) does so even in squarefree class seven.
