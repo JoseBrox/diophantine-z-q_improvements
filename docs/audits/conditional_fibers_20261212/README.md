@@ -6,6 +6,8 @@ The [follow-up audit](trace39.md) checks the shifted trace gate and the 39-varia
 
 The [single-residue review](precision_one.md) and [plane review](plane25.md) check the next reduction to a [25-variable sextic](../../../papers/conditional_few_variables/plane25_20261212/README.md).
 
+The [five-line review](plane36.md) covers the [36-variable quartic](../../../papers/conditional_few_variables/plane36_20261212/README.md), the specialization and exceptional-cover arguments, and the corrected lift at the diagonal prime.
+
 The [determinant review](norm37.md) checks the six-coordinate comparison, norm identity and two depths of local lift for the [37-variable quartic](../../../papers/conditional_few_variables/norm37_20261212/README.md).
 
 The [smooth contact audit](smooth38.md) covers the 38-variable construction on the isogenous curve and its explicit procedure.
