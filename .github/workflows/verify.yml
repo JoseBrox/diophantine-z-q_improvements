@@ -91,6 +91,18 @@ jobs:
           python -B papers/conditional_few_variables/center35_20261212/plane35.py | diff -u papers/conditional_few_variables/center35_20261212/plane35.txt -
           python -B papers/conditional_few_variables/center35_20261212/check_split.py | diff -u papers/conditional_few_variables/center35_20261212/check_split.txt -
           python -B papers/conditional_few_variables/center35_20261212/split_lock.py | diff -u papers/conditional_few_variables/center35_20261212/split_lock.json -
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B check_local_identities.py | diff -u local_identities.json -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B symmetric/check-symmetric-carrier-20261212.py | diff -u symmetric/check-symmetric-carrier-20261212.log -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B odd/odd_root_check_20261212.py | diff -u odd/odd_root_20261212.json -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B odd/wrong_sign.py | diff -u odd/wrong_sign.json -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B selectors/check_delta_selector_20261212.py | diff -u selectors/delta_selector_receipt_20261212.txt -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B selectors/gate24_flags_20261212.py | diff -u selectors/gate24_flags_20261212.txt -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B selectors/gate24_flags2_20261212.py | diff -u selectors/gate24_flags2_20261212.txt -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212 && python -B kummer/check_projected_k3_20261212.py | diff -u kummer/projected_k3_receipt_20261212.txt -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B involution_lock.py | diff -u involution_lock.json -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B rulings35.py | diff -u rulings35.txt -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B check-center35-signs-20261212.py | diff -u check-center35-signs-20261212.log -)
+          (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B center35-shortsigns-20261212.py | diff -u center35-shortsigns-20261212.log -)
           python -B docs/audits/conditional_fibers_20261212/auxiliary_20261212/replay.py > /tmp/auxiliary_20261212.json
           python -B docs/audits/conditional_fibers_20261212/precision_one.py | diff -u docs/audits/conditional_fibers_20261212/precision_one.json -
           python -B papers/conditional_few_variables/plane25_20261212/jet25_20261212.py | diff -u papers/conditional_few_variables/plane25_20261212/jet25_receipt.txt -

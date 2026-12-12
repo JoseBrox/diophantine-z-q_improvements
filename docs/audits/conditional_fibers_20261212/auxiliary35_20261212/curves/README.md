@@ -1,0 +1,53 @@
+# Audit of the earlier centered fixed-curve arguments
+
+12 December 2026. These lemmas precede the split-prime sign-vector exclusion. The review concerns the stated fixed-curve and finite-level arguments. The four notes together still leave the rank-two four-mark case of the older approach.
+
+## First curve sieve
+
+The estimate in §2 works for a fixed rational normalization with Galois-stable marks and the stated local comparison. At nonzero finite comparison values the omitted exceptional divisors of the comparison blowups have discrepancy one before omission. At even source zeros or poles one needs the separately stated condition that a simple hit is impossible outside the fixed, carrier and label supports. No blowup is needed at those marks. A term with total mark order \(j\ge3\) contributes at most \(2-j\le-j/3\), which supplies the high-order budget. The height bound and dyadic count apply outside the proper Vojta exception. The genus-one height and label count work on the same footing. Removing those exceptions uses the companion cover and graph arguments.
+
+The elementary counts following the height bound give a standalone lemma. For \(r\ge7\), primitive pairs suffice. For \(r=6\), a missed irreducible odd block gives a square equation with uniform \(O(D^{1/3})\) points per fixed denominator and squarefree part by the two-variable determinant argument. For \(r=5,o=2\), the two distinct parity types make the odd marks rational. A norm that vanishes in (6) gives a finite list of graph relations. If its ratio is nonrational it has no rational assignment, and otherwise the graph has to be handled separately. In the nonvanishing branch the affine determinant calculation covers a rational comparison mark. A transitive cubic comparison orbit gives a smooth complete intersection of two quadrics at each fixed nonzero denominator. In splitting coordinates at most one squared coordinate can vanish, so the two Jacobian rows are independent. Using \(4N\) monomials on the degree-four curve at primes of size \(D^{1/3}\) gives the claimed strict exponent saving.
+
+For \(r=5,o=4\), the ideal descent works once there is a Galois-stable missed block of degree two or three. Norm and unit reduction bounds hold in the étale algebra component by component. A cubic block gives a nonsingular conic in the projective descent coordinates. For a quadratic block, the discriminant of the complementary binary quartic has the fixed factor \(\operatorname{Nm}(\delta)^6\). Outside fixed support its prime divisors lie over the first block, so they cannot divide the quartic value at the primitive original pair. At the remaining bad primes the discriminant orders stay bounded. The projective Hensel classes and primitive lattice bound then give the claimed high-modulus count. The low-modulus estimate comes from the size bound and the quartic's nonzero leading coefficient after a bounded change of variables. This argument covers reducible missed blocks.
+
+A sufficient hypothesis for the missed-block conclusion is the presence of the two opposite primary parity types among the four odd source marks, together with the separate derangement exclusion. An orbit of size at most two at the large prime leaves a block of size at least two. A cubic hit orbit would exhaust the mixed marks and is excluded by the derangement lemma. [Source note](center35first_20261212.md)
+
+## Derangement lemma
+
+The cubic and even-degree orbit exclusions are complete under the indicated local coefficient choices. The torsion and division field is a Galois 2-extension because the curve has full rational 2-torsion over \(K\). At the inert prime 29 one uses the square of rational Frobenius on the preimages under \([32]\). At 31 one uses the two split sets. I independently counted the residue groups and found group order and point order \((800,20)\) at 29 and \((32,8),(32,16)\) at the two slots of 31. In each case \([2]R\) has positive even order and is outside the image of \([32]\).
+
+For a cubic the only possible nontrivial intersection of its splitting field with a Galois 2-extension is the discriminant field. The residue classes 3, 5 and 7 modulo eight cover the required compatibility. For an even orbit with transitive kernel \(N\), the fixed-point average in the indicated coset is one. Taking the odd part out of the order of any coset lift gives an element of 2-power order in the same coset. Its fixed-point count is even, forcing a derangement in that coset. If \(N\) is intransitive, the abelian quotient acts transitively on its blocks. One of the generators 3 or 5 acts without fixed blocks, and any compatible lift of the desired local Frobenius suffices.
+
+Keep the auxiliary primes off the fixed models' bad support. In the local gate require the additional correction character and the prescribed odd orders of \(k_*\) and \(\chi\). In the final CRT construction choose \(c\) coprime to the entire earlier progression modulus, not just 35. This makes the additional choice \(\Lambda\equiv1\bmod c\) independent of that progression. [Derangement note](center35-derangement-20261212.md)
+
+## Two pencils
+
+The normal-section inequalities give a valid bounded-degree generic-family lemma. The derivative determinant has degree \(2(p+q)-2\), and the deficit at a simple contact is correctly accounted for relative to the pullback of the six fixed fibers and the diagonal. The \(b\)-independent argument yields at least five marks. In its stationary subcase the only possible small degrees are 1 and 2, and the forced quadratic map has derivative 4 at its secondary fixed mark, yielding the additional simple diagonal contact. When \(r=5,o=4\), the generic denominator fiber supplies a missed block if it has degree two or three. In degree one the mixed point is rational because the denominator-pencil function is a rational degree-one map and takes a rational value there. The same result applies in the interchanged stationary parameter case with its genericity conditions.
+
+The moving argument gives \(r\ge4\). At equality the two lost-contact counts agree, and the reduced normal pencil has that common degree. The derivative ratio at a mixed contact of a given index is \(((\alpha_i-b)/(\alpha_i-a))^2\), giving the stated bound on the number of such branches for that index. The rank-one equality analysis correctly reduces the surviving curves to the six rulings and three involution graphs. It uses the two base points of the pencil and the fact that a nonconstant restriction would produce an isolated odd denominator pole outside the old boundary.
+
+The rank-two equality case with a positive common lost-contact count is unresolved in this note. The residual pencil controls how many mixed branches have one shift index, without ruling them all out. Generic claims here need a degree bound before specializing the family and then avoidance of the finitely many proper incidence loci. They do not prove the count for a given arbitrary specialized curve. [Geometry note](geometry.md)
+
+A separate positive calculation eliminates the three rank-one involution graphs with one further parity lock. The involution exchanging \(a,-a\) and \(b,c\) has matrix with diagonal \(a^2+bc,-a^2-bc\) and off-diagonal entries \(-(b+c)a^2,b+c\), up to a common scalar. Its diagonal fixed-point discriminant has class \((a^2-b^2)(a^2-c^2)\). Require the shifts to be congruent to \(1,2,4\) at an auxiliary prime \(q'\equiv3\bmod8\), \(q'\equiv2\bmod5\) where \(v_{q'}(k_*)\) is odd, \(v_{q'}(\chi)\) is even and the gate forces \(v_{q'}(AB)\) even. The three discriminant classes are \(5,-1,5\), all nonsquare. The pole marks of the graphs are mixed and forbidden there. There is also no rational residue at a diagonal fixed point. This calculation needs its own residue conditions and does not apply to arbitrary shifts. [Finite check](involution_lock.py)
+
+## Six rulings
+
+The finite ruling exclusion is complete under its own congruence choices. The product restriction along each line has the stated three powers of \(1-F'\) and two partner factors. At a paired prime an odd primary order can therefore occur only at source order one, with the displayed leading cancellation. For the inert unit computation the norm is insensitive to the choice of sign of the recovered reference root. At deep reduction to \(T_\pm\), the formal logarithm varies by a rational scalar when the label remains in its residue class, so the normalized norm varies by a square. Thus the leading source character is periodic for the fixed period even when the depth grows.
+
+The order table replay matched for all 39 primes. The period is \(1{,}261{,}260\), there are 26 constrained coordinates per ruling index, and the bound \(6M_0\,2^{13}<2^{39}\) is correct. The required shifts and the selected unit signs can be imposed by CRT. This uses the given finite prime table and does not need any smooth-order density theorem. [Ruling note](rulings.md) · [Order check](rulings35.py)
+
+## Scope and reproduction
+
+These are independent ingredients of an earlier approach to excluding
+fixed projections. The [completed proof](../../../../../papers/conditional_few_variables/center35_20261212/README.md)
+instead uses [simultaneous splitting and squareclasses](../../../../../papers/conditional_few_variables/center35_20261212/split.md)
+for *all* fixed curves. It does not require the outstanding classification or any of the special shifts here. In the first sieve, \(g\) encodes the reciprocal of the source ratio with the fixed scalar indicated there. The hypotheses on missed blocks, the graph exclusions and the proper exceptions in the Vojta calls are part of that counting lemma. The generic statements of the two-pencil analysis concern bounded families as indicated in the note.
+
+The lead supplied the 39-prime ruling argument and checked the unit conditions on the determinant, including the need to change its coefficient at 11. The conics agent supplied the derangement proof and sign computations, including the stronger [eleven-prime certificate](rulings.md#two-explicit-sign-checks). The source agent supplied the first sieve and the receiver agent the two-pencil argument. The Sol 6.2 verifier supplied this audit and the involution test. The tests at 29 and 31 are in the [main finite checker](../../../../../papers/conditional_few_variables/center35_20261212/locks35.py).
+
+Run in this directory with Python 3.12 and SymPy 1.14.
+
+    python -B involution_lock.py | diff -u involution_lock.json -
+    python -B rulings35.py | diff -u rulings35.txt -
+    python -B check-center35-signs-20261212.py | diff -u check-center35-signs-20261212.log -
+    python -B center35-shortsigns-20261212.py | diff -u center35-shortsigns-20261212.log -

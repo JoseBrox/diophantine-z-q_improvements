@@ -16,6 +16,8 @@ The [smooth contact audit](smooth38.md) covers the 38-variable construction on t
 
 The [auxiliary audits](auxiliary_20261212/README.md) include a three-witness obstruction on a fixed six-entry base, an alternate norm construction, the cubic chord chart, the asymmetric zero guard and the unrestricted shift. The obstruction uses the same plane at infinity on every line of the base. It gives no general lower bound on witness counts.
 
+The [auxiliary carrier and selector checks](auxiliary35_20261212/README.md) preserve two 36-coordinate charts, a 19-coordinate odd-root carrier with a wrong-sign example, cubic selectors, a four-witness projection over a parameter field and an eleven-prime exclusion of six lines. None changes the current counts.
+
 ## Shared ordered packet
 
 - Both conjugate curves have good reduction outside 2 and 7. The inverse images of the two sections under multiplication by 64 are finite étale there. Each section extends by properness. Their joint splitting field over the quadratic field, composited with the Gaussian ray field of modulus `16·7`, is Galois over the rationals and has ramification only at 2 and 7. At a prime split in the quadratic field, Frobenius having a fixed point in each set is equivalent to divisibility by 64 in both residue-field groups. The condition survives conjugation, which may exchange the two sets.
