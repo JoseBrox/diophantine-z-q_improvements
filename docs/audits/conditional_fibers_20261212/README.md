@@ -4,6 +4,8 @@ The Sol 6.2 auxiliary verifier reviewed the [quartic](../../../papers/conditiona
 
 The [follow-up audit](trace39.md) checks the shifted trace gate and the 39-variable quartic.
 
+The [single-residue review](precision_one.md) and [plane review](plane25.md) check the next reduction to a [25-variable sextic](../../../papers/conditional_few_variables/plane25_20261212/README.md).
+
 The [smooth contact audit](smooth38.md) covers the 38-variable construction on the isogenous curve and its explicit procedure.
 
 ## Shared ordered packet

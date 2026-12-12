@@ -1,0 +1,19 @@
+# Precision-one comparison and height audit
+
+The Sol 6.2 verifier and lead reviewed the [single-residue argument](../../../papers/conditional_few_variables/smooth_trace38_20261212/precision_one.md). The [replay](precision_one.py) and [receipt](precision_one.json) record the finite parts of this audit.
+
+The precision-one argument works with the smooth-chart source and the same effective exception inputs. It assumes the replacement gate gives comparison at every retained simple contact with integral input, including primes dividing the input numerator. Denominator primes in the source comparison are handled by the height estimate.
+
+## Loss accounting
+
+At a good denominator prime of `X` of depth `j`, put `t=v_ell(t_*)`. The loss from baseline depth `2j` in the positive translated source is at most `min(2j,max(0,t))`. If `t≤0` it contributes no loss. If `t≥2`, the full loss is paid by `2(t−1)`. If `t=1`, it costs one unit, to `L_loss` away from simultaneous poles and to `R_sim` otherwise. These cases are disjoint in this step. At fixed primes an extra first unit and the valuation of the fixed multiplier cost a finite constant. The archimedean lower bound and positive integral translation from the parent give (10)–(11). For comparison, a prime at which `F` is integral and `X` is polar forces `t≥2`, and one further unit can be charged to `E+`. The remaining usable primes divide the nonzero numerator of `X−m`.
+
+Substituting half of (11) into (12) charges `E+` twice and `R_sim` three halves times in total. Both charges are bounded by `2(E++R_sim)`, so the final margin is `0.53−0.5−0.002=0.028`. The simultaneous-pole term occurring earlier in the geometric estimate is already absorbed in lowering its leading coefficient from `5/9` or `.9` to `.53`. Even with the `.001H` radical bound and the small height errors there is enough slack. The additive constant is `4.5C`, namely half `C` from (11), one each from (12) and (13), and `2C` from the joint excess/radical bound.
+
+## Recovering the unused charges
+
+A loss prime has trace order one away from simultaneous poles. There cannot be a single polar slot, since its negative even order would give the trace a pole; the trace divisor therefore contributes positively. The source has pole order `2j−1`, so `G` also vanishes in the primitive model. For the first product inequality, the trace hit cannot be isolated. For fixed contact curves, the odd order factors as the geometric pole order times the reduction intersection multiplicity outside the fixed support. This forces the marked odd-pole hit together with the trace hit.
+
+In the moving threefold case, Galois exchanges the two invariant differentials annihilating the two elliptic graphs. Neither wedge section can vanish identically, since then both would vanish, contradicting generic immersivity over the first surface. The restriction of each annihilator to any divisor mapping into its graph is zero. In logarithmic coordinates it vanishes to first order along that divisor because `dz=z dlog(z)`. Adding their divisor inequalities supplies the shared-boundary coefficient. At a loss prime, if the `G` hit is not isolated, one unit of the original charge for `G` is unused. If it is isolated, exactly one component of the original vertical divisor is hit, the trace is hit and its unshared divisor is absent. Thus the shared-boundary term pays the unit. This is a mutually exclusive allocation. Over a fixed splitting field the normalized weights recover the rational prime weight for the same condition.
+
+`precision_one.py` checks 32,160 denominator profiles, 24,991 signed source and odd-pole orders, 23,616 boundary-charge profiles, 53,196 rational comparison-numerator profiles, and the final rational margin and thresholds. At `H≥10^4 C`, the claimed right side `5C+sqrt(H)` is at most `.0105H`, below `.028H`. These finite checks are separate from the geometric proofs and Vojta inputs.

@@ -6,6 +6,8 @@
 
 The proof uses an auxiliary power of a fixed prime in the affine source. Treating that power as a coordinate of a variety in the proof supplies an extra graph in a Vojta inequality. It is a fixed coefficient of the polynomial.
 
+The later [single-residue lemma](precision_one.md) shows that the comparison modulo the prime alone suffices. The construction below retains the original stronger comparison.
+
 References to the source constructions use the following names.
 
 * [Balanced](../balanced_quartic41_20261212/affine.md), including two.md and balanced.md.
