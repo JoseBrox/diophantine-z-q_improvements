@@ -1,6 +1,6 @@
-# Eight lines and a degree ceiling of 13,057 in eleven variables
+# Eight lines and a degree ceiling of 12,801 in eleven variables
 
-The [unit-input refinement](unit.md), [translated trace quotient](translated.md), [homogeneous input scaling](homogeneous.md) and [balancing the last two factors](balanced.md) lower the final degree ceiling to **13,057**. This page gives the common height, coefficient and selector arguments.
+The [unit-input refinement](unit.md), [translated trace quotient](translated.md), [homogeneous input scaling](homogeneous.md), [balancing the last two factors](balanced.md) and [a fourth power in the norm denominator](scaled.md) lower the final degree ceiling to **12,801**. This page gives the common height, coefficient and selector arguments.
 
 **Conditional on Alpöge's.** There is a terminating prescription for an integer polynomial of total degree at most **16,385** in **eleven rational variables**, whose first-coordinate projection is exactly the integers. This improves the [26,369 ceiling](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/a78bc0925dc40ea09694dff03778d8dd17f74a30/papers/conditional_few_variables/denominator_discard_degree_20261209/README.md) at the same width. Only rational-point explicit Vojta in dimension at most two is needed from the supplied conjectures. The geometric enumeration, coefficients and defining threshold have not been evaluated. No improvement to the number of variables follows.
 
