@@ -58,6 +58,9 @@ jobs:
           python -B docs/audits/conditional_fibers_20261212/packet_certificate.py
           python -B papers/conditional_few_variables/trace40_20261212/check40.py
           python -B papers/conditional_few_variables/trace40_20261212/independent40.py --receipt papers/conditional_few_variables/trace40_20261212/trace40_receipt.jsonl
+          python -B papers/conditional_few_variables/trace39_20261212/check39.py | diff -u papers/conditional_few_variables/trace39_20261212/trace39_receipt.jsonl -
+          python -B papers/conditional_few_variables/trace39_20261212/independent39.py --receipt papers/conditional_few_variables/trace39_20261212/trace39_receipt.jsonl
+          python -B papers/conditional_few_variables/trace39_20261212/padic39.py | diff -u papers/conditional_few_variables/trace39_20261212/padic39.json -
           python -B papers/conditional_few_variables/sextic26_20261212/check26.py
           python -B papers/conditional_few_variables/sextic26_20261212/independent26.py --receipt papers/conditional_few_variables/sextic26_20261212/trace26_receipt.jsonl
           python -B computation/sextic_family94_20261212/build.py

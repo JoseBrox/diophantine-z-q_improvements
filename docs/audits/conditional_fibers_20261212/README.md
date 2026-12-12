@@ -2,6 +2,8 @@
 
 The Sol 6.2 auxiliary verifier reviewed the [quartic](../../../papers/conditional_few_variables/trace40_20261212/README.md) and [sextic](../../../papers/conditional_few_variables/sextic26_20261212/README.md) independently of the two authors. The lead also checked the proofs and replayed the tests. The verifier compared the stated hypotheses of Sun v5 Proposition 10.2 with the two packet proofs, independently reconstructed both polynomial systems, and verified the two Frobenius examples by exact finite-field arithmetic and Hasse’s bound. The arithmetic existence proofs of the cited external theorems remain external inputs.
 
+The [follow-up audit](trace39.md) checks the shifted trace gate and the 39-variable quartic.
+
 ## Shared ordered packet
 
 - Both conjugate curves have good reduction outside 2 and 7. The inverse images of the two sections under multiplication by 64 are finite étale there. Each section extends by properness. Their joint splitting field over the quadratic field, composited with the Gaussian ray field of modulus `16·7`, is Galois over the rationals and has ramification only at 2 and 7. At a prime split in the quadratic field, Frobenius having a fixed point in each set is equivalent to divisibility by 64 in both residue-field groups. The condition survives conjugation, which may exchange the two sets.
