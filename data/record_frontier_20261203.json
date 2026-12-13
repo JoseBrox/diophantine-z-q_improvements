@@ -603,9 +603,9 @@
     }
   ],
   "verification_status": {
-    "main_latest_run": "48992680808",
-    "main_readme_checker": "PASS on 26cee19a78aadec2ed2934b27218019d2946880a",
-    "main_full_CI": "PASS on 26cee19a78aadec2ed2934b27218019d2946880a in run 48992680808. See the candidate commit for its separate checks.",
+    "main_latest_run": "49056099845",
+    "main_readme_checker": "PASS on 56deb00cd5f14b5a824a254dd5b838521c9a34ef",
+    "main_full_CI": "PASS on 56deb00cd5f14b5a824a254dd5b838521c9a34ef in run 49056099845; width-first table candidate 57cbeb8bc890bc54f167c48cbfae287b7d26207e also passed run 49064110920.",
     "sun_li_branch_run": 46930711976,
     "folded_finite_checks": "passed",
     "sun_li_branch_full_CI": "failed on legacy README math-delimiter assertion in verify_v70.py",
@@ -743,7 +743,7 @@
       "readme": "passed on 8b3e2f6",
       "status": "v81 passed; legacy v80 two-row assertion failed. v80 selector updated to use the live comparison classes while preserving historical checks; replay pending."
     },
-    "main_verified_sha": "a79a6e17312d4b21b94af0caca6e0bb6b60a4244",
+    "main_verified_sha": "56deb00cd5f14b5a824a254dd5b838521c9a34ef",
     "conditional_dimension_completion_20261209": {
       "base_main": "7d4cd8f33c1399a671d3aef551c8e9d833d43cce",
       "proofs": [
@@ -1100,7 +1100,14 @@
       "base": "56deb00cd5f14b5a824a254dd5b838521c9a34ef",
       "policy": "Owner instruction: six Alpoge rows; Vojta dimension proof metadata only. Priority absolute width, then degree and coefficient size. Exact coefficient recipes and parameter-dependent caps, no invented numerical heights.",
       "metrics": "docs/alpoge_coefficient_records_20261213.md",
-      "fixture_replay": "Independent local SymPy 1.14 reconstruction matches all three published sextic coefficient digests; fixture heights 863648,1966970,863648. The quartic receipt maxima have bit lengths 215 and 279. Full repository CI pending."
+      "fixture_replay": "Independent local SymPy 1.14 reconstruction matches all three published sextic coefficient digests; fixture heights 863648,1966970,863648. The quartic receipt maxima have bit lengths 215 and 279. Full repository CI passed on 57cbeb8bc890bc54f167c48cbfae287b7d26207e (run 49064110920); final obstruction integration replay pending."
+    },
+    "linear_source34_20261213": {
+      "proof": "docs/audits/linear_source34_20261213.md",
+      "checker": "scripts/check_linear_source34.py",
+      "scope": "Conditional hidden-square classification on the canonical unscaled center ray and actual rational false positives in the specified affine-linear six-contact pencil with standard infinite strict prepared lifts. No general lower bound or new width.",
+      "local_checks": "SymPy 1.14: change of basis and pole orders, four tensor-kernel cases, eight transverse rational base points, squarefree binary determinant at beta/kappa=2, degree-four conic map. All exact checks passed. Independent proof review pending.",
+      "restricted_dimension_checkpoint": "c53c57d027b51e7a60107f3d1ea9695f77da4fd2 (retained; not separate record classes)"
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
