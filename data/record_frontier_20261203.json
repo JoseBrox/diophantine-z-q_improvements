@@ -1,7 +1,7 @@
 {
   "schema": "diophantine-record-inventory/v1",
-  "date": "2026-12-12",
-  "audited_main": "26cee19a78aadec2ed2934b27218019d2946880a",
+  "date": "2026-12-13",
+  "audited_main": "56deb00cd5f14b5a824a254dd5b838521c9a34ef",
   "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
   "literal_rows": [
     {
@@ -28,7 +28,7 @@
       "total_variables": 20,
       "degree": {
         "kind": "upper_bound",
-        "value": 1180328458956959147742048748945541386182066176
+        "value": 1.1803284589569591e+45
       },
       "status": "research_snapshot",
       "premise": "Retained effective five-contact and full-field height estimates, Sun v5 with the new weighted lemma, Tian–Yuan–Zhang first sum and Bhargava–Burungale v2. No added abc, OM or WM.",
@@ -321,6 +321,29 @@
       ]
     },
     {
+      "id": "alpoge_quartic37_surface",
+      "comparison_class": "alpoge_quartic_surface_ineffective",
+      "total_variables": 37,
+      "degree": {
+        "kind": "exact",
+        "value": 4
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "conditional on Alpöge's (fixed-field Vojta in dimension ≤2), alternate saturated rank-one carrier, Sun v5 Proposition 10.2 and Bhargava–Burungale v2 Theorem 2.3",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/README.md",
+      "row": "| [Powered centered quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/README.md) | conditional on Alpöge's (fixed-field Vojta in dimension ≤2) | **37** | **4, exact**. [27 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/compile_powered.py). Surface-only proof; one auxiliary split prime; qualitative choice. Retains Sun and BB |",
+      "source_commit": "4665c8f1c3047b1dd6897f6588920a861ce04021",
+      "effectivity": "ineffective",
+      "rows": 27,
+      "finite_checks": "Exact SymPy 1.14.0 expansion at illustrative Lambda=307 and q=1249; 431 terms, primitive content one, exact zero witness, 25 modular evaluations, 67240 auxiliary-lock profiles and generic cubic multiplier divisions. New lead proof awaiting independent review. No certified defining numerical specialization.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/compile_powered.py",
+      "coefficient_height": "Not evaluated for a certified defining member.",
+      "vojta_max_dimension": 2,
+      "fixture_monomials": [
+        431
+      ]
+    },
+    {
       "id": "alpoge_degree6_25",
       "comparison_class": "alpoge_degree6_ineffective",
       "total_variables": 25,
@@ -386,6 +409,29 @@
         942,
         942,
         942
+      ]
+    },
+    {
+      "id": "alpoge_specified_quartic37_surface",
+      "comparison_class": "alpoge_quartic_surface_effective",
+      "total_variables": 37,
+      "degree": {
+        "kind": "exact",
+        "value": 4
+      },
+      "status": "reported_conditional_research_snapshot",
+      "premise": "conditional on Alpöge's (explicit fixed-field Vojta in dimension ≤2 and retained effective inputs), alternate rank-one carrier, Sun and BB",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/README.md#6-relative-specified-coefficients",
+      "row": "| [Specified powered centered quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/README.md#6-relative-specified-coefficients) | conditional on Alpöge's (explicit fixed-field Vojta in dimension ≤2 and retained effective inputs) | **37** | **4, exact**. [27 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/compile_powered.py). Terminating relative recipe; numerical threshold unevaluated. Retains Sun and BB |",
+      "source_commit": "4665c8f1c3047b1dd6897f6588920a861ce04021",
+      "effectivity": "specified_under_retained_effective_inputs",
+      "rows": 27,
+      "finite_checks": "Exact SymPy 1.14.0 expansion at illustrative Lambda=307 and q=1249; 431 terms, primitive content one, exact zero witness, 25 modular evaluations, 67240 auxiliary-lock profiles and generic cubic multiplier divisions. New lead proof awaiting independent review. No certified defining numerical specialization.",
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/compile_powered.py",
+      "coefficient_height": "Not evaluated for a certified defining member.",
+      "vojta_max_dimension": 2,
+      "fixture_monomials": [
+        431
       ]
     },
     {
@@ -1033,6 +1079,16 @@
       },
       "rational_checks": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/rational35.json",
       "checks": "The lead and a separate verifier checked the signed-root identities, torsion and zero branches, correction at 3 and 5, pivot packet, matrix norm, fixed curves, moving threefolds, cover estimates and dyadic sieves. Split primes with small joint elliptic period exclude the fixed plane projections. Vojta calls have dimension at most four. The explicit assumption supplies a terminating recipe. The numerical test instances have no certified defining status."
+    },
+    "powered_center37_20261213": {
+      "source_commit": "4665c8f1c3047b1dd6897f6588920a861ce04021",
+      "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/README.md",
+      "audit": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/docs/audits/powered_center37_20261213.md",
+      "compiler": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/compile_powered.py",
+      "receipt": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/4665c8f1c3047b1dd6897f6588920a861ce04021/papers/conditional_few_variables/powered_center37_20261213/compile_powered.json",
+      "scope": "37 variables including input; dimension at most two, qualitative and specified conditional on the explicit assumptions. Previous restricted-dimension count 39; unrestricted-dimension 35/25/11 unchanged.",
+      "checks": "Local exact SymPy compiler and targeted audit passed. Baseline CI 49056099845 and 49054183865 successful; new exact-head CI pending.",
+      "independent_review": "Requested; lead work. Inherited arithmetic remains external."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
