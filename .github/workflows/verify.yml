@@ -107,6 +107,8 @@ jobs:
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B independent_gamma.py | diff -u independent_gamma.json -)
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B selected_gamma.py | diff -u selected_gamma.json -)
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B compile_alternate.py | diff -u compile_alternate.json -)
+          (cd papers/conditional_few_variables/powered_center37_20261213 && python -B compile_powered.py | diff -u compile_powered.json -)
+          python -B papers/conditional_few_variables/powered_center37_20261213/audit.py
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B lead_gamma.py | diff -u lead_gamma.json -)
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B signs_gamma.py | diff -u signs_gamma.json -)
           (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B four_gate/check.py | diff -u four_gate/receipt.json -)
