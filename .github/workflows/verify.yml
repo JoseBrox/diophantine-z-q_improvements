@@ -103,6 +103,12 @@ jobs:
           (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B rulings35.py | diff -u rulings35.txt -)
           (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B check-center35-signs-20261212.py | diff -u check-center35-signs-20261212.log -)
           (cd docs/audits/conditional_fibers_20261212/auxiliary35_20261212/curves && python -B center35-shortsigns-20261212.py | diff -u center35-shortsigns-20261212.log -)
+          (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B gamma_minus_deck_check_20261212.py | diff -u gamma_minus_deck_check_20261212.txt -)
+          (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B independent_gamma.py | diff -u independent_gamma.json -)
+          (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B selected_gamma.py | diff -u selected_gamma.json -)
+          (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B compile_alternate.py | diff -u compile_alternate.json -)
+          (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B lead_gamma.py | diff -u lead_gamma.json -)
+          (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B signs_gamma.py | diff -u signs_gamma.json -)
           python -B docs/audits/conditional_fibers_20261212/auxiliary_20261212/replay.py > /tmp/auxiliary_20261212.json
           python -B docs/audits/conditional_fibers_20261212/precision_one.py | diff -u docs/audits/conditional_fibers_20261212/precision_one.json -
           python -B papers/conditional_few_variables/plane25_20261212/jet25_20261212.py | diff -u papers/conditional_few_variables/plane25_20261212/jet25_receipt.txt -

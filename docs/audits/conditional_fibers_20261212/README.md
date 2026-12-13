@@ -18,6 +18,8 @@ The [auxiliary audits](auxiliary_20261212/README.md) include a three-witness obs
 
 The [auxiliary carrier and selector checks](auxiliary35_20261212/README.md) preserve two 36-coordinate charts, a 19-coordinate odd-root carrier with a wrong-sign example, cubic selectors, a four-witness projection over a parameter field and an eleven-prime exclusion of six lines. None changes the current counts.
 
+The [alternate 35-variable construction](../../../papers/conditional_few_variables/alternate_carrier_20261213/README.md) uses both label parities. The [audit](../../../papers/conditional_few_variables/alternate_carrier_20261213/audit.md) and [transfer](../../../papers/conditional_few_variables/alternate_carrier_20261213/transfer.md) address the rational zero fiber, the new prime classes, and the change to the height argument. Its numerical tests do not establish an improved coefficient bound.
+
 ## Shared ordered packet
 
 - Both conjugate curves have good reduction outside 2 and 7. The inverse images of the two sections under multiplication by 64 are finite étale there. Each section extends by properness. Their joint splitting field over the quadratic field, composited with the Gaussian ray field of modulus `16·7`, is Galois over the rationals and has ramification only at 2 and 7. At a prime split in the quadratic field, Frobenius having a fixed point in each set is equivalent to divisibility by 64 in both residue-field groups. The condition survives conjugation, which may exchange the two sets.
