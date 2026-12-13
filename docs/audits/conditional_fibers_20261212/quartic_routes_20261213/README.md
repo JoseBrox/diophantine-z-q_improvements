@@ -16,6 +16,10 @@ A [second proof over contact curves](quadratic_pencil/curve.md) now permits arbi
 
 A [third seven-witness terminal](quadratic_pencil/pythagorean.md) comes from the common plus class of the two Bhargava–Burungale parameters. Its last three rows are diagonal after eliminating the two copies. Its four conics have disjoint conjugates and meet the other pair twice. The second intersection determines the partner fibers of the parametrization. The derivative of the moving hyperplane then rules out the proposed six-witness version for this geometry too. The lead's [76 symbolic checks](quadratic_pencil/check_pythagorean.py) test the arithmetic identities and interpolation, with independent review pending.
 
+## Local points in inhomogeneous six-witness systems
+
+The [surface argument](infinity/README.md) applies when the proposed arithmetic witnesses fill a geometrically integral surface component with full generic row rank and zero irregularity. The latter follows from a dominant rational formula on any of three standard BB parameter surfaces. This covers two eliminable linear rows, a four-variable chart followed by a product and an affine ratio, and a single linear row under additional conditions on the section at infinity. A Laurent-series point at a prescribed place then exists, even after imposing nonvanishing conditions on the component. For rational parameter lines the [finite-precision argument](infinity/README.md#6-from-a-laurent-series-to-actual-primes) gives points over infinitely many prime completions. This prevents a uniform parity test in these cases. There is no general lower bound for all terminal systems. Independent review is pending.
+
 ## Other contributions and limitations
 
 - The carrier agent constructed the [19-coordinate carrier](gamma19_20261212.md) using the conics agent's [rank-one curve](references/gamma_minus_deck_20261212.md). Its trace is quadratic. Squaring this trace in a contact equation exceeds the degree limit for quadratic rows. The [presentation lemma](irregularity_20261212.md) bounds some attempts to compress independent elliptic charts.
@@ -34,6 +38,7 @@ Run in this directory with Python 3.12 and SymPy 1.14. The local arithmetic help
 ```bash
 set -eo pipefail
 python -B four_gate/check.py | diff -u four_gate/receipt.json -
+python -B infinity/check.py | diff -u infinity/receipt.json -
 python -B quadratic_pencil/check.py | diff -u quadratic_pencil/receipt.json -
 python -B quadratic_pencil/check_pythagorean.py | diff -u quadratic_pencil/pythagorean.json -
 python -B check_pencils.py | diff -u check_pencils.json -
