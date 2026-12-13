@@ -2,6 +2,10 @@
 
 **13 December 2026. Research status.** The [centered construction](../../../../papers/conditional_few_variables/center35_20261212/README.md) and its [alternate carrier](../../../../papers/conditional_few_variables/alternate_carrier_20261213/README.md) still require 35 rational variables including the input, conditional on Alpöge's. The components below are useful independently. They do not give a new definition.
 
+## A family that accepts almost all rational inputs
+
+The lead's [four-variable comparison](four_gate/README.md) admits a pair of matched poles in one slot with both errors strictly smaller than the polar marker. The second slot can stay regular. For every quadratic correction passing the displayed polynomial test, **all but finitely many rational inputs** have rational witnesses. The global argument uses the denominator pivot, a deformation at one pair of poles, the ordered packet and the seven terminal witnesses. It does not need Vojta. The [replay](four_gate/check.py) includes 24 local tests on actual elliptic labels and the regular endpoint of the valuation estimate. This result concerns a different comparison from the two used in Center 35. Independent review is pending.
+
 ## A restriction using the reciprocal in the matrix
 
 The centered construction already computes \(T=\gamma^2 A^2/B\). It is therefore possible to write a quadratic equation linear in six terminal variables with all three coefficients \(A,B,T\). After dividing by A and putting \(r=B/A\), the row has powers \(1,r,1/r\). This gives more freedom than the linear pencils in the [receiver agent's obstruction](terminal-pencils.md).
@@ -27,6 +31,7 @@ Run in this directory with Python 3.12 and SymPy 1.14. The local arithmetic help
 
 ```bash
 set -eo pipefail
+python -B four_gate/check.py | diff -u four_gate/receipt.json -
 python -B quadratic_pencil/check.py | diff -u quadratic_pencil/receipt.json -
 python -B check_pencils.py | diff -u check_pencils.json -
 python -B gamma19_check_20261212.py | diff -u gamma19_check_20261212.json -
