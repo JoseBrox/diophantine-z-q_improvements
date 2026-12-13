@@ -4,6 +4,7 @@ These are algebraic/local checks, not full defining witnesses.
 """
 from fractions import Fraction as F
 import itertools
+import math
 import json
 import sympy as sp
 
@@ -74,21 +75,28 @@ rows.extend([B*T-S*S,(A+y+ell)**2-4*A*y-Q,
              pp*pp-B*Pp,qp*qp-B*Qp,Up*Vp-H,
              (A+Pp)*Up-(A+Qp)*Kp,(A-Pp)*Vp-(A-Qp)*Kp])
 assert len(rows)==24
-out=sp.Poly(0,*xs,domain=sp.ZZ)
+# Independent sparse integer convolution: avoid dense multivariate
+# multiplication of a 34-variable polynomial.
+out={}
 for row in rows:
     poly=sp.Poly(row,*xs,domain=sp.QQ)
     assert poly.total_degree()<=2
     _,poly=poly.clear_denoms(convert=True)
     _,poly=poly.primitive()
-    out+=poly*poly
-assert out.total_degree()==4
-assert all(out.degree(x)>0 for x in xs)
-assert out.coeff_monomial(X**4)==16
-ht=max(abs(int(v)) for v in out.coeffs())
-fixture={'variables':34,'quadratic_rows':24,'degree':4,'terms':len(out.terms()),
-         'primitive_height':str(ht),'height_bits':ht.bit_length(),'input_x4':16,
-         'content':int(out.content()),'nondefining_fixture':True}
-assert out.content()==1
+    ts=poly.terms()
+    for (m1,c1),(m2,c2) in itertools.product(ts,repeat=2):
+        mon=tuple(i+j for i,j in zip(m1,m2))
+        out[mon]=out.get(mon,0)+int(c1*c2)
+out={k:v for k,v in out.items() if v}
+degree=max(sum(k) for k in out)
+input_x4=out[(4,)+(0,)*33]
+content=math.gcd(*out.values())
+assert degree==4 and input_x4==16 and content==1
+assert all(any(k[i] for k in out) for i in range(34))
+ht=max(abs(v) for v in out.values())
+fixture={'variables':34,'quadratic_rows':24,'degree':degree,'terms':len(out),
+         'primitive_height':str(ht),'height_bits':ht.bit_length(),'input_x4':input_x4,
+         'content':content,'nondefining_fixture':True}
 
 # Exact rational arithmetic for local matrix profiles.
 def val(x,p):
