@@ -11,9 +11,9 @@ variables including the input** defining the integers in the rationals.
 This is a distinct dimension/width tradeoff, not an improvement over
 35 without a dimension restriction. It uses no Vojta on products of
 surfaces, moving threefolds, or finite covers of parameter spaces.
-The defining numerical coefficients have not been evaluated. The proof
-is qualitative; a relative effective implementation of its Vojta
-constants and orbit exclusions is not claimed here.
+The defining numerical coefficients have not been evaluated. The proof also gives a terminating coefficient prescription relative
+to the explicit fixed-field Vojta assumptions, as detailed in Section 6.
+No numerical threshold for the conjectural inequalities is evaluated.
 
 ## 1. Polynomial and nondegenerate carrier
 
@@ -366,7 +366,70 @@ solubility check. It fills the seven terminal slots with
 rational numbers. All equations now hold, including the two
 new scalar rows. The explicit witness in §1 covers zero.
 
-## 6. Scope and attribution
+## 6. Relative specified coefficients
+
+Use the explicit fixed-field Vojta operations of
+[the compact audit, §§1–2](../../../docs/audits/compact_quartics_20261212/effective.md)
+and [Center 35 coefficients, §1](../center35_20261212/coefficients.md#1-geometric-operations).
+They use the supplied explicit statement (with body sorry), exact
+number-field and polynomial operations, and bounded metric comparisons.
+No Vojta application needs dimension greater than two.
+
+First construct the carrier models on the four fixed branches and
+the plane blowups, and choose the errors giving epsilon=1/100 in
+(3), (5), (6), and (8) (decrease the error of each individual call
+according to the fixed height comparisons). For the carrier
+exceptions, the rationally simple abelian surface gives an effective
+finite list of rational points in each fixed proper closed subset:
+use geometric decomposition, the finite intersections of nonrational
+components with their conjugates, and normalization of the rational
+curve components. A positive-dimensional rational curve component
+cannot have genus zero, and one of genus one would give a nonzero
+elliptic subvariety over Q by its map from its Jacobian. Thus its
+normalization has genus at least two. The explicit empty-boundary
+Vojta call in dimension one bounds the height off a finite computable
+set, which can also be included. Bounded-height enumeration and the
+finite singular loci complete the list. This is precisely the
+carrier elimination of the cited compact audit, not a new effective
+Mordell–Lang assumption. Images of exceptions on the blowups are
+proper on the carrier. Ample and canonical height comparisons give
+a computable bound on the carrier heights of this list and on
+the finitely many absorbed values of S. Use these to compute the
+additive constants in (5) and the higher-zero/incidence estimates.
+
+Construct the finite splitting field L in Section 3, including
+the leading-unit square roots, by normalization and local
+divisor calculations. Enumerate q splitting completely in L,
+outside the computed bad supports, whose two reduction orders
+are divisible by four and have last nonzero double T. These
+are finite-field tests and termination follows from the Kummer
+lemma. This is a one-prime search, not a search for a collection
+with smooth joint order. Fix q. Increase the additive errors
+in the fixed height estimates by its finite logarithmic charge.
+
+All inequalities can now be given explicit rational additive
+upper bounds independent of Lambda. In particular with the
+chosen errors (6) implies S<=0.51 H+C_1, and (7) implies
+V<=0.38 H+C_2 for computable constants. The label bound gives
+log(1+|n|)<=0.01 H_s+C_3 by an explicit elementary logarithm
+bound. For a false input, (8) and (9) then imply
+\[
+ 0.98H_s\le 0.38H+0.51(0.51H+C_1)+C_4,
+\]
+hence \(0.3399H_s\le C_4+0.51C_1\) after enlarging C_4.
+Use a rational upper bound for the resulting height cutoff.
+Choose the first eligible inert Lambda beyond an integer
+exponential upper bound for this cutoff, with (Lambda/q)=-1.
+One may test the conditions in Alternate Locks §4 by exact
+reduction in F_{Lambda^2}; the Chebotarev argument proves
+termination. Neither a quantitative Chebotarev bound nor
+an effective threshold for the prime packet is required.
+Set the coefficients of Section 1 and expand the square sum.
+This specifies the polynomial conditional on the explicit
+assumptions of the preceding project, but the huge numerical
+defining coefficients have not been computed.
+
+## 7. Scope and attribution
 
 This proof builds on the independent Astra 6.3 centered
 construction, the Conics agent's alternate carrier and the
