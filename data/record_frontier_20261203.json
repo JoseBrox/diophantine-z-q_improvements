@@ -1,8 +1,8 @@
 {
   "schema": "diophantine-record-inventory/v1",
-  "date": "2026-12-12",
-  "audited_main": "26cee19a78aadec2ed2934b27218019d2946880a",
-  "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. Pinned research snapshots are included with explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records. Older rows remain in the pinned historical inventory.",
+  "date": "2026-12-13",
+  "audited_main": "56deb00cd5f14b5a824a254dd5b838521c9a34ef",
+  "scope": "Best reported complete defining-polynomial construction per justified degree, effectivity and hypothesis regime. The full Alpöge regime has one class per degree and effectivity, never subdivisions by Vojta dimension. Coefficient specifications, counts or caps, heights and bit-length bounds are recorded; unevaluated defining parameters and fixtures are distinguished. Pinned snapshots have explicit review qualifications; incomplete circuits and unproved mass hypotheses are never unconditional records.",
   "literal_rows": [
     {
       "id": "general_unrestricted20",
@@ -28,7 +28,7 @@
       "total_variables": 20,
       "degree": {
         "kind": "upper_bound",
-        "value": 1180328458956959147742048748945541386182066176
+        "value": 1.1803284589569591e+45
       },
       "status": "research_snapshot",
       "premise": "Retained effective five-contact and full-field height estimates, Sun v5 with the new weighted lemma, Tian–Yuan–Zhang first sum and Bhargava–Burungale v2. No added abc, OM or WM.",
@@ -284,12 +284,23 @@
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's using rational-point Vojta in dimension ≤2, Sun v5 Theorem 7.1, the rank-one carrier and BB v2 Lemma 2.2",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/shift.md",
-      "row": "| [Eight-line unrestricted family](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/shift.md) | conditional on Alpöge's (rational-point Vojta in dimension ≤2) | **11** | $\\deg F\\le 12{,}545$. [Rank-128 determinant](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md) and cubic reference multiplier. Ineffective anchor. Retains Sun and BB |",
+      "row": "| [Eight-line determinant](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/shift.md) | Qualitative | **11** | $\\le 12{,}545$ | [Rank 128](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md); $N\\le\\binom{12556}{11}$ | $H\\le L_U$ | $b\\le 1+\\lfloor\\log_2 L_U\\rfloor$ |",
       "source_commit": "335b51e90c1a756371b4d9415a17aa0d1815a303",
       "effectivity": "ineffective",
       "finite_checks": "Generic symbolic reference divisions and translation identities, 1,600 signed-depth profiles, the rescaled pole and homogeneous checks. No determinant expansion or numerical defining threshold.",
       "vojta_max_dimension": 2,
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md"
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md",
+      "coefficient_count_upper_bound": "30500415499658404794702350612766672780",
+      "coefficient_count_exact": null,
+      "coefficient_height": null,
+      "max_coefficient_bits": null,
+      "coefficient_height_bound": {
+        "expression": "L_U",
+        "definition": "docs/alpoge_coefficient_records_20261213.md#unrestricted-degree-11-variables-degree-at-most-12545",
+        "kind": "parameter_dependent_unevaluated"
+      },
+      "max_coefficient_bits_bound": "1+floor(log2(L_U))",
+      "coefficient_status": "Defining numerical parameters not evaluated; exact coefficient specification and symbolic bounds, not fixture data."
     },
     {
       "id": "alpoge_quartic35",
@@ -302,13 +313,13 @@
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's (fixed-field Vojta in dimension ≤4), Sun v5 Proposition 10.2, the saturated rank-one carrier and its degree-two isogeny, Bhargava–Burungale v2 Theorem 2.3 and the finite-cover consequence of Kawamata",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/README.md",
-      "row": "| [Centered quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/README.md) | conditional on Alpöge's (fixed-field Vojta in dimension ≤4) | **35** | **4, exact**. [25 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/check35.py). [Local replay](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/center_padic.py). Qualitative choice. Retains Sun, BB and Kawamata |",
+      "row": "| [Centered quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/README.md) | Qualitative | **35** | **4, exact** | [25 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/check35.py); $N\\le 82,251$ | $H\\le L_4$ | $b\\le 1+\\lfloor\\log_2 L_4\\rfloor$ |",
       "source_commit": "e222afa7593d8d53b592a824c76f417820b71d22",
       "effectivity": "ineffective",
       "rows": 25,
       "finite_checks": "Seven independently matched expansions with 942 terms each, including a sixteen-prime split example. 24 adjusted rational zeros, 1,728 independent exact centered lifts, primary and independent local replays at 176081 and two finite split-prime checks. No numerical defining specialization.",
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/check35.py",
-      "coefficient_height": "Not evaluated for a certified defining member.",
+      "coefficient_height": null,
       "vojta_max_dimension": 4,
       "fixture_monomials": [
         942,
@@ -318,7 +329,17 @@
         942,
         942,
         942
-      ]
+      ],
+      "coefficient_count_upper_bound": 82251,
+      "coefficient_count_exact": null,
+      "max_coefficient_bits": null,
+      "coefficient_height_bound": {
+        "expression": "L_4",
+        "definition": "docs/alpoge_coefficient_records_20261213.md#quartic-35-variables",
+        "kind": "parameter_dependent_unevaluated"
+      },
+      "max_coefficient_bits_bound": "1+floor(log2(L_4))",
+      "coefficient_status": "Defining numerical parameters not evaluated; exact coefficient specification and symbolic bounds, not fixture data."
     },
     {
       "id": "alpoge_degree6_25",
@@ -331,7 +352,7 @@
       "status": "reported_conditional_research_snapshot",
       "premise": "conditional on Alpöge's (fixed-field Vojta in dimension ≤4), Sun v5 Proposition 10.2, the saturated rank-one carrier on an isogenous curve, Bhargava–Burungale v2 Lemma 2.2 and the finite-cover consequence of Kawamata",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/README.md",
-      "row": "| [Plane sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/README.md) | conditional on Alpöge's (fixed-field Vojta in dimension ≤4) | **25** | **6, exact**. [15 cubics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/check25.py). [Local replay](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/padic25.py). Qualitative choice. Retains Sun, BB and Kawamata |",
+      "row": "| [Plane sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/README.md) | Qualitative | **25** | **6, exact** | [15 cubics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/check25.py); $N\\le 736,281$ | $H\\le L_6$ | $b\\le 1+\\lfloor\\log_2 L_6\\rfloor$ |",
       "source_commit": "7828213d26bf9bbefc4554fba24a366b82c8f473",
       "effectivity": "ineffective",
       "rows": 15,
@@ -339,7 +360,17 @@
       "finite_checks": "Three independently matched 2,394-term expansions, all 81 direction patterns, 91,584 Hensel tests and 24 adjusted rational lifts. A separate replay at 176081 tested 96 lifts on actual elliptic multiples with both orientations and both types of contact. The 15 residuals vanish to depth at least 153. No numerical defining specialization.",
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/check25.py",
       "vojta_max_dimension": 4,
-      "coefficient_height": "Not evaluated for a certified defining member."
+      "coefficient_height": null,
+      "coefficient_count_upper_bound": 736281,
+      "coefficient_count_exact": null,
+      "max_coefficient_bits": null,
+      "coefficient_height_bound": {
+        "expression": "L_6",
+        "definition": "docs/alpoge_coefficient_records_20261213.md#sextic-25-variables",
+        "kind": "parameter_dependent_unevaluated"
+      },
+      "max_coefficient_bits_bound": "1+floor(log2(L_6))",
+      "coefficient_status": "Defining numerical parameters not evaluated; exact coefficient specification and symbolic bounds, not fixture data."
     },
     {
       "id": "alpoge_specified_unrestricted11",
@@ -354,10 +385,21 @@
       "effectivity": "specified_under_retained_effective_inputs",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/shift.md",
       "source_commit": "335b51e90c1a756371b4d9415a17aa0d1815a303",
-      "row": "| [Specified unrestricted polynomial](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/shift.md) | conditional on Alpöge's (explicit rational-point Vojta in dimension ≤2) | **11** | $\\deg F\\le 12{,}545$. [Rank-128 determinant](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md) and cubic reference multiplier. Terminating parameter recipe with no numerical evaluation. Retains Sun and BB |",
+      "row": "| [Eight-line determinant](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/shift.md) | Specified (relative) | **11** | $\\le 12{,}545$ | [Rank 128](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md); $N\\le\\binom{12556}{11}$ | $H\\le L_U$ | $b\\le 1+\\lfloor\\log_2 L_U\\rfloor$ |",
       "finite_checks": "Generic symbolic reference divisions and translation identities, 1,600 signed-depth profiles, the rescaled pole and homogeneous checks. No determinant expansion or numerical defining threshold.",
       "vojta_max_dimension": 2,
-      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md"
+      "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/335b51e90c1a756371b4d9415a17aa0d1815a303/papers/conditional_few_variables/eight_lines_20261212/README.md",
+      "coefficient_count_upper_bound": "30500415499658404794702350612766672780",
+      "coefficient_count_exact": null,
+      "coefficient_height": null,
+      "max_coefficient_bits": null,
+      "coefficient_height_bound": {
+        "expression": "L_U",
+        "definition": "docs/alpoge_coefficient_records_20261213.md#unrestricted-degree-11-variables-degree-at-most-12545",
+        "kind": "parameter_dependent_unevaluated"
+      },
+      "max_coefficient_bits_bound": "1+floor(log2(L_U))",
+      "coefficient_status": "Defining numerical parameters not evaluated; exact coefficient specification and symbolic bounds, not fixture data."
     },
     {
       "id": "alpoge_specified_quartic35",
@@ -372,11 +414,11 @@
       "effectivity": "specified_under_retained_effective_inputs",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/coefficients.md",
       "source_commit": "e222afa7593d8d53b592a824c76f417820b71d22",
-      "row": "| [Specified centered quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/coefficients.md) | conditional on Alpöge's (explicit fixed-field Vojta in dimension ≤4 and retained effective inputs) | **35** | **4, exact**. [25 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/check35.py). [Local replay](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/center_padic.py). [Underlying construction](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/README.md). Terminating recipe. Retains Sun, BB and Kawamata |",
+      "row": "| [Centered quartic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/coefficients.md) | Specified (relative) | **35** | **4, exact** | [25 quadrics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/check35.py); $N\\le 82,251$ | $H\\le L_4$ | $b\\le 1+\\lfloor\\log_2 L_4\\rfloor$ |",
       "rows": 25,
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/check35.py",
       "finite_checks": "Seven independently matched expansions with 942 terms each, including a sixteen-prime split example. 24 adjusted rational zeros, 1,728 independent exact centered lifts, primary and independent local replays at 176081 and two finite split-prime checks. No numerical defining specialization.",
-      "coefficient_height": "Not evaluated for a certified defining member.",
+      "coefficient_height": null,
       "vojta_max_dimension": 4,
       "fixture_monomials": [
         942,
@@ -386,7 +428,17 @@
         942,
         942,
         942
-      ]
+      ],
+      "coefficient_count_upper_bound": 82251,
+      "coefficient_count_exact": null,
+      "max_coefficient_bits": null,
+      "coefficient_height_bound": {
+        "expression": "L_4",
+        "definition": "docs/alpoge_coefficient_records_20261213.md#quartic-35-variables",
+        "kind": "parameter_dependent_unevaluated"
+      },
+      "max_coefficient_bits_bound": "1+floor(log2(L_4))",
+      "coefficient_status": "Defining numerical parameters not evaluated; exact coefficient specification and symbolic bounds, not fixture data."
     },
     {
       "id": "alpoge_specified_degree6_25",
@@ -401,13 +453,23 @@
       "effectivity": "specified_under_retained_effective_inputs",
       "proof": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/README.md#specifying-the-coefficients",
       "source_commit": "7828213d26bf9bbefc4554fba24a366b82c8f473",
-      "row": "| [Specified plane sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/README.md#specifying-the-coefficients) | conditional on Alpöge's (explicit fixed-field Vojta in dimension ≤4 and retained effective inputs) | **25** | **6, exact**. [15 cubics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/check25.py). [Local replay](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/padic25.py). [Underlying construction](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/local.md). Terminating recipe. Retains Sun, BB and Kawamata |",
+      "row": "| [Plane sextic](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/README.md#specifying-the-coefficients) | Specified (relative) | **25** | **6, exact** | [15 cubics](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/check25.py); $N\\le 736,281$ | $H\\le L_6$ | $b\\le 1+\\lfloor\\log_2 L_6\\rfloor$ |",
       "rows": 15,
       "monomials": 2394,
       "coefficient_system": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/7828213d26bf9bbefc4554fba24a366b82c8f473/papers/conditional_few_variables/plane25_20261212/check25.py",
       "finite_checks": "Three independently matched 2,394-term expansions, all 81 direction patterns, 91,584 Hensel tests and 24 adjusted rational lifts. A separate replay at 176081 tested 96 lifts on actual elliptic multiples with both orientations and both types of contact. The 15 residuals vanish to depth at least 153. No numerical defining specialization.",
       "vojta_max_dimension": 4,
-      "coefficient_height": "Not evaluated for a certified defining member."
+      "coefficient_height": null,
+      "coefficient_count_upper_bound": 736281,
+      "coefficient_count_exact": null,
+      "max_coefficient_bits": null,
+      "coefficient_height_bound": {
+        "expression": "L_6",
+        "definition": "docs/alpoge_coefficient_records_20261213.md#sextic-25-variables",
+        "kind": "parameter_dependent_unevaluated"
+      },
+      "max_coefficient_bits_bound": "1+floor(log2(L_6))",
+      "coefficient_status": "Defining numerical parameters not evaluated; exact coefficient specification and symbolic bounds, not fixture data."
     }
   ],
   "undecidability_ledger": "undecidability/frontier_20261202_mixed_poles.json",
@@ -1033,6 +1095,12 @@
       },
       "rational_checks": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/e222afa7593d8d53b592a824c76f417820b71d22/papers/conditional_few_variables/center35_20261212/rational35.json",
       "checks": "The lead and a separate verifier checked the signed-root identities, torsion and zero branches, correction at 3 and 5, pivot packet, matrix norm, fixed curves, moving threefolds, cover estimates and dyadic sieves. Split primes with small joint elliptic period exclude the fixed plane projections. Vojta calls have dimension at most four. The explicit assumption supplies a terminating recipe. The numerical test instances have no certified defining status."
+    },
+    "record_policy_width_20261213": {
+      "base": "56deb00cd5f14b5a824a254dd5b838521c9a34ef",
+      "policy": "Owner instruction: six Alpoge rows; Vojta dimension proof metadata only. Priority absolute width, then degree and coefficient size. Exact coefficient recipes and parameter-dependent caps, no invented numerical heights.",
+      "metrics": "docs/alpoge_coefficient_records_20261213.md",
+      "fixture_replay": "Independent local SymPy 1.14 reconstruction matches all three published sextic coefficient digests; fixture heights 863648,1966970,863648. The quartic receipt maxima have bit lengths 215 and 279. Full repository CI pending."
     }
   },
   "historical_inventory": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/54f2e28c5b6b5df321c4f58bebb9576b570fa10b/data/record_frontier_20261203.json"
