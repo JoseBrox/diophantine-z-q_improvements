@@ -82,6 +82,17 @@ for row in wanted:
 by_id = {row["id"]: row for row in wanted}
 classes = [row["comparison_class"] for row in wanted]
 assert len(classes) == len(set(classes)), "Comparable duplicate literal record rows"
+# Owner policy 13 December: no Alpoge width rows split by Vojta dimension.
+alpoge = [row for row in wanted if row["comparison_class"].startswith("alpoge_")]
+keys = [(row["degree"]["value"] if row["degree"]["kind"] == "exact" else "unrestricted", row["effectivity"]) for row in alpoge]
+assert len(keys) == len(set(keys)), "Duplicate Alpoge degree/effectivity class"
+for row in alpoge:
+    assert row["coefficient_system"] and row["coefficient_status"]
+    assert row["coefficient_count_exact"] is not None or row["coefficient_count_upper_bound"]
+    assert row["coefficient_height"] is not None or row["coefficient_height_bound"]
+    assert row["max_coefficient_bits"] is not None or row["max_coefficient_bits_bound"]
+    assert len(row["row"].split("|")) == 9, row["id"]
+
 assert len(by_id) == len(wanted), "Duplicate record identifier"
 for row in wanted:
     if "source_existential_unknowns" in row:
