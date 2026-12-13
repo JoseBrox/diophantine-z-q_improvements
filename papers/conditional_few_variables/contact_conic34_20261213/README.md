@@ -1,5 +1,7 @@
 # A 34-coordinate conic contact with complete integer direction
 
+**Superseding result (13 December):** the [fixed-class elliptic deformation theorem](../../../docs/audits/joint_receiver34_continuation_20261213.md) proves that this candidate has actual noninteger rational solutions, under the retained packet and BB suppliers, arbitrarily close to every integer. The integer-direction proof below is retained, but this contact geometry is rejected as a definition. The proposed coupled repair is also excluded if it retains infinitely many strict prepared lifts and regular rational solution formulas; its preparation itself remains unproved. Do not treat the local or height gaps below as a sufficient list of repairs.
+
 13 December 2026. **Partial construction, not a definition of the integers.**
 Retain the twenty-coordinate scaled odd-label carrier of
 [Center 35](../center35_20261212/README.md). Replace its three contact
