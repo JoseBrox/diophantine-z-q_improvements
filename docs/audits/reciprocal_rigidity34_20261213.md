@@ -1,9 +1,9 @@
 # Reciprocal-free affine norm matrices: a rigidity theorem
 
 13 December 2026. **A scoped obstruction, not a 34-variable definition.**
-Retain the twenty-coordinate scaled carrier and the three contact rows/slots of
+Retain the twenty-coordinate scaled carrier and the three contact slots of
 [Center 35](../../papers/conditional_few_variables/center35_20261212/README.md)
-(the contacts have three slots and two rows). The four proposed comparison
+(two contact rows). The four proposed comparison
 coordinates are the two outputs and the two linear-system unknowns. This
 note excludes deleting the reciprocal T by *any fixed affine rechoice*
 of the four matrix coefficients in the existing carrier and contact
@@ -236,6 +236,7 @@ with SymPy 1.14.0. The checker verifies the six resultants and
 discriminants, the symmetric norm identity and 180 local matrix
 examples (three coefficient sets, five primes, both orientations,
 three odd orders in each orientation, two output depths).
+Additionally, 540 contact-compatible examples use the actual centered point C=R, W=3, q_0=9/8, ell=1, chi=165, all six marks, five primes, three depths, three matrices, and two output depths. The center and input here need not satisfy the defining projection; the comparison equations are not imposed. The fixed constants are illustrative only.
 The generic classification and weak-approximation/BB argument
 are proofs on paper; the examples do not test complete comparison
 or defining witnesses. Independent proof review is pending.
