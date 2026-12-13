@@ -85,8 +85,45 @@ for aa,bb,cc,dd in sets:
                 assert cr*gg+dr*yy==vv**2
                 assert base**2*h==(base**2-rr*vv)**2-aval*bval*(ell*gg+m*yy)**2
                 assert is_local_square(h,p)
-                assert val(rr,p)<-abs(e)/4 and val(vv,p)<-abs(e)/4
+                assert 4*val(rr,p)<-abs(e) and 4*val(vv,p)<-abs(e)/4
                 checks+=1
+# Exact contact-compatible public data for a genuine center C=R and
+# W=3: Nm(theta)=-1, Nm(b)=8, so q_0=W^2/8. Fixed ell=1, chi=165
+# are illustrative coefficients, not a defining specialization.
+q0=F(9,8);ell0=F(1);chi=F(165)
+rs=[(-ell0+sg*q0)/(2*i) for i in (1,3,7) for sg in (-1,1)]
+contact_checks=0
+for p in (101,103,107,109,113):
+    assert all(val(x,p)==0 for x in rs)
+    assert all(val(x-y,p)==0 for x,y in itertools.combinations(rs,2))
+    for i,mark in enumerate(rs):
+        for depth in (1,3,5):
+            aval=mark+F(p)**depth
+            P=(ell0**2-q0**2)/(4*aval)
+            n1,n2,n3=(F(k)*aval+P/k+ell0 for k in (1,3,7))
+            # kappa_B = chi*alpha_3/(alpha_1*alpha_2)
+            bval=chi*F(7,3)*n1*n2/n3
+            assert aval*P==(ell0**2-q0**2)/4
+            assert bval*n3==chi*F(7,3)*n1*n2
+            e=val(bval,p)
+            assert val(aval,p)==0 and e==(depth if i<4 else -depth)
+            for aa,bb,cc,dd in sets:
+                root=lambda x:F(s.sqrt(s.Rational(x)))
+                l,m=root(aa*cc),root(bb*dd)
+                base=root(aa*dd)*aval-root(bb*cc)*bval
+                ar,br,cr,dr=aa*aval,bb*bval,cc*bval,dd*aval
+                det=ar*dr-br*cr
+                for N in (depth+1,depth+3):
+                    rr=F(p)**(-N);vv=2*rr
+                    gg=(dr*rr**2-br*vv**2)/det
+                    yy=(ar*vv**2-cr*rr**2)/det
+                    h=base**2-2*rr*vv+gg*yy
+                    assert ar*gg+br*yy==rr**2 and cr*gg+dr*yy==vv**2
+                    assert base**2*h==(base**2-rr*vv)**2-aval*bval*(l*gg+m*yy)**2
+                    assert is_local_square(h,p)
+                    assert 4*val(rr,p)<-abs(e) and 4*val(vv,p)<-abs(e)
+                    contact_checks+=1
 print(json.dumps({'sympy':s.__version__,'resultants':resultants,
                   'matrix_local_counterexamples':checks,
+                  'contact_compatible_local_counterexamples':contact_checks,
                   'scope':'algebraic identities and local matrix/score tests, not complete comparison or defining witnesses'},indent=2))
