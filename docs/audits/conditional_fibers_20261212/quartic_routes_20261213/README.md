@@ -14,6 +14,8 @@ The lead's [quadratic pencil argument](quadratic_pencil/README.md) excludes this
 
 A [second proof over contact curves](quadratic_pencil/curve.md) now permits arbitrary rational coefficients in the linear row, even when the ratio and the other public data satisfy relations. The ratio must remain nonsquare in the geometric function field. This holds on the usual six-mark contact line by its odd orders. The proof still requires the three ambient quadrics to be constant on the zero-score fiber.
 
+A [third seven-witness terminal](quadratic_pencil/pythagorean.md) comes from the common plus class of the two Bhargava–Burungale parameters. Its last three rows are diagonal after eliminating the two copies. Its four conics have disjoint conjugates and meet the other pair twice. The second intersection determines the partner fibers of the parametrization. The derivative of the moving hyperplane then rules out the proposed six-witness version for this geometry too. The lead's [76 symbolic checks](quadratic_pencil/check_pythagorean.py) test the arithmetic identities and interpolation, with independent review pending.
+
 ## Other contributions and limitations
 
 - The carrier agent constructed the [19-coordinate carrier](gamma19_20261212.md) using the conics agent's [rank-one curve](references/gamma_minus_deck_20261212.md). Its trace is quadratic. Squaring this trace in a contact equation exceeds the degree limit for quadratic rows. The [presentation lemma](irregularity_20261212.md) bounds some attempts to compress independent elliptic charts.
@@ -33,6 +35,7 @@ Run in this directory with Python 3.12 and SymPy 1.14. The local arithmetic help
 set -eo pipefail
 python -B four_gate/check.py | diff -u four_gate/receipt.json -
 python -B quadratic_pencil/check.py | diff -u quadratic_pencil/receipt.json -
+python -B quadratic_pencil/check_pythagorean.py | diff -u quadratic_pencil/pythagorean.json -
 python -B check_pencils.py | diff -u check_pencils.json -
 python -B gamma19_check_20261212.py | diff -u gamma19_check_20261212.json -
 python -B torus34_20261212.py | diff -u torus34_20261212.txt -
