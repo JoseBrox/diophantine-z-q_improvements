@@ -109,6 +109,12 @@ jobs:
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B compile_alternate.py | diff -u compile_alternate.json -)
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B lead_gamma.py | diff -u lead_gamma.json -)
           (cd papers/conditional_few_variables/alternate_carrier_20261213 && python -B signs_gamma.py | diff -u signs_gamma.json -)
+          (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B quadratic_pencil/check.py | diff -u quadratic_pencil/receipt.json -)
+          (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B check_pencils.py | diff -u check_pencils.json -)
+          (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B gamma19_check_20261212.py | diff -u gamma19_check_20261212.json -)
+          (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B torus34_20261212.py | diff -u torus34_20261212.txt -)
+          (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B check_terminal_gamma.py | diff -u terminal_gamma.json -)
+          (cd docs/audits/conditional_fibers_20261212/quartic_routes_20261213 && python -B check_gamma_packet.py | diff -u gamma_packet.json -)
           python -B docs/audits/conditional_fibers_20261212/auxiliary_20261212/replay.py > /tmp/auxiliary_20261212.json
           python -B docs/audits/conditional_fibers_20261212/precision_one.py | diff -u docs/audits/conditional_fibers_20261212/precision_one.json -
           python -B papers/conditional_few_variables/plane25_20261212/jet25_20261212.py | diff -u papers/conditional_few_variables/plane25_20261212/jet25_receipt.txt -

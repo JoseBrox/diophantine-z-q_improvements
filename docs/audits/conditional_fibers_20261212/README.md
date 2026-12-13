@@ -6,6 +6,8 @@ The [follow-up audit](trace39.md) checks the shifted trace gate and the 39-varia
 
 The [single-residue review](precision_one.md) and [plane review](plane25.md) check the next reduction to a [25-variable sextic](../../../papers/conditional_few_variables/plane25_20261212/README.md).
 
+The [34-variable investigations](quartic_routes_20261213/README.md) include a six-variable terminal obstruction for quadratic families of hyperplanes, two alternate components and the unresolved comparison cases.
+
 The [centered quartic review](center35.md) covers the [35-variable proof](../../../papers/conditional_few_variables/center35_20261212/README.md), the signed-root comparisons, the auxiliary split primes and the finite-cover and coefficient arguments.
 
 The [five-line review](plane36.md) covers the [36-variable quartic](../../../papers/conditional_few_variables/plane36_20261212/README.md), the specialization and exceptional-cover arguments, and the corrected lift at the diagonal prime.
