@@ -8,6 +8,8 @@ The centered construction already computes \(T=\gamma^2 A^2/B\). It is therefore
 
 The lead's [quadratic pencil argument](quadratic_pencil/README.md) excludes this larger family for the common-scale product and the aligned torus test. It uses the two roots of the quadratic that specifies the hyperplane. The other root must be a square in the function field of each component of the zero-score section. This already excludes the model with eight lines. For the other model the four conics force an embedding requiring more than six coordinates. This proof allows changes of basis with poles at a comparison prime, under the stated free-parameter hypotheses. The [symbolic check](quadratic_pencil/check.py) covers 69 identities and five dimension calculations. Independent review of this extension is pending.
 
+A [second proof over contact curves](quadratic_pencil/curve.md) now permits arbitrary rational coefficients in the linear row, even when the ratio and the other public data satisfy relations. The ratio must remain nonsquare in the geometric function field. This holds on the usual six-mark contact line by its odd orders. The proof still requires the three ambient quadrics to be constant on the zero-score fiber.
+
 ## Other contributions and limitations
 
 - The carrier agent constructed the [19-coordinate carrier](gamma19_20261212.md) using the conics agent's [rank-one curve](references/gamma_minus_deck_20261212.md). Its trace is quadratic. Squaring this trace in a contact equation exceeds the degree limit for quadratic rows. The [presentation lemma](irregularity_20261212.md) bounds some attempts to compress independent elliptic charts.

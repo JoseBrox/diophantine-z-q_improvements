@@ -111,3 +111,5 @@ Reproduce the exact identities here with Python 3 and SymPy.
 ```bash
 python -B check.py | diff -u receipt.json -
 ```
+
+[Extension to arbitrary hyperplanes over a contact curve](curve.md). The coefficient functions may now have arbitrary degree and the parameter may lie on a fixed curve as long as the squareclass stays nonsquare there.
