@@ -51,11 +51,7 @@ Then \(H\le L_4\), \(h\le\log L_4\), \(b\le1+\lfloor\log_2 L_4\rfloor\)
 and \(N\le82,251\). The formula gives all coefficients exactly,
 and the height and bit-length bounds involve no polynomial expansion.
 
-The alternate centered carrier is a same-width construction with
-a smaller *illustrative* support (427 terms rather than 942).
-It has not been shown to have smaller defining height. Keep the
-existing centered record rather than claiming coefficient optimality
-from nondefining fixtures.
+The alternate centered carrier is a same-width construction with a smaller illustrative support (427 terms rather than 942). The [14 December algebraic compression](../papers/conditional_few_variables/compact35_20261214/README.md) gives a uniform support cap of 365, and at ell=307,q=1249 the support is 362 and coefficient bit length 224 (formerly 279). It also gives the uniform bound H_new <= C max((ell*q)^4,ell^6) and a same-parameter asymptotic height contraction. No defining pair has been evaluated and no comparison of the defining heights of the two carriers is claimed. The six record classes are unchanged.
 
 ### Sextic, 25 variables
 
