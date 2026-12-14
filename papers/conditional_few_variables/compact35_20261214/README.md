@@ -53,3 +53,7 @@ Therefore, at the level of intended mathematical statements, OpenAI's qualitativ
 ## Next steps
 
 Complete the theorem-definition and effective-encoding audit; independently review the retained arithmetic and geometric sources before an official upstream adoption. Seek a genuine joint comparison/terminal coordinate elimination rather than a new coefficient transformation. The 34-variable four-mark conic admits actual rational false positives under its own lifting hypotheses (research/coupled-receiver34-20261213, 22933a3447ca9ddd8a0dd1145baf57e51a069472). Neither this compression nor the OpenAI theorem resolves that rational-lifting obstruction. The 35/25/11 width records are unchanged.
+
+## Follow-up audit (14 December)
+
+The [qualitative and effective OpenAI theorem-interface audit](../../../docs/audits/openai_vojta_interface_20261214.md) replaces the provisional interface discussion above. It supplies the classical interpretation and finite encoding bridge, subject to the reported external proof-verification scope. The retained arithmetic applications and final assembled-proof review are separate; numerical defining specialization has not been evaluated.
